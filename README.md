@@ -227,59 +227,73 @@ Les états d'une mission sont dérivés des horodatages (pas de champ de statut 
 
 ## 8. Diagrammes
 
-Les sources éditables (`.drawio`) et les exports (`.svg`, `.png`) se trouvent dans le dossier [`diagrammes/`](https://github.com/n1n3t33n/Hygie/tree/main/diagrammes).
+Les diagrammes se trouvent dans le dossier [`diagrammes/`](diagrammes/), rangés par méthode, puis par format, puis par type de diagramme :
+
+```text
+diagrammes/
+├── merise/
+│   ├── png/   # exports image (Hygie MCD, Hygie MCT, Hygie MLD)
+│   ├── svg/   # exports vectoriels, affichés ci-dessous
+│   └── xml/   # sources éditables draw.io (.drawio)
+└── uml/
+    ├── png/   ┐
+    ├── svg/   ├─ chacun avec les mêmes sous-dossiers : activité, cas d'utilisation, classe,
+    └── xml/   ┘  communication, composants, deploiement, etats, packages, sequence
+```
+
+Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P7).
 
 ### 8.1 Diagramme de cas d'utilisation
 
-![Diagramme de cas d'utilisation](diagrammes/Cas%20d'utilisation%20Hygie.drawio.svg)
+![Diagramme de cas d'utilisation](diagrammes/uml/svg/cas%20d'utilisation/Hygie%20Cas%20d'utilisation.drawio.svg)
 
 ### 8.2 Diagramme de classes
 
-![Diagramme de classes](diagrammes/Classe%20Hygie.drawio.svg)
+![Diagramme de classes](diagrammes/uml/svg/classe/Hygie%20Classes.drawio.svg)
 
 ### 8.3 Diagramme d'activité
 
-![Diagramme d'activité : parcours](diagrammes/Hygie%20Activit%C3%A9%20Parcours.drawio.svg)
+![Diagramme d'activité : parcours](diagrammes/uml/svg/activit%C3%A9/Hygie%20Activit%C3%A9%20Parcours.drawio.svg)
 
 ### 8.4 Diagrammes de séquence
 
 **P1. Inscription**
 
-![Séquence : inscription](diagrammes/Hygie%20S%C3%A9quence%20Inscription.drawio.svg)
+![Séquence : inscription](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P1%20Inscription.drawio.svg)
 
 **P2. Réservation**
 
-![Séquence : réservation](diagrammes/Hygie%20S%C3%A9quence%20R%C3%A9servation.drawio.svg)
+![Séquence : réservation](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P2%20R%C3%A9servation.drawio.svg)
 
 **P3. Abonnement**
 
-![Séquence : abonnement](diagrammes/Hygie%20S%C3%A9quence%20Abonnement.drawio.svg)
+![Séquence : abonnement](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P3%20Abonnement.drawio.svg)
 
 **P4. Paiement**
 
-![Séquence : paiement](diagrammes/Hygie%20S%C3%A9quence%20Paiement.drawio.svg)
+![Séquence : paiement](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P4%20Paiement.drawio.svg)
 
 **P5. Planification et exécution**
 
-![Séquence : planification et exécution](diagrammes/Hygie%20S%C3%A9quence%20Planification/Ex%C3%A9cution.drawio.svg)
+![Séquence : planification et exécution](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P5%20Planification-Ex%C3%A9cution.drawio.svg)
 
 **P6. Évaluation et signalement**
 
-Disponible dans le dossier [`Hygie Séquence évaluation`](https://github.com/n1n3t33n/Hygie/tree/main/diagrammes/Hygie%20S%C3%A9quence%20%C3%A9valuation).
+![Séquence : évaluation et signalement](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P6%20%C3%89valuation-Signalement.drawio.svg)
 
 **P7. Administration et pilotage**
 
-![Séquence : administration et pilotage](diagrammes/Hygie%20S%C3%A9quence%20Administration/Pilotage.drawio.svg)
+![Séquence : administration et pilotage](diagrammes/uml/svg/sequence/Hygie%20S%C3%A9quence%20P7%20Administration-Pilotage.drawio.svg)
 
 ### 8.5 Diagramme de déploiement
 
-![Diagramme de déploiement](diagrammes/Hygie%20D%C3%A9ploiement.drawio.svg)
+![Diagramme de déploiement](diagrammes/uml/svg/deploiement/Hygie%20D%C3%A9ploiement.drawio.svg)
 
 ### 8.6 Autres diagrammes disponibles
 
-- Merise : [MCD](diagrammes/MCD%20Hygie.drawio.svg), [MCT](diagrammes/MCT%20Hygie.drawio.svg), [MLD](diagrammes/MLD.drawio.svg)
-- États : [réservation](diagrammes/Hygie%20Etats%20Reservation.drawio.svg), [mission](diagrammes/Hygie%20Etats%20Mission.drawio.svg)
-- UML : [communication](diagrammes/Hygie%20Communication.drawio.svg), [composants](diagrammes/Hygie%20Composants.drawio.svg), [packages](diagrammes/Hygie%20Packages.drawio.svg)
+- Merise : [MCD](diagrammes/merise/svg/Hygie%20MCD.drawio.svg), [MCT](diagrammes/merise/svg/Hygie%20MCT.drawio.svg), [MLD](diagrammes/merise/svg/Hygie%20MLD.drawio.svg)
+- États : [réservation](diagrammes/uml/svg/etats/Hygie%20Etats%20Reservation.drawio.svg), [mission](diagrammes/uml/svg/etats/Hygie%20Etats%20Mission.drawio.svg)
+- UML : [communication](diagrammes/uml/svg/communication/Hygie%20Communication.drawio.svg), [composants](diagrammes/uml/svg/composants/Hygie%20Composants.drawio.svg), [packages](diagrammes/uml/svg/packages/Hygie%20Packages.drawio.svg)
 
 ---
 
