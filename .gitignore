@@ -1,0 +1,25 @@
+# .gitignore unique du dépôt : placé à la racine, il s'applique à tous les dossiers
+# (code/ aujourd'hui, et les futurs dossiers web/ et mobile/).
+
+# --- Python / Django ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+staticfiles/
+media/
+
+# --- Secrets et notes locales ---
+.env
+note.md
+
+# --- Tests et couverture ---
+.coverage
+htmlcov/
+
+# --- Outils locaux ---
+graphify-out/
+.vscode/
+.idea/
+*.log
