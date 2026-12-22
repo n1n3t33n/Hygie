@@ -11,6 +11,7 @@ from apps.comptes.serializers.gestion_utilisateurs import (
     AgentCreationSerializer, AgentDetailSerializer,
     ClientDetailSerializer,
 )
+from apps.comptes.services import sessions as service_sessions
 
 
 class AgentListCreateView(generics.ListCreateAPIView):
@@ -84,6 +85,8 @@ class DesactivationCompteAPIView(APIView):
     """
     queryset = None
     permission_classes = None
+    # Déclaré pour que drf-spectacular documente le corps attendu dans /api/docs/.
+    serializer_class = _DesactivationSerializer
 
     def post(self, request, pk):
         profil = generics.get_object_or_404(self.queryset, pk=pk)
@@ -91,8 +94,7 @@ class DesactivationCompteAPIView(APIView):
         serializer.is_valid(raise_exception=True)
         actif = serializer.validated_data['actif']
 
-        profil.utilisateur.is_active = actif
-        profil.utilisateur.save(update_fields=['is_active'])
+        service_sessions.changer_activation(profil.utilisateur, actif)
         return Response(
             {'username': profil.utilisateur.username, 'is_active': actif},
             status=status.HTTP_200_OK,

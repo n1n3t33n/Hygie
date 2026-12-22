@@ -1,0 +1,103 @@
+from django.db import transaction
+
+from .exceptions import ErreurMetier
+
+
+def donnees_profil(utilisateur):
+    """
+    Données du profil de l'utilisateur connecté, selon son rôle métier :
+    client (telephone, zone, point_eau_disponible), agent/chef d'équipe (telephone,
+    role_agent), administrateur (groupes).
+    """
+    role = utilisateur.get_role()
+    donnees = {
+        'username': utilisateur.username,
+        'email': utilisateur.email,
+        'nom': utilisateur.last_name,
+        'prenom': utilisateur.first_name,
+        'role': role,
+    }
+    if role == 'client':
+        client = utilisateur.client
+        donnees.update(
+            telephone=client.telephone,
+            zone=client.zone_id,
+            point_eau_disponible=client.point_eau_disponible,
+        )
+    elif role in ('agent', 'chef_equipe'):
+        agent = utilisateur.agent
+        donnees.update(telephone=agent.telephone, role_agent=agent.role)
+    elif role == 'administrateur':
+        donnees['groupes'] = sorted(utilisateur.groups.values_list('name', flat=True))
+    return donnees
+
+
+# Décision provisoire du 22/12/2026 : champs que l'utilisateur modifie lui-même, par rôle.
+CHAMPS_COMMUNS = frozenset({'email', 'nom', 'prenom'})
+CHAMPS_AVEC_TELEPHONE = CHAMPS_COMMUNS | {'telephone'}
+CHAMPS_CLIENT = CHAMPS_AVEC_TELEPHONE | {'zone', 'point_eau_disponible'}
+
+
+def champs_modifiables(utilisateur):
+    """
+    Champs que l'utilisateur peut modifier sur son profil : email, nom, prenom et telephone
+    pour un Client, un Agent ou un Chef d'équipe ; zone et point_eau_disponible en plus pour
+    un Client. Un Administrateur (sans profil téléphone) ou un compte sans profil : email,
+    nom, prenom seulement.
+    """
+    role = utilisateur.get_role()
+    if role == 'client':
+        return CHAMPS_CLIENT
+    if role in ('agent', 'chef_equipe'):
+        return CHAMPS_AVEC_TELEPHONE
+    return CHAMPS_COMMUNS
+
+
+def verifier_champs_modifiables(utilisateur, champs_envoyes):
+    """
+    Refuse tout champ hors de la liste autorisée (username, role, is_active, is_staff...),
+    avec un message explicite rattaché au premier champ fautif (-> 400).
+    """
+    autorises = champs_modifiables(utilisateur)
+    for champ in sorted(set(champs_envoyes) - autorises):
+        raise ErreurMetier(
+            f"Le champ « {champ} » n'est pas modifiable. Champs modifiables : "
+            f"{', '.join(sorted(autorises))}.",
+            champ=champ,
+        )
+
+
+def _appliquer_profil_metier(utilisateur, donnees):
+    """Champs portés par le profil Client ou Agent (téléphone, zone, point d'eau)."""
+    role = utilisateur.get_role()
+    if role == 'client':
+        profil, champs = utilisateur.client, ('telephone', 'zone', 'point_eau_disponible')
+    elif role in ('agent', 'chef_equipe'):
+        profil, champs = utilisateur.agent, ('telephone',)
+    else:
+        return
+    modifies = [champ for champ in champs if champ in donnees]
+    for champ in modifies:
+        setattr(profil, champ, donnees[champ])
+    if modifies:
+        profil.save(update_fields=modifies)
+
+
+@transaction.atomic
+def modifier_profil(utilisateur, donnees):
+    """
+    Modifie le profil de l'utilisateur connecté (décision du 22/12/2026). `donnees` contient
+    des valeurs déjà typées (email valide, zone existante) ; ce service vérifie les champs
+    autorisés pour le rôle et que le téléphone n'est pas vide. Tout ou rien (transaction).
+    """
+    verifier_champs_modifiables(utilisateur, donnees)
+    if 'telephone' in donnees and not str(donnees['telephone']).strip():
+        raise ErreurMetier("Le téléphone ne peut pas être vide.", champ='telephone')
+    correspondance = {'email': 'email', 'nom': 'last_name', 'prenom': 'first_name'}
+    modifies = [champ for champ in correspondance if champ in donnees]
+    for champ in modifies:
+        setattr(utilisateur, correspondance[champ], donnees[champ])
+    if modifies:
+        utilisateur.save(update_fields=[correspondance[c] for c in modifies])
+    _appliquer_profil_metier(utilisateur, donnees)
+    return utilisateur

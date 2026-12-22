@@ -25,7 +25,7 @@ Dernière mise à jour du README : dimanche 18 octobre 2026 (voir le [journal de
 13. [Points ouverts](#13-points-ouverts)
 14. [Journal des étapes](#14-journal-des-étapes)
 15. [Conventions de travail](#15-conventions-de-travail)
-16. [Auteur et licence](#16-auteur-et-licence)
+16. [Auteur et remerciements](#16-auteur-et-remerciements)
 
 ---
 
@@ -91,12 +91,14 @@ Flutter, ciblant iOS et Android.
 
 ## 4. Structure du dépôt
 
-Dépôt : [github.com/n1n3t33n/Hygie](https://github.com/n1n3t33n/Hygie). Branche principale : `main`.
+Dépôt : [github.com/n1n3t33n/Hygie](https://github.com/n1n3t33n/Hygie). Branches : `main` (versions stables, taguées) et `develop` (intégration) ; voir [conventions de travail](#15-conventions-de-travail).
 
 Le dépôt contient l'ensemble du back-end du projet. Une fois le backend terminé, des branches dédiées seront créées, notamment pour le frontend, le mobile et le web.
 
 ```text
 Hygie/
+├── .github/workflows/tests.yml     # Intégration continue (tests à chaque push et PR)
+├── docs/                           # Contrat d'API mobile
 ├── code/
 │   └── hygie_backend/              # Projet Django (racine : manage.py, .env)
 │       ├── manage.py
@@ -107,7 +109,8 @@ Hygie/
 │       │   ├── reservations/
 │       │   ├── paiements/
 │       │   ├── missions/
-│       │   └── evaluations/
+│       │   ├── evaluations/
+│       │   └── pilotage/
 │       └── hygie_backend/          # Paquet de configuration
 │           ├── urls.py
 │           ├── asgi.py
@@ -120,17 +123,20 @@ Hygie/
 
 ## 5. Architecture du backend
 
-Le backend est organisé en cinq applications Django, une par domaine métier, regroupées dans `apps/` :
+Le backend est organisé en six applications Django, une par domaine métier, regroupées dans `apps/` :
 
 | App | Rôle | Dépend de |
 |---|---|---|
-| `comptes` | Utilisateurs, profils (Client, Agent, Administrateur), zones, authentification, permissions | aucune |
-| `reservations` | Véhicules, abonnements, réservations | `comptes` |
-| `paiements` | Paiements et tarifs (modèle `Tarif`) | `reservations` |
-| `missions` | Missions des agents | `comptes`, `reservations` |
-| `evaluations` | Évaluations des missions | `missions` |
+| `comptes` | Utilisateurs, profils (Client, Agent, Administrateur), zones, profil courant, mot de passe, sessions, permissions | aucune |
+| `reservations` | Véhicules, abonnements, réservations, expiration automatique | `comptes` |
+| `paiements` | Tarifs, enregistrement des paiements (qui confirment la réservation) | `reservations` |
+| `missions` | Tournées, missions, affectation des agents, exécution avec photos | `comptes`, `reservations` |
+| `evaluations` | Avis et signalements sur les missions | `missions` |
+| `pilotage` | Statistiques de l'Administrateur (lecture seule, aucun modèle) | toutes, sans réciproque |
 
 Ces dépendances proviennent du diagramme de packages UML. Elles déterminent l'ordre de développement : on commence par l'app dont les dépendances sont déjà terminées.
+
+Chaque app suit la même découpe : `models/`, `services/` (règles de gestion), `serializers/`, `views/`, `permissions.py`, `admin/`, `tests/`. Une règle violée lève `ErreurMetier` dans un service ; l'API la traduit en 400 (erreur sur un champ) ou 409 (état de l'objet incompatible).
 
 ### Convention fondamentale
 
@@ -138,7 +144,7 @@ Aucune logique métier dans les views. Tout calcul ou règle de gestion (par exe
 
 ### Migrations
 
-Les cinq apps sont migrées. Les migrations de `missions` et `evaluations` sont scindées en deux passes chacune. Ce comportement est attendu : il vient des clés étrangères croisées entre apps.
+Les apps sont migrées. Les groupes de capacités de l'Administrateur sont créés par des migrations de données, dans l'app propriétaire du modèle. Les migrations de `missions` et `evaluations` sont scindées en deux passes chacune. Ce comportement est attendu : il vient des clés étrangères croisées entre apps.
 
 ---
 
@@ -166,15 +172,18 @@ L'ajout d'un véhicule est une étape distincte, après l'inscription.
 
 ### Authentification JWT
 
-| Paramètre | Valeur |
-|---|---|
-| Durée du jeton d'accès | 60 minutes(en developpement) |
-| Durée du jeton de rafraîchissement | 30 jours(en developpement) |
-| Rotation des jetons de rafraîchissement | Oui |
-| Liste noire après rotation | Oui |
-| Mise à jour de `last_login` | Oui |
+| Paramètre | Développement | Production |
+|---|---|---|
+| Durée du jeton d'accès | 60 minutes | 15 minutes (`JWT_ACCES_MINUTES`) |
+| Durée du jeton de rafraîchissement | 30 jours | 7 jours (`JWT_RAFRAICHISSEMENT_JOURS`) |
+| Rotation des jetons de rafraîchissement | Oui | Oui |
+| Liste noire après rotation | Oui | Oui |
+| Mise à jour de `last_login` | Oui | Oui |
+| Limitation des requêtes | Non | 30/min anonyme, 600/h connecté |
 
-Claims personnalisées implémentées : `username`, `email`, `is_staff`, `is_superuser`. La claim `role` (`client`, `agent`, `chef_equipe`, `administrateur`) est prévue, calculée à partir des profils à la génération du jeton ; son implémentation n'est pas confirmée à ce jour. Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
+Claims personnalisées : `username`, `email`, `is_staff`, `is_superuser` et `role` (`client`, `agent`, `chef_equipe`, `administrateur`), calculée par `get_role()` à la génération du jeton (`apps/comptes/serializers/auth.py`). Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
+
+Changer de mot de passe ou désactiver un compte ferme toutes ses sessions : les jetons de rafraîchissement déjà émis sont mis en liste noire.
 
 Par défaut, toute vue de l'API exige un utilisateur authentifié (`IsAuthenticated`).
 
@@ -185,13 +194,22 @@ Par défaut, toute vue de l'API exige un utilisateur authentifié (`IsAuthentica
 
 `is_superuser` donne un accès sans restriction (compte d'amorçage du concepteur, créé automatiquement). La permission personnalisée `comptes.creer_administrateur` contrôle la création d'autres administrateurs. Elle n'est jamais attribuée par défaut, uniquement via un groupe.
 
-Groupes d'administrateur créés et vérifiés en base :
+Groupes d'administrateur, créés par migration :
 
-- « Administrateur - Gérer les zones »
-- « Administrateur - Gérer les utilisateurs »
-- « Administrateur - Consulter les statistiques »
+| Groupe | App |
+|---|---|
+| « Administrateur - Gérer les utilisateurs » | `comptes` |
+| « Administrateur - Gérer les zones » | `comptes` |
+| « Administrateur - Gérer les tarifs » | `comptes` |
+| « Administrateur - Consulter les statistiques » | `comptes` (utilisé par `pilotage`) |
+| « Administrateur - Consulter les véhicules » | `reservations` |
+| « Administrateur - Gérer les abonnements » | `reservations` |
+| « Administrateur - Gérer les réservations » | `reservations` |
+| « Administrateur - Gérer les paiements » | `paiements` |
+| « Administrateur - Consulter les missions » | `missions` |
+| « Administrateur - Consulter les évaluations » | `evaluations` |
 
-Groupe à créer : « Administrateur - Gérer les tarifs ».
+L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients.
 
 ---
 
@@ -206,22 +224,34 @@ Groupe à créer : « Administrateur - Gérer les tarifs ».
 | `Vehicule` | reservations | Immatriculation, type (`citadine`, `berline`, `suv_4x4`, `utilitaire`), lié à un Client |
 | `Abonnement` | reservations | Fréquence (`hebdomadaire`, `bimensuelle`, `mensuelle`), date de début et de fin, lié à un Client |
 | `Reservation` | reservations | Date, créneau (matin / soir), statut, lié à un Véhicule (0..1) et à un Abonnement (0..1) |
-| `Tarif` | paiements | Tarification |
+| `Tarif` | paiements | Tarification indicative |
+| `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
+| `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
+| `Mission` | missions | Exécution d'une réservation : agents (table `Realise`), démarrage, fin, photos avant et après |
+| `Avis` | evaluations | Note de 1 à 5 et commentaire, un par mission terminée |
+| `Signalement` | evaluations | Anomalie signalée par le client ou un agent sur une mission |
 
-### Règles de gestion des réservations
+### Règles de gestion
 
 | Règle | Contenu |
 |---|---|
-| RG3 | Gestion des créneaux |
-| RG4 | Annulation possible jusqu'à la veille |
+| RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
+| RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
+| RG4 | Le Client annule jusqu'à la veille ; l'Administrateur à tout moment avant la fin |
 | RG5 | Le véhicule est optionnel sur une réservation |
-| RG6 | Un créneau n'est pas partageable |
+| RG6 | Un client n'a qu'une réservation par date et créneau |
+| RG7 | Une mission ne se termine qu'après avoir été démarrée |
+| RG8 | Un Chef d'équipe n'encadre que sa propre tournée |
+| RG9 | Un avis n'est possible qu'après la fin de la mission |
+| RG10 | Paiement par mobile money uniquement |
+
+Les décisions provisoires du 22/12/2026 (paiement, missions, évaluations, statistiques) sont écrites dans la docstring de chaque service et dans les notes du backlog Notion.
 
 ### Cycle de vie d'une réservation
 
-`en_attente` puis `confirmee` puis `terminee`, ou `annulee` à tout moment avant la veille.
+`en_attente` puis `confirmee` (par un paiement ou par l'Administrateur) puis `terminee` (à la fin de la mission), ou `annulee` (client jusqu'à la veille, administrateur, ou expiration automatique d'une réservation restée en attente).
 
-Les états d'une mission sont dérivés des horodatages (pas de champ de statut littéral).
+Les états d'une mission (`planifiee`, `en_cours`, `terminee`) sont dérivés des horodatages (pas de champ de statut littéral).
 
 ---
 
@@ -352,8 +382,12 @@ python manage.py migrate
 python manage.py runserver
 
 # 8. Lancer les tests
-python manage.py test
+python manage.py test apps
 ```
+
+Les mêmes vérifications (`check`, `makemigrations --check`, `test apps`) tournent automatiquement sur GitHub Actions, avec PostgreSQL 16, à chaque push sur `main` ou `develop` et sur chaque Pull Request.
+
+Tâche quotidienne à planifier une fois l'hébergeur choisi : `python manage.py expirer_reservations` (`--dry-run` pour simuler).
 
 Le fichier `manage.py` utilise par défaut les réglages `hygie_backend.settings.development` (PostgreSQL local via `DATABASE_URL`, `DEBUG=True`).
 
@@ -377,6 +411,8 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 | `ALLOWED_HOSTS` | Hôtes autorisés, séparés par des virgules |
 | `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur back-office Next.js en local) |
 
+Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS) sont documentées dans `.env.example`.
+
 Le fichier `.env` contient des secrets : il ne doit jamais être envoyé sur GitHub.
 
 ---
@@ -399,8 +435,17 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | `/api/paiements/` | Routes de l'app `paiements` |
 | `/api/missions/` | Routes de l'app `missions` |
 | `/api/evaluations/` | Routes de l'app `evaluations` |
+| `/api/pilotage/statistiques/` | Statistiques de l'Administrateur (`?du=&au=`) |
 
-Le détail des routes de chaque app sera ajouté au fil de leur développement. L'affichage de `/api/docs/` n'a pas encore été validé.
+| App | Routes principales |
+|---|---|
+| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
+| `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
+| `paiements` | `tarifs/`, `paiements/` |
+| `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
+| `evaluations` | `avis/`, `signalements/` |
+
+Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -411,16 +456,21 @@ Le détail des routes de chaque app sera ajouté au fil de leur développement. 
 - [x] Modélisation MERISE (MCD v3)
 - [x] Modélisation UML (cas d'utilisation, classes, activité, séquences, états, déploiement, composants, packages)
 
-### Phase 2. Backend Django (en cours)
+### Phase 2. Backend Django (fonctionnellement terminée)
 
-- [x] Structure du projet et réglages séparés (base / développement / production)
-- [x] Cinq apps créées, modèles migrés
-- [x] Authentification JWT (connexion, rafraîchissement, vérification)
-- [x] App `comptes` terminée et commitée : inscription Client, création Agent/Administrateur réservée aux administrateurs habilités, CRUD complet Agent et Client (liste, détail, modification), désactivation de compte pour les trois profils, permissions à deux niveaux, création automatique du superuser, 21 tests passants
-- [ ] App `reservations` : en cours, non terminée. Ordre prévu : `Vehicule`, puis `Abonnement`, puis `Reservation` avec ses services (RG3 à RG6)
-- [ ] App `paiements`
-- [ ] App `missions`
-- [ ] App `evaluations`
+- [x] Structure du projet et réglages séparés (base / développement / production durcie)
+- [x] Authentification JWT (connexion, rafraîchissement avec rotation, vérification, claim `role`)
+- [x] App `comptes` : inscription, gestion des utilisateurs, désactivation, zones, profil courant, changement de mot de passe, fermeture des sessions
+- [x] App `reservations` : véhicules, abonnements, réservations (RG3 à RG6), expiration automatique
+- [x] App `paiements` : tarifs, enregistrement des paiements qui confirment la réservation
+- [x] App `missions` : tournées, missions, affectation, exécution avec photos (RG2, RG7, RG8)
+- [x] App `evaluations` : avis (RG9) et signalements
+- [x] App `pilotage` : statistiques de l'Administrateur
+- [x] Tests automatiques sur PostgreSQL 16 et intégration continue GitHub Actions
+- [x] Recette de bout en bout par l'API (34 étapes, du compte client à l'avis)
+- [ ] Contrôle visuel de `/api/docs/` dans un navigateur
+- [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
+- [ ] Mot de passe oublié, paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -439,11 +489,11 @@ Le détail des routes de chaque app sera ajouté au fil de leur développement. 
 
 | Point | Détail |
 |---|---|
-| Claim JWT `role` | Prévue, mais non confirmée comme implémentée. Seules `username`, `email`, `is_staff` et `is_superuser` le sont |
-| App `reservations` | Non terminée |
-| Groupe « Administrateur - Gérer les tarifs » | À créer. La migration écrite n'a jamais été exécutée ni confirmée ; elle dépend du modèle `Tarif` (app `paiements`), qui doit être migré |
-| Endpoint `GET /me/` | Jamais écrit, à ajouter si le besoin se confirme |
-| Swagger `/api/docs/` | Affichage non validé |
+| Décisions provisoires | Paiement non exigé avant une mission, remboursements différés, règles des missions, des évaluations et liste des statistiques : à valider (notes du backlog Notion) |
+| Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
+| Manques pour le mobile | Mot de passe oublié (canal à choisir) et paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
+| Notifications | Canal et budget à décider (Réf. 66) |
+| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
 | Licence | À définir |
 
 ---
@@ -454,6 +504,10 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-22 | Fin fonctionnelle du backend | Missions, évaluations, statistiques, CI GitHub Actions, réglages de production, fermeture des sessions, recette de bout en bout, contrat d'API mobile |
+| 2026-12-22 | Paiements | Tarifs et enregistrement des paiements qui confirment la réservation |
+| 2026-12-21 | Comptes finalisés, tests des réservations | Zones, profil courant, mot de passe ; 105 tests des règles de réservation |
+| 2026-12-21 | Remise en ordre du dépôt | Historique reconstitué en branches et tags `v0.1.0` à `v0.4.0`, `develop`, `.gitignore` à la racine, diagrammes rangés |
 | 2026-10-18 | Création du README | Premier README complet : présentation, architecture, installation, diagrammes, feuille de route |
 | Avant | App `comptes` terminée | Inscription, CRUD, désactivation, permissions, 21 tests passants |
 | Avant | Authentification JWT | Connexion, rafraîchissement avec rotation, vérification, claims personnalisées |
@@ -467,6 +521,8 @@ La plus récente en premier.
 - Avant d'écrire du code, les fichiers existants concernés sont relus.
 - La documentation n'est mise à jour qu'après validation explicite de l'étape.
 - Aucune logique métier dans les views (voir [architecture du backend](#5-architecture-du-backend)).
+- Git Flow allégé : une branche par tâche (`feature/`, `fix/`, `test/`, `docs/`, `chore/`, `ci/`) partie de `develop`, fusionnée par Pull Request une fois la CI verte ; `main` ne reçoit que des versions taguées. Messages de commit conventionnels, en français.
+- Lire l'historique par branche fusionnée : `git log --oneline --first-parent develop`.
 
 ---
 
