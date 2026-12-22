@@ -110,7 +110,20 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ),
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    # Taux par portée nommée (ScopedRateThrottle), actifs dans tous les environnements.
+    # production.py fusionne ses propres taux avec celui-ci au lieu de le remplacer.
+    'DEFAULT_THROTTLE_RATES': {
+        # Mot de passe oublié (décision du 22/12/2026) : freine les essais de codes en masse.
+        'mot_de_passe_oublie': env('LIMITE_MOT_DE_PASSE_OUBLIE', default='5/minute'),
+    },
 }
+
+# --- E-mail (mot de passe oublié, décision du 22/12/2026) ---
+# EMAIL_URL en développement : « consolemail:// » affiche les e-mails dans la console.
+# En production : une URL SMTP, ex. smtp+tls://utilisateur:motdepasse@smtp.exemple.com:587
+EMAIL_CONFIG = env.email_url('EMAIL_URL', default='consolemail://')
+vars().update(EMAIL_CONFIG)
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Hygie Sanitaire <no-reply@hygie.ci>')
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
