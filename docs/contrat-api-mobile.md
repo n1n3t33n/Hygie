@@ -28,6 +28,8 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Connexion | `POST /api/auth/login/` | Disponible |
 | Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
+| Mot de passe oublié (étape 1) | `POST /api/comptes/mot-de-passe-oublie/` (`email`, sans connexion) : toujours 202 avec le même message, que l'adresse existe ou non ; un code à 6 chiffres, valable 15 minutes, est envoyé par e-mail (3 codes par heure et par compte au plus) | Disponible |
+| Mot de passe oublié (étape 2) | `POST /api/comptes/mot-de-passe-oublie/confirmer/` (`email`, `code`, `nouveau_mot_de_passe`) : 200 et toutes les sessions sont fermées ; 400 « Code invalide ou expiré. » pour toute cause d'échec (5 essais par code) ; 400 sur `nouveau_mot_de_passe` si la politique n'est pas respectée ; 429 au-delà de 5 appels par minute | Disponible |
 | Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) | Disponible |
 | Mes abonnements | `/api/reservations/abonnements/` (souscription ; fin via `PATCH date_fin`) | Disponible |
 | Tarifs | `GET /api/paiements/tarifs/` (public, tarifs actifs) | Disponible |
@@ -44,7 +46,7 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Écran | Route | Qui | État |
 |---|---|---|---|
-| Connexion, profil (téléphone modifiable), mot de passe | comme pour le Client | tous | Disponible |
+| Connexion, profil (téléphone modifiable), mot de passe, mot de passe oublié | comme pour le Client | tous | Disponible |
 | Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible ; chaque mission porte `detail_reservation` (date, créneau, statut, client avec téléphone, `lieu` figé : zone, repère, latitude, longitude, véhicule) |
 | Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 10 Mo max) | agent affecté ou chef | Disponible |
 | Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`, 10 Mo max) ; termine aussi la réservation | agent affecté ou chef | Disponible |
@@ -60,6 +62,5 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Manque | Conséquence pour le mobile | Piste |
 |---|---|---|
-| Pas de « mot de passe oublié » | Un utilisateur qui a oublié son mot de passe dépend d'un Administrateur | Réinitialisation par code (canal à choisir) |
 | Pas de paiement depuis l'app | Le client paie hors application ; l'Administrateur saisit le paiement | Intégration mobile money (phase 4) |
 | Pas de notifications | Ni confirmation, ni rappel, ni suivi en temps réel | Décision Réf. 66 (canal et budget) |

@@ -2,10 +2,12 @@
 Unicité de l'adresse e-mail (décision validée du 22/12/2026) : une adresse renseignée
 n'appartient qu'à un seul compte, sans tenir compte des majuscules (« Awa@Mail.ci » et
 « awa@mail.ci » sont la même adresse). L'e-mail reste facultatif : une adresse vide n'est
-pas concernée. Prépare le « mot de passe oublié » par e-mail.
+pas concernée. Sert au « mot de passe oublié » par e-mail (envoi du code en bas de ce module).
 
 Garde-fou en base : contrainte utilisateur_email_unique_insensible_casse.
 """
+from django.core.mail import send_mail
+
 from apps.comptes.models.utilisateur import Utilisateur
 
 from .exceptions import ErreurMetier
@@ -31,3 +33,22 @@ def verifier_email_disponible(email, utilisateur=None):
         autres = autres.exclude(pk=utilisateur.pk)
     if autres.exists():
         raise ErreurMetier(MESSAGE_EMAIL_PRIS, champ='email')
+
+
+def envoyer_code_reinitialisation(utilisateur, code, duree_validite):
+    """
+    E-mail du code de « mot de passe oublié » (décision du 22/12/2026) : le code, sa durée
+    de validité, et la consigne d'ignorer le message en cas de demande non sollicitée.
+    """
+    minutes = int(duree_validite.total_seconds() // 60)
+    corps = (
+        f"Bonjour {utilisateur.first_name or utilisateur.username},\n\n"
+        f"Votre code de réinitialisation du mot de passe Hygie Sanitaire est : {code}\n\n"
+        f"Il est valable {minutes} minutes.\n\n"
+        "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : "
+        "votre mot de passe actuel reste inchangé.\n"
+    )
+    send_mail(
+        subject="Votre code de réinitialisation Hygie Sanitaire",
+        message=corps, from_email=None, recipient_list=[utilisateur.email],
+    )
