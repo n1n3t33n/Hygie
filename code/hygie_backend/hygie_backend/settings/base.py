@@ -125,7 +125,7 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Hygie Sanitaire API',
     'DESCRIPTION': "API du service de lavage automobile à domicile Hygie Sanitaire",
-    'VERSION': '0.1.0',
+    'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
 }
 
