@@ -7,7 +7,7 @@ Décisions appliquées (22/12/2026, provisoires) :
        par le modèle) ; date de paiement par défaut « maintenant », jamais dans le futur ;
   P2 — plusieurs paiements par réservation (acompte puis solde), sans plafond : le montant
        facturé n'est pas relié au catalogue des tarifs (décision du 07/09/2026) ;
-  P3 — une réservation annulée n'accepte aucun paiement (remboursements : Réf. 35, différé) ;
+  P3 — une réservation annulée n'accepte aucun paiement (remboursements enregistrés hors application : services/remboursements.py) ;
        une réservation terminée en accepte encore (solde réglé après le lavage) ;
   P4 — le paiement d'une réservation « en attente » la confirme, dans la même transaction.
        Si elle ne peut plus être confirmée (date dépassée), le paiement est refusé et rien
@@ -16,6 +16,8 @@ Décisions appliquées (22/12/2026, provisoires) :
 from decimal import Decimal
 
 from django.db import transaction
+from django.db.models import Sum, Value
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from apps.paiements.models import Paiement
@@ -35,10 +37,15 @@ def paiements_accessibles(utilisateur):
     """
     role = utilisateur.get_role()
     if role == 'client':
-        return Paiement.objects.filter(reservation__client=utilisateur.client)
-    if role == 'administrateur':
-        return Paiement.objects.all()
-    return Paiement.objects.none()
+        queryset = Paiement.objects.filter(reservation__client=utilisateur.client)
+    elif role == 'administrateur':
+        queryset = Paiement.objects.all()
+    else:
+        return Paiement.objects.none()
+    # Décision du 22/12/2026 : montant déjà remboursé, calculé en une requête (pas de N+1).
+    return queryset.annotate(
+        montant_rembourse=Coalesce(Sum('remboursements__montant'), Value(Decimal('0.00'))),
+    )
 
 
 def verifier_paiement(*, reservation, montant, date_paiement=None):
