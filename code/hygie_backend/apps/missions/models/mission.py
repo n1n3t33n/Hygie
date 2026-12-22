@@ -6,6 +6,13 @@ from apps.reservations.models import Reservation
 from .tournee import Tournee
 
 
+class StatutMission(models.TextChoices):
+    """États dérivés d'une mission (jamais stockés : voir Mission.statut)."""
+    PLANIFIEE = 'planifiee', 'Planifiée'
+    EN_COURS = 'en_cours', 'En cours'
+    TERMINEE = 'terminee', 'Terminée'
+
+
 class Mission(models.Model):
     """
     Mission d'exécution d'un lavage (entité MISSION du MCD v3).
@@ -49,20 +56,29 @@ class Mission(models.Model):
         constraints = [
             models.CheckConstraint(
                 # RG7 : terminée seulement si démarrée au préalable
-                check=models.Q(terminee_le__isnull=True) | models.Q(demarree_le__isnull=False),
+                condition=models.Q(terminee_le__isnull=True) | models.Q(demarree_le__isnull=False),
                 name='mission_terminee_apres_demarree',
             ),
             models.CheckConstraint(
                 # RG2 : photo avant obligatoire dès que démarrée
-                check=models.Q(demarree_le__isnull=True) | ~models.Q(photo_avant=''),
+                condition=models.Q(demarree_le__isnull=True) | ~models.Q(photo_avant=''),
                 name='mission_photo_avant_si_demarree',
             ),
             models.CheckConstraint(
                 # RG2 : photo après obligatoire dès que terminée
-                check=models.Q(terminee_le__isnull=True) | ~models.Q(photo_apres=''),
+                condition=models.Q(terminee_le__isnull=True) | ~models.Q(photo_apres=''),
                 name='mission_photo_apres_si_terminee',
             ),
         ]
+
+    @property
+    def statut(self):
+        """État dérivé des deux horodatages (voir la docstring de la classe)."""
+        if self.demarree_le is None:
+            return StatutMission.PLANIFIEE
+        if self.terminee_le is None:
+            return StatutMission.EN_COURS
+        return StatutMission.TERMINEE
 
     def __str__(self):
         return f"Mission #{self.id_mission} — {self.reservation}"
