@@ -127,6 +127,8 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': "API du service de lavage automobile à domicile Hygie Sanitaire",
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    # Mêmes choix (Wave, Orange Money, MTN Money) pour Paiement et Remboursement.
+    'ENUM_NAME_OVERRIDES': {'ModePaiementEnum': 'apps.paiements.models.ModePaiement'},
 }
 
 # --- CORS (Flutter mobile + futur back-office Next.js) ---

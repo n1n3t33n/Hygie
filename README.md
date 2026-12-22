@@ -129,7 +129,7 @@ Le backend est organisé en six applications Django, une par domaine métier, re
 |---|---|---|
 | `comptes` | Utilisateurs, profils (Client, Agent, Administrateur), zones, profil courant, mot de passe, sessions, permissions | aucune |
 | `reservations` | Véhicules, abonnements, réservations, expiration automatique | `comptes` |
-| `paiements` | Tarifs, enregistrement des paiements (qui confirment la réservation) | `reservations` |
+| `paiements` | Tarifs, enregistrement des paiements (qui confirment la réservation) et des remboursements faits hors application | `reservations` |
 | `missions` | Tournées, missions, affectation des agents, exécution avec photos | `comptes`, `reservations` |
 | `evaluations` | Avis et signalements sur les missions | `missions` |
 | `pilotage` | Statistiques de l'Administrateur (lecture seule, aucun modèle) | toutes, sans réciproque |
@@ -226,6 +226,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | `Reservation` | reservations | Date, créneau (matin / soir), statut, lié à un Véhicule (0..1) et à un Abonnement (0..1) |
 | `Tarif` | paiements | Tarification indicative |
 | `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
+| `Remboursement` | paiements | Remboursement d'un Paiement fait à la main hors application, enregistré par l'Administrateur : montant, mode, date, motif ; jamais modifiable ni supprimable |
 | `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
 | `Mission` | missions | Exécution d'une réservation : agents (table `Realise`), démarrage, fin, photos avant et après |
 | `Avis` | evaluations | Note de 1 à 5 et commentaire, un par mission terminée |
@@ -441,7 +442,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 |---|---|
 | `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
 | `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
-| `paiements` | `tarifs/`, `paiements/` |
+| `paiements` | `tarifs/`, `paiements/`, `remboursements/` |
 | `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
 
@@ -489,7 +490,7 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 
 | Point | Détail |
 |---|---|
-| Décisions provisoires | Paiement non exigé avant une mission, remboursements différés, règles des missions, des évaluations et liste des statistiques : à valider (notes du backlog Notion) |
+| Décisions du 22/12/2026 | Validées : paiement non exigé avant le lavage, remboursements faits hors application et enregistrés par l'Administrateur, lieu figé sur la réservation, règles des missions et des évaluations. Reste à valider : la liste des statistiques |
 | Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
 | Manques pour le mobile | Mot de passe oublié (canal à choisir) et paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
 | Notifications | Canal et budget à décider (Réf. 66) |

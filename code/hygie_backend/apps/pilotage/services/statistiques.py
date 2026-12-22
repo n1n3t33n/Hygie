@@ -6,6 +6,10 @@ Décision provisoire du 22/12/2026 (liste à valider, facile à compléter) : su
   - réservations  : par date de réservation, total, répartition par statut et motifs
                     d'annulation ;
   - paiements     : par date de paiement, nombre, montant total et répartition par mode ;
+                    remboursements (enregistrés hors application, décision du 22/12/2026) comptés
+                    selon leur date de remboursement : montant_rembourse et montant_net
+                    (= montant_total - montant_rembourse, négatif si le remboursé dépasse l'encaissé
+                    de la période) ;
   - missions      : nombre de missions terminées dans la période ;
   - avis          : avis des missions terminées dans la période, nombre et note moyenne
                     (un avis n'a pas de date propre) ;
@@ -15,6 +19,7 @@ Décision provisoire du 22/12/2026 (liste à valider, facile à compléter) : su
 Lecture seule : aucune donnée n'est modifiée.
 """
 import datetime
+from decimal import Decimal
 
 from django.db.models import Avg, Count, Sum
 from django.utils import timezone
@@ -22,7 +27,7 @@ from django.utils import timezone
 from apps.comptes.models import Client
 from apps.evaluations.models import Avis, Signalement, TypeSignalement
 from apps.missions.models import Mission
-from apps.paiements.models import Paiement
+from apps.paiements.models import Paiement, Remboursement
 from apps.paiements.models.paiement import ModePaiement
 from apps.reservations.models import Reservation, StatutReservation
 from apps.reservations.models.reservation import MotifAnnulation
@@ -80,10 +85,15 @@ def _paiements(debut, fin):
             nombre=Count('pk'), montant=Sum('montant'),
         )
     }
-    total = paiements.aggregate(montant=Sum('montant'))['montant'] or 0
+    total = paiements.aggregate(montant=Sum('montant'))['montant'] or Decimal('0')
+    rembourse = Remboursement.objects.filter(
+        date_remboursement__gte=debut, date_remboursement__lt=fin,
+    ).aggregate(montant=Sum('montant'))['montant'] or Decimal('0')
     return {
         'nombre': paiements.count(),
         'montant_total': f'{total:.2f}',
+        'montant_rembourse': f'{rembourse:.2f}',
+        'montant_net': f'{total - rembourse:.2f}',
         'par_mode': {
             mode: {
                 'nombre': par_mode.get(mode, {}).get('nombre', 0),

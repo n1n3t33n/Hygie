@@ -33,7 +33,8 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Tarifs | `GET /api/paiements/tarifs/` (public, tarifs actifs) | Disponible |
 | Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `vehicule` et `abonnement` facultatifs) | Disponible |
 | Mes réservations | `GET /api/reservations/reservations/` ; annuler : `POST …/{id}/annuler/` (jusqu'à la veille) | Disponible |
-| Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur |
+| Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur ; chaque paiement expose `montant_rembourse` |
+| Mes remboursements | `GET /api/paiements/remboursements/` (`?paiement=<id>`, `?reservation=<id>`), `GET /api/paiements/remboursements/<id>/` | Lecture seule ; remboursement fait à la main par Hygie (hors application) et enregistré par l'Administrateur : à afficher dans l'écran Paiements du Client |
 | Suivi du lavage | `GET /api/missions/missions/` : statut `planifiee`, `en_cours`, `terminee` et URL des photos avant et après | Disponible |
 | Donner un avis | `POST /api/evaluations/avis/` (`mission`, `note` de 1 à 5, `commentaire`), mission terminée, un seul par mission | Disponible |
 | Signaler un problème | `POST /api/evaluations/signalements/` (`mission`, `description`), dès le démarrage | Disponible |
