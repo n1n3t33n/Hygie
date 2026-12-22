@@ -12,7 +12,9 @@ Décision provisoire du 22/12/2026 (liste à valider, facile à compléter) : su
                     de la période) ;
   - missions      : nombre de missions terminées dans la période ;
   - avis          : avis des missions terminées dans la période, nombre et note moyenne
-                    (un avis n'a pas de date propre) ;
+                    (un avis n'a pas de date propre) ; les avis masqués par la modération
+                    (décision du 22/12/2026) sont exclus du nombre et de la moyenne et
+                    comptés à part dans `masques` ;
   - signalements  : signalements des missions démarrées dans la période, par type
                     (un signalement n'a pas de date propre) ;
   - clients       : nouveaux comptes Client créés dans la période.
@@ -106,10 +108,11 @@ def _paiements(debut, fin):
 
 def _avis(debut, fin):
     avis = Avis.objects.filter(mission__terminee_le__gte=debut, mission__terminee_le__lt=fin)
-    resultat = avis.aggregate(nombre=Count('pk'), moyenne=Avg('note'))
+    resultat = avis.filter(masque=False).aggregate(nombre=Count('pk'), moyenne=Avg('note'))
     moyenne = resultat['moyenne']
     return {
         'nombre': resultat['nombre'],
+        'masques': avis.filter(masque=True).count(),
         'note_moyenne': round(float(moyenne), DECIMALES_NOTE) if moyenne is not None else None,
     }
 

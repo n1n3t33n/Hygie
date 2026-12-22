@@ -79,13 +79,22 @@ class DemarrageMissionTests(_ExecutionBase):
         self.assertEqual(contexte.exception.champ, 'photo_avant')
         self.assertIsNone(Mission.objects.get(pk=self.mission.pk).demarree_le)
 
-    def test_photo_de_plus_de_5_mo_refusee(self):
+    def test_photo_de_plus_de_10_mo_refusee(self):
         trop_lourde = creer_png_lourd(service.TAILLE_MAX_PHOTO + 1)
         with self.assertRaises(ErreurMetier) as contexte:
             self.demarrer(photo=trop_lourde)
         self.assertEqual(contexte.exception.champ, 'photo_avant')
 
-    def test_photo_de_exactement_5_mo_acceptee(self):
+    def test_la_taille_maximale_est_de_10_mo_decision_du_22_12_2026(self):
+        self.assertEqual(service.TAILLE_MAX_PHOTO, 10 * 1024 * 1024)
+
+    def test_photo_de_9_mo_acceptee_et_de_11_mo_refusee(self):
+        mission = self.demarrer(photo=creer_png_lourd(9 * 1024 * 1024))
+        self.assertEqual(mission.statut, 'en_cours')
+        with self.assertRaises(ErreurMetier):
+            service._verifier_photo(creer_png_lourd(11 * 1024 * 1024), 'photo_avant')
+
+    def test_photo_de_exactement_10_mo_acceptee(self):
         mission = self.demarrer(photo=creer_png_lourd(service.TAILLE_MAX_PHOTO))
         self.assertEqual(mission.statut, 'en_cours')
 
@@ -154,7 +163,7 @@ class TerminaisonMissionTests(_ExecutionBase):
             )
         self.assertEqual(contexte.exception.champ, 'photo_apres')
 
-    def test_photo_apres_de_plus_de_5_mo_refusee(self):
+    def test_photo_apres_de_plus_de_10_mo_refusee(self):
         with self.assertRaises(ErreurMetier) as contexte:
             self.terminer(photo=creer_png_lourd(service.TAILLE_MAX_PHOTO + 1))
         self.assertEqual(contexte.exception.champ, 'photo_apres')

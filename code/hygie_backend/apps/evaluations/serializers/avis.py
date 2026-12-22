@@ -33,6 +33,43 @@ class AvisSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Avis
-        fields = ['id_avis', 'mission', 'note', 'commentaire']
-        read_only_fields = ['id_avis']
+        fields = [
+            'id_avis', 'mission', 'note', 'commentaire', 'cree_le', 'modifie_le',
+            'masque', 'masque_le', 'motif_masquage',
+        ]
+        read_only_fields = [
+            'id_avis', 'cree_le', 'modifie_le', 'masque', 'masque_le', 'motif_masquage',
+        ]
         validators = []
+
+    def to_representation(self, instance):
+        """Le détail de la modération (date, motif) n'est montré qu'à l'Administrateur."""
+        donnees = super().to_representation(instance)
+        request = self.context.get('request')
+        if request is None or request.user.get_role() != 'administrateur':
+            donnees.pop('masque_le')
+            donnees.pop('motif_masquage')
+        return donnees
+
+
+class AvisModificationSerializer(serializers.Serializer):
+    """
+    Corps de PATCH /avis/<id>/ (décision du 22/12/2026) : seuls `note` et `commentaire` sont
+    modifiables ; tout autre champ (mission, dates, modération...) est refusé en 400. Les
+    règles (note valide, délai de 48 h, avis masqué) sont dans services/avis.py.
+    """
+    note = serializers.IntegerField(required=False)
+    commentaire = serializers.CharField(required=False, allow_blank=True)
+
+    def to_internal_value(self, data):
+        interdits = sorted(set(data) - set(self.fields))
+        if interdits:
+            raise serializers.ValidationError({
+                nom: ["Ce champ n'est pas modifiable."] for nom in interdits
+            })
+        return super().to_internal_value(data)
+
+
+class MasquageAvisSerializer(serializers.Serializer):
+    """Corps facultatif de POST /avis/<id>/masquer/ ; la longueur du motif est contrôlée par le service."""
+    motif = serializers.CharField(required=False, allow_blank=True)

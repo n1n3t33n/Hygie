@@ -9,8 +9,8 @@ Décisions provisoires du 22/12/2026 :
   M6 terminer — la mission est en cours (RG7) ; la photo après est obligatoire (RG2) ;
        terminee_le = maintenant ET la réservation passe à « terminée » dans la même
        transaction : si elle refuse, rien n'est enregistré ;
-  photos — 5 Mo au plus (TAILLE_MAX_PHOTO) ; la validité d'image est contrôlée par la
-       couche API (champ ImageField).
+  photos — 10 Mo au plus (TAILLE_MAX_PHOTO, relevée de 5 à 10 Mo par la décision du
+       22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField).
 Les dates sont comparées en jour local (Africa/Abidjan).
 """
 from django.db import transaction
@@ -23,7 +23,7 @@ from apps.reservations.services.reservations import terminer_reservation
 
 from .exceptions import ActionNonAutorisee
 
-TAILLE_MAX_PHOTO = 5 * 1024 * 1024  # 5 Mo
+TAILLE_MAX_PHOTO = 10 * 1024 * 1024  # 10 Mo
 
 
 def peut_executer(mission, utilisateur):
@@ -35,7 +35,7 @@ def peut_executer(mission, utilisateur):
 
 
 def _verifier_photo(photo, champ):
-    """RG2 : photo obligatoire, 5 Mo au plus."""
+    """RG2 : photo obligatoire, 10 Mo au plus (TAILLE_MAX_PHOTO)."""
     if not photo:
         raise ErreurMetier("Une photo est obligatoire.", champ=champ)
     if photo.size > TAILLE_MAX_PHOTO:

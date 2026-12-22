@@ -208,8 +208,9 @@ Groupes d'administrateur, créés par migration :
 | « Administrateur - Gérer les paiements » | `paiements` |
 | « Administrateur - Consulter les missions » | `missions` |
 | « Administrateur - Consulter les évaluations » | `evaluations` |
+| « Administrateur - Modérer les avis » | `evaluations` (masquer / réafficher un avis) |
 
-L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients.
+L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients (seule exception : la modération des avis, qui permet de les masquer sans les modifier).
 
 ---
 
