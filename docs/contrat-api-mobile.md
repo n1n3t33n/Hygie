@@ -1,0 +1,65 @@
+# Contrat d'API : applications mobiles Client et Agent
+
+État au 22 décembre 2026 (Réf. 71 du backlog). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
+
+## Règles communes
+
+| Sujet | Contrat |
+|---|---|
+| Base | `https://<hôte>/api/` ; JSON en entrée et en sortie, sauf les photos (multipart) |
+| Connexion | `POST /api/auth/login/` (`username`, `password`) renvoie `access` et `refresh` |
+| Appels authentifiés | en-tête `Authorization: Bearer <access>` |
+| Jeton expiré | `POST /api/auth/refresh/` (`refresh`) renvoie un nouveau couple ; l'ancien `refresh` est mis en liste noire (rotation) |
+| Durées | développement : accès 60 min, rafraîchissement 30 jours ; production : 15 min et 7 jours (réglables) |
+| Rôle | lu dans le jeton d'accès, claim `role` : `client`, `agent`, `chef_equipe` ou `administrateur` |
+| Identifiant | claim `user_id` ; c'est aussi l'identifiant du profil Client ou Agent |
+| Erreurs | 400 : `{"<champ>": ["message"]}` ; 401 : non connecté ; 403 : rôle non autorisé ; 404 : objet inexistant ou non visible ; 405 : méthode non proposée ; 409 : `{"detail": "message"}`, action refusée par l'état de l'objet |
+| Listes | réservations, paiements, tournées, missions, avis, signalements : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
+| Limitation | production : 30 requêtes/min sans connexion, 600/h une fois connecté (429 au-delà) |
+| Fuseau | dates au format `AAAA-MM-JJ`, jour local Africa/Abidjan |
+
+Attention au nom du rôle Agent : à la création d'un compte (par l'Administrateur), la valeur est `agent_laveur` ; dans le jeton, le rôle vaut `agent`.
+
+## Application Client
+
+| Écran | Route | État |
+|---|---|---|
+| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` | Disponible |
+| Connexion | `POST /api/auth/login/` | Disponible |
+| Mon profil | `GET /api/comptes/me/` | Lecture seule (voir manques) |
+| Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
+| Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) | Disponible |
+| Mes abonnements | `/api/reservations/abonnements/` (souscription ; fin via `PATCH date_fin`) | Disponible |
+| Tarifs | `GET /api/paiements/tarifs/` (public, tarifs actifs) | Disponible |
+| Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `vehicule` et `abonnement` facultatifs) | Disponible |
+| Mes réservations | `GET /api/reservations/reservations/` ; annuler : `POST …/{id}/annuler/` (jusqu'à la veille) | Disponible |
+| Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur |
+| Suivi du lavage | `GET /api/missions/missions/` : statut `planifiee`, `en_cours`, `terminee` et URL des photos avant et après | Disponible |
+| Donner un avis | `POST /api/evaluations/avis/` (`mission`, `note` de 1 à 5, `commentaire`), mission terminée, un seul par mission | Disponible |
+| Signaler un problème | `POST /api/evaluations/signalements/` (`mission`, `description`), dès le démarrage | Disponible |
+
+## Application Agent (agent laveur et chef d'équipe)
+
+| Écran | Route | Qui | État |
+|---|---|---|---|
+| Connexion, profil, mot de passe | comme pour le Client | tous | Disponible |
+| Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible, détail incomplet (voir manques) |
+| Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 5 Mo max) | agent affecté ou chef | Disponible |
+| Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`) ; termine aussi la réservation | agent affecté ou chef | Disponible |
+| Signaler | `POST /api/evaluations/signalements/` | agent affecté ou chef | Disponible |
+| Réservations à planifier | `GET /api/missions/reservations-a-planifier/?date=AAAA-MM-JJ` (client, créneau, véhicule, zone) | chef | Disponible |
+| Mes tournées | `/api/missions/tournees/` (création pour une date à venir) | chef | Disponible |
+| Créer une mission | `POST /api/missions/missions/` (`reservation` confirmée, `tournee`, `agents`) | chef de la tournée | Disponible, mais voir manques |
+| Changer les agents | `PATCH /api/missions/missions/{id}/` (`agents`) tant que la mission est planifiée | chef de la tournée | Disponible |
+| Avis reçus | `GET /api/evaluations/avis/` | missions concernées | Disponible |
+
+## Manques identifiés
+
+| Manque | Conséquence pour le mobile | Piste |
+|---|---|---|
+| Une mission ne montre que l'identifiant de sa réservation ; un agent ne peut pas lire la réservation | L'agent ne voit ni l'adresse (zone), ni le véhicule, ni le créneau, ni le contact du client une fois la mission planifiée | Ajouter ces informations, en lecture seule, au détail d'une mission |
+| La liste des agents est réservée à l'Administrateur (`view_agent`) | Le chef d'équipe ne peut pas choisir les agents à affecter | Route de lecture des agents actifs ouverte au chef d'équipe |
+| `/api/comptes/me/` est en lecture seule | Pas de modification du téléphone, de la zone ou du point d'eau depuis l'app | `PATCH /api/comptes/me/` sur les champs autorisés |
+| Pas de « mot de passe oublié » | Un utilisateur qui a oublié son mot de passe dépend d'un Administrateur | Réinitialisation par code (canal à choisir) |
+| Pas de paiement depuis l'app | Le client paie hors application ; l'Administrateur saisit le paiement | Intégration mobile money (phase 4) |
+| Pas de notifications | Ni confirmation, ni rappel, ni suivi en temps réel | Décision Réf. 66 (canal et budget) |
