@@ -1,5 +1,6 @@
-from django.db import transaction
+from django.db import IntegrityError, transaction
 
+from . import emails as service_emails
 from . import lieu as regles_lieu
 from .exceptions import ErreurMetier
 
@@ -111,22 +112,34 @@ def _lieu_client_verifie(utilisateur, donnees):
     return donnees
 
 
+def _enregistrer_utilisateur(utilisateur, champs):
+    """Enregistre ; une adresse prise entre-temps (contrainte en base) devient une erreur 400."""
+    try:
+        with transaction.atomic():
+            utilisateur.save(update_fields=champs)
+    except IntegrityError:
+        raise ErreurMetier(service_emails.MESSAGE_EMAIL_PRIS, champ='email')
+
+
 @transaction.atomic
 def modifier_profil(utilisateur, donnees):
     """
     Modifie le profil de l'utilisateur connecté (décision du 22/12/2026). `donnees` contient
     des valeurs déjà typées (email valide, zone existante) ; ce service vérifie les champs
-    autorisés pour le rôle et que le téléphone n'est pas vide. Tout ou rien (transaction).
+    autorisés pour le rôle, que le téléphone n'est pas vide et que l'e-mail n'est pas déjà
+    pris par un autre compte (insensible à la casse). Tout ou rien (transaction).
     """
     verifier_champs_modifiables(utilisateur, donnees)
     if 'telephone' in donnees and not str(donnees['telephone']).strip():
         raise ErreurMetier("Le téléphone ne peut pas être vide.", champ='telephone')
     donnees = _lieu_client_verifie(utilisateur, donnees)
+    if 'email' in donnees:
+        service_emails.verifier_email_disponible(donnees['email'], utilisateur)
     correspondance = {'email': 'email', 'nom': 'last_name', 'prenom': 'first_name'}
     modifies = [champ for champ in correspondance if champ in donnees]
     for champ in modifies:
         setattr(utilisateur, correspondance[champ], donnees[champ])
     if modifies:
-        utilisateur.save(update_fields=[correspondance[c] for c in modifies])
+        _enregistrer_utilisateur(utilisateur, [correspondance[c] for c in modifies])
     _appliquer_profil_metier(utilisateur, donnees)
     return utilisateur

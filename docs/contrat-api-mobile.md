@@ -24,7 +24,7 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Écran | Route | État |
 |---|---|---|
-| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` | Disponible |
+| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` ; `email` facultatif mais unique, sans tenir compte des majuscules (adresse déjà prise : 400 sur `email`) | Disponible |
 | Connexion | `POST /api/auth/login/` | Disponible |
 | Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |

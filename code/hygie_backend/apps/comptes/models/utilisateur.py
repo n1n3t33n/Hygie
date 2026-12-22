@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.functions import Lower
 
 from .agent import Role as AgentRole
 
@@ -27,6 +28,17 @@ class Utilisateur(AbstractUser):
         db_table = 'utilisateur'
         verbose_name = 'Utilisateur'
         verbose_name_plural = 'Utilisateurs'
+        constraints = [
+            # Décision du 22/12/2026 : une adresse e-mail renseignée n'appartient qu'à un
+            # compte, sans tenir compte des majuscules ; l'e-mail reste facultatif (vide
+            # autorisé pour plusieurs comptes). Contrôle avec message clair :
+            # services/emails.py.
+            models.UniqueConstraint(
+                Lower('email'),
+                condition=~models.Q(email=''),
+                name='utilisateur_email_unique_insensible_casse',
+            ),
+        ]
 
     def get_role(self):
         """
