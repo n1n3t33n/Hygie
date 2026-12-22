@@ -35,11 +35,32 @@ class Client(models.Model):
         default=False,
         help_text="RG1 : un point d'eau accessible est requis pour pouvoir réserver.",
     )
+    # Dernier lieu de lavage mémorisé (décision du 22/12/2026) : pré-remplit la prochaine
+    # réservation. Chaque réservation garde sa propre copie du lieu (app reservations).
+    repere = models.CharField(
+        max_length=500, blank=True, default='',
+        help_text="Repère du lieu de lavage : rue, portail, bâtiment, point connu...",
+    )
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
 
     class Meta:
         db_table = 'client'
         verbose_name = 'Client'
         verbose_name_plural = 'Clients'
+        constraints = [
+            # Position GPS : les deux coordonnées ou aucune, dans les bornes terrestres.
+            models.CheckConstraint(
+                condition=(
+                    models.Q(latitude__isnull=True, longitude__isnull=True)
+                    | models.Q(
+                        latitude__gte=-90, latitude__lte=90,
+                        longitude__gte=-180, longitude__lte=180,
+                    )
+                ),
+                name='client_coordonnees_coherentes',
+            ),
+        ]
 
     def __str__(self):
         return self.utilisateur.get_full_name() or self.utilisateur.username

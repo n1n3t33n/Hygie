@@ -28,14 +28,20 @@ class _VehiculeDetailSerializer(serializers.Serializer):
     type_vehicule = serializers.CharField()
 
 
+class _LieuSerializer(serializers.Serializer):
+    zone = _ZoneDetailSerializer()
+    repere = serializers.CharField()
+    latitude = serializers.DecimalField(max_digits=9, decimal_places=6, allow_null=True)
+    longitude = serializers.DecimalField(max_digits=9, decimal_places=6, allow_null=True)
+
+
 class DetailReservationSerializer(serializers.Serializer):
     """Forme documentée (schéma) du détail de la réservation d'une mission, lecture seule."""
     date_reservation = serializers.DateField()
     creneau = serializers.CharField()
     statut = serializers.CharField()
     client = _ClientContactSerializer()
-    zone = _ZoneDetailSerializer()
-    point_eau_disponible = serializers.BooleanField()
+    lieu = _LieuSerializer()
     vehicule = _VehiculeDetailSerializer(allow_null=True)
 
 
@@ -64,7 +70,7 @@ class MissionSerializer(serializers.ModelSerializer):
     @extend_schema_field(DetailReservationSerializer)
     def get_detail_reservation(self, mission) -> dict:
         """
-        Décision du 22/12/2026 : l'agent voit l'adresse (zone), le véhicule, le créneau et le
+        Décision du 22/12/2026 : l'agent voit le lieu figé sur la réservation, le véhicule, le créneau et le
         contact du client. Même visibilité que la mission ; composé par
         services/formats_reservation.py (relations chargées par missions_accessibles).
         """
@@ -104,7 +110,7 @@ class TerminerMissionSerializer(serializers.Serializer):
 
 
 class ReservationAPlanifierSerializer(serializers.Serializer):
-    """Réservation confirmée sans mission, avec de quoi regrouper (client, zone, véhicule)."""
+    """Réservation confirmée sans mission, avec de quoi regrouper (client, zone du lieu, véhicule)."""
     id_reservation = serializers.IntegerField()
     date_reservation = serializers.DateField()
     creneau = serializers.CharField()
@@ -116,7 +122,7 @@ class ReservationAPlanifierSerializer(serializers.Serializer):
         return {'id': reservation.client_id, 'nom': str(reservation.client)}
 
     def get_zone(self, reservation) -> dict:
-        return formats_reservation.format_zone(reservation.client.zone)
+        return formats_reservation.format_zone(reservation.zone)
 
     def get_vehicule(self, reservation) -> dict | None:
         return formats_reservation.format_vehicule(reservation.vehicule)

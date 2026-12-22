@@ -46,12 +46,17 @@ def _creer_utilisateur(prefixe):
     )
 
 
-def creer_client(point_eau=True, zone=None):
+REPERE_PAR_DEFAUT = 'Villa 12, portail bleu'
+
+
+def creer_client(point_eau=True, zone=None, repere=REPERE_PAR_DEFAUT):
+    """Client avec un dernier lieu mémorisé (repère), repris par défaut à la réservation."""
     return Client.objects.create(
         utilisateur=_creer_utilisateur('client'),
         telephone='0700000000',
         zone=zone or creer_zone(),
         point_eau_disponible=point_eau,
+        repere=repere,
     )
 
 
