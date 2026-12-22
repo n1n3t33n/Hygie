@@ -26,7 +26,7 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 |---|---|---|
 | Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` | Disponible |
 | Connexion | `POST /api/auth/login/` | Disponible |
-| Mon profil | `GET /api/comptes/me/` | Lecture seule (voir manques) |
+| Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
 | Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) | Disponible |
 | Mes abonnements | `/api/reservations/abonnements/` (souscription ; fin via `PATCH date_fin`) | Disponible |
@@ -42,14 +42,15 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Écran | Route | Qui | État |
 |---|---|---|---|
-| Connexion, profil, mot de passe | comme pour le Client | tous | Disponible |
-| Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible, détail incomplet (voir manques) |
+| Connexion, profil (téléphone modifiable), mot de passe | comme pour le Client | tous | Disponible |
+| Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible ; chaque mission porte `detail_reservation` (date, créneau, statut, client avec téléphone, zone, point d'eau, véhicule) |
 | Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 5 Mo max) | agent affecté ou chef | Disponible |
 | Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`) ; termine aussi la réservation | agent affecté ou chef | Disponible |
 | Signaler | `POST /api/evaluations/signalements/` | agent affecté ou chef | Disponible |
 | Réservations à planifier | `GET /api/missions/reservations-a-planifier/?date=AAAA-MM-JJ` (client, créneau, véhicule, zone) | chef | Disponible |
 | Mes tournées | `/api/missions/tournees/` (création pour une date à venir) | chef | Disponible |
-| Créer une mission | `POST /api/missions/missions/` (`reservation` confirmée, `tournee`, `agents`) | chef de la tournée | Disponible, mais voir manques |
+| Créer une mission | `POST /api/missions/missions/` (`reservation` confirmée, `tournee`, `agents`) | chef de la tournée | Disponible |
+| Choisir les agents | `GET /api/missions/agents/` (agents actifs ; avec `?date=AAAA-MM-JJ&creneau=matin\|soir`, le champ `disponible` indique s'ils sont libres) | chef | Disponible |
 | Changer les agents | `PATCH /api/missions/missions/{id}/` (`agents`) tant que la mission est planifiée | chef de la tournée | Disponible |
 | Avis reçus | `GET /api/evaluations/avis/` | missions concernées | Disponible |
 
@@ -57,9 +58,6 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Manque | Conséquence pour le mobile | Piste |
 |---|---|---|
-| Une mission ne montre que l'identifiant de sa réservation ; un agent ne peut pas lire la réservation | L'agent ne voit ni l'adresse (zone), ni le véhicule, ni le créneau, ni le contact du client une fois la mission planifiée | Ajouter ces informations, en lecture seule, au détail d'une mission |
-| La liste des agents est réservée à l'Administrateur (`view_agent`) | Le chef d'équipe ne peut pas choisir les agents à affecter | Route de lecture des agents actifs ouverte au chef d'équipe |
-| `/api/comptes/me/` est en lecture seule | Pas de modification du téléphone, de la zone ou du point d'eau depuis l'app | `PATCH /api/comptes/me/` sur les champs autorisés |
 | Pas de « mot de passe oublié » | Un utilisateur qui a oublié son mot de passe dépend d'un Administrateur | Réinitialisation par code (canal à choisir) |
 | Pas de paiement depuis l'app | Le client paie hors application ; l'Administrateur saisit le paiement | Intégration mobile money (phase 4) |
 | Pas de notifications | Ni confirmation, ni rappel, ni suivi en temps réel | Décision Réf. 66 (canal et budget) |

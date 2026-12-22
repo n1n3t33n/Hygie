@@ -33,7 +33,11 @@ MESSAGE_CHEF_SEUL = "Seul le Chef d'équipe créateur de la tournée peut organi
 
 
 def _avec_relations(queryset):
-    return queryset.select_related('reservation', 'tournee').prefetch_related('agents')
+    # Le détail de la réservation (client, zone, véhicule) est chargé ici : pas de N+1.
+    return queryset.select_related(
+        'tournee', 'reservation__client__utilisateur', 'reservation__client__zone',
+        'reservation__vehicule',
+    ).prefetch_related('agents')
 
 
 def missions_accessibles(utilisateur):
@@ -57,13 +61,22 @@ def _dedoublonner(agents):
     return list({agent.pk: agent for agent in agents}.values())
 
 
+def affectations_du_creneau(date, creneau):
+    """
+    M3 : affectations (Realise) aux missions d'une date et d'un créneau, hors réservations
+    annulées. Règle partagée entre le contrôle de conflit et la disponibilité des agents.
+    """
+    return Realise.objects.filter(
+        mission__reservation__date_reservation=date,
+        mission__reservation__creneau=creneau,
+    ).exclude(mission__reservation__statut=StatutReservation.ANNULEE)
+
+
 def _verifier_conflits_agents(agents, reservation, *, hors_mission=None):
     """M3 : aucun agent déjà pris à la même date et au même créneau."""
-    occupes = Realise.objects.filter(
-        agent__in=agents,
-        mission__reservation__date_reservation=reservation.date_reservation,
-        mission__reservation__creneau=reservation.creneau,
-    ).exclude(mission__reservation__statut=StatutReservation.ANNULEE)
+    occupes = affectations_du_creneau(
+        reservation.date_reservation, reservation.creneau,
+    ).filter(agent__in=agents)
     if hors_mission is not None:
         occupes = occupes.exclude(mission=hors_mission)
     premier = occupes.select_related('agent__utilisateur').first()

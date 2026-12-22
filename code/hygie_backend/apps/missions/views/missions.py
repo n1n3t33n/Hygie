@@ -8,9 +8,10 @@ from apps.missions.api_erreurs import en_erreur_api
 from apps.missions.models import Mission
 from apps.missions.permissions import PeutGererMissions
 from apps.missions.serializers.missions import (
-    DateAPlanifierSerializer, DemarrerMissionSerializer, MissionAgentsSerializer,
+    AgentDisponibleSerializer, DateAPlanifierSerializer, DisponibiliteAgentsSerializer, DemarrerMissionSerializer, MissionAgentsSerializer,
     MissionSerializer, ReservationAPlanifierSerializer, TerminerMissionSerializer,
 )
+from apps.missions.services import agents as service_agents
 from apps.missions.services import execution as service_execution
 from apps.missions.services import missions as service_missions
 from apps.missions.services import planification as service_planification
@@ -139,5 +140,37 @@ class ReservationsAPlanifierView(generics.ListAPIView):
         return service_planification.reservations_a_planifier(parametres.validated_data['date'])
 
     @extend_schema(parameters=[OpenApiParameter('date', str, required=True, description='AAAA-MM-JJ')])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
+
+class AgentListView(generics.ListAPIView):
+    """
+    GET /api/missions/agents/?date=AAAA-MM-JJ&creneau=matin|soir — agents actifs pour le Chef
+    d'équipe (ou l'Administrateur avec comptes.view_agent), sans pagination. Si date et
+    créneau sont fournis (les deux ou aucun, sinon 400), chaque agent porte `disponible`.
+    """
+    serializer_class = AgentDisponibleSerializer
+    permission_classes = [permissions.IsAuthenticated, PeutGererMissions]
+    action_mission = 'consulter_agents'
+    pagination_class = None
+
+    def get_queryset(self):
+        # drf-spectacular génère le schéma Swagger sans requête réelle.
+        if getattr(self, 'swagger_fake_view', False):
+            return []
+        parametres = DisponibiliteAgentsSerializer(data=self.request.query_params)
+        parametres.is_valid(raise_exception=True)
+        try:
+            return service_agents.agents_actifs(
+                parametres.validated_data.get('date'), parametres.validated_data.get('creneau'),
+            )
+        except ErreurMetier as erreur:
+            raise en_erreur_api(erreur)
+
+    @extend_schema(parameters=[
+        OpenApiParameter('date', str, required=False, description='AAAA-MM-JJ (avec creneau)'),
+        OpenApiParameter('creneau', str, required=False, description='matin ou soir (avec date)'),
+    ])
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)

@@ -1,11 +1,42 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.comptes.models import Agent
 from apps.missions.api_erreurs import en_erreur_api
 from apps.missions.models import Mission, Tournee
-from apps.missions.services import missions as service_missions
+from apps.missions.services import formats_reservation, missions as service_missions
 from apps.reservations.models import Reservation
 from apps.reservations.services.exceptions import ErreurMetier
+
+
+class _ClientContactSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    nom = serializers.CharField()
+    prenom = serializers.CharField()
+    telephone = serializers.CharField()
+
+
+class _ZoneDetailSerializer(serializers.Serializer):
+    id_zone = serializers.IntegerField()
+    nom = serializers.CharField()
+    type_zone = serializers.CharField()
+
+
+class _VehiculeDetailSerializer(serializers.Serializer):
+    id_vehicule = serializers.IntegerField()
+    immatriculation = serializers.CharField()
+    type_vehicule = serializers.CharField()
+
+
+class DetailReservationSerializer(serializers.Serializer):
+    """Forme documentée (schéma) du détail de la réservation d'une mission, lecture seule."""
+    date_reservation = serializers.DateField()
+    creneau = serializers.CharField()
+    statut = serializers.CharField()
+    client = _ClientContactSerializer()
+    zone = _ZoneDetailSerializer()
+    point_eau_disponible = serializers.BooleanField()
+    vehicule = _VehiculeDetailSerializer(allow_null=True)
 
 
 class MissionSerializer(serializers.ModelSerializer):
@@ -20,14 +51,24 @@ class MissionSerializer(serializers.ModelSerializer):
         many=True, queryset=Agent.objects.all(), allow_empty=False,
     )
     statut = serializers.CharField(read_only=True)
+    detail_reservation = serializers.SerializerMethodField()
 
     class Meta:
         model = Mission
         fields = [
-            'id_mission', 'reservation', 'tournee', 'agents', 'statut',
+            'id_mission', 'reservation', 'tournee', 'agents', 'statut', 'detail_reservation',
             'demarree_le', 'terminee_le', 'photo_avant', 'photo_apres',
         ]
         read_only_fields = ['id_mission', 'demarree_le', 'terminee_le', 'photo_avant', 'photo_apres']
+
+    @extend_schema_field(DetailReservationSerializer)
+    def get_detail_reservation(self, mission) -> dict:
+        """
+        Décision du 22/12/2026 : l'agent voit l'adresse (zone), le véhicule, le créneau et le
+        contact du client. Même visibilité que la mission ; composé par
+        services/formats_reservation.py (relations chargées par missions_accessibles).
+        """
+        return formats_reservation.format_detail_reservation(mission.reservation)
 
     def create(self, validated_data):
         try:
@@ -75,20 +116,30 @@ class ReservationAPlanifierSerializer(serializers.Serializer):
         return {'id': reservation.client_id, 'nom': str(reservation.client)}
 
     def get_zone(self, reservation) -> dict:
-        zone = reservation.client.zone
-        return {'id_zone': zone.pk, 'nom': zone.nom}
+        return formats_reservation.format_zone(reservation.client.zone)
 
     def get_vehicule(self, reservation) -> dict | None:
-        vehicule = reservation.vehicule
-        if vehicule is None:
-            return None
-        return {
-            'id_vehicule': vehicule.pk,
-            'immatriculation': vehicule.immatriculation,
-            'type_vehicule': vehicule.type_vehicule,
-        }
+        return formats_reservation.format_vehicule(reservation.vehicule)
 
 
 class DateAPlanifierSerializer(serializers.Serializer):
     """Paramètre de requête obligatoire ?date=AAAA-MM-JJ."""
     date = serializers.DateField()
+
+
+class DisponibiliteAgentsSerializer(serializers.Serializer):
+    """
+    Paramètres de requête facultatifs ?date=AAAA-MM-JJ&creneau=matin|soir. Leur association
+    (les deux ou aucun) est une règle contrôlée par services/agents.py.
+    """
+    date = serializers.DateField(required=False)
+    creneau = serializers.CharField(required=False)
+
+
+class AgentDisponibleSerializer(serializers.Serializer):
+    """Agent actif proposé au Chef d'équipe ; `disponible` seulement si date et créneau fournis."""
+    id = serializers.IntegerField()
+    nom = serializers.CharField()
+    prenom = serializers.CharField()
+    role = serializers.CharField()
+    disponible = serializers.BooleanField(required=False)

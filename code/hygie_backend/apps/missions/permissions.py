@@ -12,7 +12,9 @@ class PeutGererMissions(BasePermission):
                              Administrateur avec view_mission ;
       - organiser          : Chef d'équipe (créer une mission, modifier ses agents) ;
       - executer           : Agent laveur ou Chef d'équipe (démarrer, terminer) ;
-      - planifier          : Chef d'équipe ; Administrateur avec reservations.view_reservation.
+      - planifier          : Chef d'équipe ; Administrateur avec reservations.view_reservation ;
+      - consulter_agents   : Chef d'équipe ; Administrateur avec comptes.view_agent (liste des
+                             agents actifs pour choisir les agents d'une mission).
     Les permissions de l'Administrateur viennent du groupe « Administrateur - Consulter les
     missions » ; le superuser les a d'office. L'Administrateur reste en lecture seule.
     Client / compte sans profil : aucun accès hors consultation de ses missions (Client).
@@ -23,6 +25,7 @@ class PeutGererMissions(BasePermission):
         'consulter_tournees': 'missions.view_tournee',
         'consulter_missions': 'missions.view_mission',
         'planifier': 'reservations.view_reservation',
+        'consulter_agents': 'comptes.view_agent',
     }
     ROLES = {
         'consulter_tournees': {'chef_equipe'},
@@ -31,6 +34,7 @@ class PeutGererMissions(BasePermission):
         'organiser': {'chef_equipe'},
         'executer': {'agent', 'chef_equipe'},
         'planifier': {'chef_equipe'},
+        'consulter_agents': {'chef_equipe'},
     }
 
     def has_permission(self, request, view):

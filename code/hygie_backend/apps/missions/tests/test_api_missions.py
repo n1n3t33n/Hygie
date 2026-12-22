@@ -216,7 +216,7 @@ class ConsultationMissionsApiTests(APITestCase):
         reponse = self._lister(self.chef.utilisateur)
         self.assertEqual(
             set(reponse.data['results'][0]),
-            {'id_mission', 'reservation', 'tournee', 'agents', 'statut', 'demarree_le',
+            {'id_mission', 'reservation', 'tournee', 'agents', 'statut', 'detail_reservation', 'demarree_le',
              'terminee_le', 'photo_avant', 'photo_apres'},
         )
 
