@@ -1,6 +1,7 @@
 from django.urls import path
 
 from apps.missions.views.missions import (
+    AgentListView,
     MissionDemarrerView,
     MissionDetailView,
     MissionListCreateView,
@@ -12,6 +13,7 @@ from apps.missions.views.tournees import TourneeDetailView, TourneeListCreateVie
 app_name = 'missions'
 
 urlpatterns = [
+    path('agents/', AgentListView.as_view(), name='agent-list'),
     path('tournees/', TourneeListCreateView.as_view(), name='tournee-list-create'),
     path('tournees/<int:pk>/', TourneeDetailView.as_view(), name='tournee-detail'),
     path('missions/', MissionListCreateView.as_view(), name='mission-list-create'),

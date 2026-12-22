@@ -439,13 +439,13 @@ Routes déclarées dans `hygie_backend/urls.py`.
 
 | App | Routes principales |
 |---|---|
-| `comptes` | `inscription/`, `me/`, `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
+| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
 | `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
 | `paiements` | `tarifs/`, `paiements/` |
-| `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=` |
+| `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
 
-Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 42 routes et 68 opérations ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -469,7 +469,8 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 42 routes et 68 opération
 - [x] Tests automatiques sur PostgreSQL 16 et intégration continue GitHub Actions
 - [x] Recette de bout en bout par l'API (34 étapes, du compte client à l'avis)
 - [ ] Contrôle visuel de `/api/docs/` dans un navigateur
-- [ ] Manques relevés pour le mobile (voir [contrat d'API](docs/contrat-api-mobile.md))
+- [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
+- [ ] Mot de passe oublié, paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -490,7 +491,7 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 42 routes et 68 opération
 |---|---|
 | Décisions provisoires | Paiement non exigé avant une mission, remboursements différés, règles des missions, des évaluations et liste des statistiques : à valider (notes du backlog Notion) |
 | Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
-| Manques pour le mobile | Détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil, mot de passe oublié ([contrat d'API](docs/contrat-api-mobile.md)) |
+| Manques pour le mobile | Mot de passe oublié (canal à choisir) et paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
 | Notifications | Canal et budget à décider (Réf. 66) |
 | Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
 | Licence | À définir |
