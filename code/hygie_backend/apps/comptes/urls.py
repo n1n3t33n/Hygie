@@ -1,5 +1,4 @@
 from django.urls import path
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from apps.comptes.views.gestion_utilisateurs import (
     AdministrateurDesactivationView, AdministrateurDetailView, AdministrateurListCreateView,
@@ -7,12 +6,18 @@ from apps.comptes.views.gestion_utilisateurs import (
     ClientDesactivationView, ClientDetailView, ClientListView,
 )
 from apps.comptes.views.inscription import ClientInscriptionView
+from apps.comptes.views.mot_de_passe import ChangementMotDePasseView
+from apps.comptes.views.profil import ProfilCourantView
+from apps.comptes.views.zones import ZoneDetailView, ZoneListCreateView
 
 app_name = 'comptes'
 
 urlpatterns = [
-    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('zones/', ZoneListCreateView.as_view(), name='zone-list-create'),
+    path('zones/<int:pk>/', ZoneDetailView.as_view(), name='zone-detail'),
+
+    path('me/', ProfilCourantView.as_view(), name='profil-courant'),
+    path('mot-de-passe/', ChangementMotDePasseView.as_view(), name='mot-de-passe'),
 
     path('inscription/', ClientInscriptionView.as_view(), name='client-inscription'),
 
