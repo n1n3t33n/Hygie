@@ -1,6 +1,7 @@
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as ErreurValidationDjango
 
+from apps.comptes.services import sessions as service_sessions
 from apps.comptes.services.exceptions import ErreurMetier
 
 
@@ -29,3 +30,5 @@ def changer_mot_de_passe(utilisateur, ancien, nouveau):
     verifier_nouveau_mot_de_passe(utilisateur, ancien, nouveau)
     utilisateur.set_password(nouveau)
     utilisateur.save(update_fields=['password'])
+    # Ferme les sessions ouvertes sur les autres appareils.
+    service_sessions.revoquer_jetons(utilisateur)
