@@ -37,6 +37,7 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Mes remboursements | `GET /api/paiements/remboursements/` (`?paiement=<id>`, `?reservation=<id>`), `GET /api/paiements/remboursements/<id>/` | Lecture seule ; remboursement fait à la main par Hygie (hors application) et enregistré par l'Administrateur : à afficher dans l'écran Paiements du Client |
 | Suivi du lavage | `GET /api/missions/missions/` : statut `planifiee`, `en_cours`, `terminee` et URL des photos avant et après | Disponible |
 | Donner un avis | `POST /api/evaluations/avis/` (`mission`, `note` de 1 à 5, `commentaire`), mission terminée, un seul par mission | Disponible |
+| Modifier mon avis | `PATCH /api/evaluations/avis/{id}/` (`note` et/ou `commentaire` uniquement ; tout autre champ donne 400) | Disponible : modifiable 48 h après sa création (409 ensuite, ou si l'avis a été masqué par la modération). La réponse porte `cree_le`, `modifie_le` (null tant que jamais modifié) et `masque` (un avis masqué reste visible de son auteur, avec `masque: true`). Pas de suppression ni de PUT |
 | Signaler un problème | `POST /api/evaluations/signalements/` (`mission`, `description`), dès le démarrage | Disponible |
 
 ## Application Agent (agent laveur et chef d'équipe)
@@ -45,15 +46,15 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 |---|---|---|---|
 | Connexion, profil (téléphone modifiable), mot de passe | comme pour le Client | tous | Disponible |
 | Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible ; chaque mission porte `detail_reservation` (date, créneau, statut, client avec téléphone, `lieu` figé : zone, repère, latitude, longitude, véhicule) |
-| Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 5 Mo max) | agent affecté ou chef | Disponible |
-| Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`) ; termine aussi la réservation | agent affecté ou chef | Disponible |
+| Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 10 Mo max) | agent affecté ou chef | Disponible |
+| Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`, 10 Mo max) ; termine aussi la réservation | agent affecté ou chef | Disponible |
 | Signaler | `POST /api/evaluations/signalements/` | agent affecté ou chef | Disponible |
 | Réservations à planifier | `GET /api/missions/reservations-a-planifier/?date=AAAA-MM-JJ` (client, créneau, véhicule, zone du lieu de la réservation) | chef | Disponible |
 | Mes tournées | `/api/missions/tournees/` (création pour une date à venir) | chef | Disponible |
 | Créer une mission | `POST /api/missions/missions/` (`reservation` confirmée, `tournee`, `agents`) | chef de la tournée | Disponible |
 | Choisir les agents | `GET /api/missions/agents/` (agents actifs ; avec `?date=AAAA-MM-JJ&creneau=matin\|soir`, le champ `disponible` indique s'ils sont libres) | chef | Disponible |
 | Changer les agents | `PATCH /api/missions/missions/{id}/` (`agents`) tant que la mission est planifiée | chef de la tournée | Disponible |
-| Avis reçus | `GET /api/evaluations/avis/` | missions concernées | Disponible |
+| Avis reçus | `GET /api/evaluations/avis/` | missions concernées | Disponible ; les avis masqués par la modération n'apparaissent pas |
 
 ## Manques identifiés
 

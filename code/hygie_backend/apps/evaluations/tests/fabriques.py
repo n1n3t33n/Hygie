@@ -18,6 +18,7 @@ from apps.reservations.tests.fabriques import (
 )
 
 GROUPE_EVALUATIONS = 'Administrateur - Consulter les évaluations'
+GROUPE_MODERATION = 'Administrateur - Modérer les avis'
 PHOTO = 'missions/photos/test.png'
 
 _compteur = itertools.count(1)

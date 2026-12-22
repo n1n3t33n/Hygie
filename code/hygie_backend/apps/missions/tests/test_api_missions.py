@@ -368,7 +368,7 @@ class ExecutionApiTests(StockageTemporaireMixin, APITestCase):
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('photo_avant', reponse.data)
 
-    def test_photo_de_plus_de_5_mo_refusee_en_400(self):
+    def test_photo_de_plus_de_10_mo_refusee_en_400(self):
         from apps.missions.services.execution import TAILLE_MAX_PHOTO
         reponse = self._demarrer(fichier=creer_png_lourd(TAILLE_MAX_PHOTO + 1))
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)

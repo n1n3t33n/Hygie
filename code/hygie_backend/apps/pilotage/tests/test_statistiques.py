@@ -8,6 +8,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from apps.comptes.models import Client
+from apps.evaluations.services import avis as service_avis
 from apps.evaluations.tests.fabriques import creer_avis, creer_mission, creer_signalement
 from apps.paiements.models import Paiement, Remboursement
 from apps.pilotage.services import statistiques as service
@@ -111,8 +112,17 @@ class CalculsTests(APITestCase):
         creer_signalement(terminee, 'client')
         resultat = self._statistiques()
         self.assertEqual(resultat['missions'], {'terminees': 2})
-        self.assertEqual(resultat['avis'], {'nombre': 2, 'note_moyenne': 3.5})
+        self.assertEqual(resultat['avis'], {'nombre': 2, 'masques': 0, 'note_moyenne': 3.5})
         self.assertEqual(resultat['signalements'], {'total': 2, 'par_type': {'client': 1, 'agent': 1}})
+
+    def test_les_avis_masques_sont_exclus_de_la_moyenne_et_comptes_a_part(self):
+        for note, masque in ((5, False), (1, True), (3, False)):
+            avis = creer_avis(creer_mission(self.client_hygie, etat='terminee'), note=note)
+            if masque:
+                service_avis.masquer_avis(avis, 'Propos injurieux')
+        self.assertEqual(
+            self._statistiques()['avis'], {'nombre': 2, 'masques': 1, 'note_moyenne': 4.0},
+        )
 
     def test_sans_donnees_la_note_moyenne_est_nulle(self):
         resultat = service.statistiques(dans(-10), dans(-5))
