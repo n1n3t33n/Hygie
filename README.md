@@ -237,6 +237,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | Règle | Contenu |
 |---|---|
 | RG1 | Un point d'eau est requis au lieu du lavage |
+| E-mail | Facultatif ; une adresse renseignée n'appartient qu'à un compte, sans tenir compte des majuscules (contrôle à l'inscription, à la création par l'Administrateur et dans le profil ; contrainte en base) |
 | Lieu | Chaque réservation fige son lieu (zone, repère obligatoire, GPS facultatif) ; le profil Client garde le dernier lieu utilisé pour le pré-remplir |
 | RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
 | RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
