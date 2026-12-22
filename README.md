@@ -223,7 +223,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | `Client`, `Agent`, `Administrateur` | comptes | Profils liés à `Utilisateur` |
 | `Vehicule` | reservations | Immatriculation, type (`citadine`, `berline`, `suv_4x4`, `utilitaire`), lié à un Client |
 | `Abonnement` | reservations | Fréquence (`hebdomadaire`, `bimensuelle`, `mensuelle`), date de début et de fin, lié à un Client |
-| `Reservation` | reservations | Date, créneau (matin / soir), statut, lié à un Véhicule (0..1) et à un Abonnement (0..1) |
+| `Reservation` | reservations | Date, créneau (matin / soir), statut, lieu figé (zone, repère, GPS facultatif), lié à un Véhicule (0..1) et à un Abonnement (0..1) |
 | `Tarif` | paiements | Tarification indicative |
 | `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
 | `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
@@ -235,6 +235,8 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 
 | Règle | Contenu |
 |---|---|
+| RG1 | Un point d'eau est requis au lieu du lavage |
+| Lieu | Chaque réservation fige son lieu (zone, repère obligatoire, GPS facultatif) ; le profil Client garde le dernier lieu utilisé pour le pré-remplir |
 | RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
 | RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
 | RG4 | Le Client annule jusqu'à la veille ; l'Administrateur à tout moment avant la fin |

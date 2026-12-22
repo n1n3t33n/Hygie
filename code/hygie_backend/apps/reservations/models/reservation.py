@@ -1,6 +1,6 @@
 from django.db import models
 
-from apps.comptes.models import Client
+from apps.comptes.models import Client, Zone
 
 from .abonnement import Abonnement
 from .vehicule import Vehicule
@@ -82,6 +82,17 @@ class Reservation(models.Model):
         blank=True,
         related_name='reservations',
     )
+    # Lieu du lavage, figé à la création (décision du 22/12/2026) : changer son profil ne
+    # déplace pas une réservation existante. Repère vide seulement pour les réservations
+    # antérieures à cette décision ; le service l'exige pour toute nouvelle réservation.
+    zone = models.ForeignKey(
+        Zone,
+        on_delete=models.PROTECT,
+        related_name='reservations',
+    )
+    repere = models.CharField(max_length=500, blank=True, default='')
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
 
     class Meta:
         db_table = 'reservation'
@@ -101,7 +112,24 @@ class Reservation(models.Model):
                 condition=models.Q(statut='annulee') | models.Q(motif_annulation__isnull=True),
                 name='motif_annulation_seulement_si_annulee',
             ),
+            # Position GPS : les deux coordonnées ou aucune, dans les bornes terrestres.
+            models.CheckConstraint(
+                condition=(
+                    models.Q(latitude__isnull=True, longitude__isnull=True)
+                    | models.Q(
+                        latitude__gte=-90, latitude__lte=90,
+                        longitude__gte=-180, longitude__lte=180,
+                    )
+                ),
+                name='reservation_coordonnees_coherentes',
+            ),
         ]
+
+    def save(self, *args, **kwargs):
+        # Sans zone explicite, la réservation prend la zone du client à sa création.
+        if self.zone_id is None and self.client_id is not None:
+            self.zone_id = self.client.zone_id
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Réservation #{self.id_reservation} — {self.client} ({self.get_statut_display()})"

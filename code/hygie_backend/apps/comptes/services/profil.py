@@ -1,13 +1,15 @@
 from django.db import transaction
 
+from . import lieu as regles_lieu
 from .exceptions import ErreurMetier
 
 
 def donnees_profil(utilisateur):
     """
     Données du profil de l'utilisateur connecté, selon son rôle métier :
-    client (telephone, zone, point_eau_disponible), agent/chef d'équipe (telephone,
-    role_agent), administrateur (groupes).
+    client (telephone, zone, point_eau_disponible et dernier lieu mémorisé : repere,
+    latitude, longitude), agent/chef d'équipe (telephone, role_agent), administrateur
+    (groupes).
     """
     role = utilisateur.get_role()
     donnees = {
@@ -23,6 +25,9 @@ def donnees_profil(utilisateur):
             telephone=client.telephone,
             zone=client.zone_id,
             point_eau_disponible=client.point_eau_disponible,
+            repere=client.repere,
+            latitude=_en_texte(client.latitude),
+            longitude=_en_texte(client.longitude),
         )
     elif role in ('agent', 'chef_equipe'):
         agent = utilisateur.agent
@@ -32,10 +37,17 @@ def donnees_profil(utilisateur):
     return donnees
 
 
-# Décision provisoire du 22/12/2026 : champs que l'utilisateur modifie lui-même, par rôle.
+def _en_texte(decimal):
+    """Coordonnée au même format que les serializers DRF (chaîne), ou None."""
+    return None if decimal is None else str(decimal)
+
+
+# Décision du 22/12/2026 : champs que l'utilisateur modifie lui-même, par rôle. Le Client
+# peut aussi corriger son dernier lieu mémorisé (repere, latitude, longitude).
 CHAMPS_COMMUNS = frozenset({'email', 'nom', 'prenom'})
 CHAMPS_AVEC_TELEPHONE = CHAMPS_COMMUNS | {'telephone'}
-CHAMPS_CLIENT = CHAMPS_AVEC_TELEPHONE | {'zone', 'point_eau_disponible'}
+CHAMPS_LIEU_CLIENT = ('zone', 'point_eau_disponible', 'repere', 'latitude', 'longitude')
+CHAMPS_CLIENT = CHAMPS_AVEC_TELEPHONE | set(CHAMPS_LIEU_CLIENT)
 
 
 def champs_modifiables(utilisateur):
@@ -71,7 +83,7 @@ def _appliquer_profil_metier(utilisateur, donnees):
     """Champs portés par le profil Client ou Agent (téléphone, zone, point d'eau)."""
     role = utilisateur.get_role()
     if role == 'client':
-        profil, champs = utilisateur.client, ('telephone', 'zone', 'point_eau_disponible')
+        profil, champs = utilisateur.client, ('telephone', *CHAMPS_LIEU_CLIENT)
     elif role in ('agent', 'chef_equipe'):
         profil, champs = utilisateur.agent, ('telephone',)
     else:
@@ -81,6 +93,22 @@ def _appliquer_profil_metier(utilisateur, donnees):
         setattr(profil, champ, donnees[champ])
     if modifies:
         profil.save(update_fields=modifies)
+
+
+def _lieu_client_verifie(utilisateur, donnees):
+    """
+    Copie de `donnees` avec le repère nettoyé ; vérifie que les coordonnées résultantes
+    (envoyées, sinon celles du profil) vont ensemble.
+    """
+    if 'repere' in donnees:
+        donnees = {**donnees, 'repere': regles_lieu.normaliser_repere(donnees['repere'])}
+    if 'latitude' in donnees or 'longitude' in donnees:
+        client = utilisateur.client
+        regles_lieu.verifier_coordonnees(
+            donnees.get('latitude', client.latitude),
+            donnees.get('longitude', client.longitude),
+        )
+    return donnees
 
 
 @transaction.atomic
@@ -93,6 +121,7 @@ def modifier_profil(utilisateur, donnees):
     verifier_champs_modifiables(utilisateur, donnees)
     if 'telephone' in donnees and not str(donnees['telephone']).strip():
         raise ErreurMetier("Le téléphone ne peut pas être vide.", champ='telephone')
+    donnees = _lieu_client_verifie(utilisateur, donnees)
     correspondance = {'email': 'email', 'nom': 'last_name', 'prenom': 'first_name'}
     modifies = [champ for champ in correspondance if champ in donnees]
     for champ in modifies:

@@ -33,9 +33,9 @@ MESSAGE_CHEF_SEUL = "Seul le Chef d'équipe créateur de la tournée peut organi
 
 
 def _avec_relations(queryset):
-    # Le détail de la réservation (client, zone, véhicule) est chargé ici : pas de N+1.
+    # Le détail de la réservation (client, lieu, véhicule) est chargé ici : pas de N+1.
     return queryset.select_related(
-        'tournee', 'reservation__client__utilisateur', 'reservation__client__zone',
+        'tournee', 'reservation__client__utilisateur', 'reservation__zone',
         'reservation__vehicule',
     ).prefetch_related('agents')
 

@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from apps.comptes.models.zone import Zone
+from apps.comptes.services import lieu as regles_lieu
 from apps.comptes.services import profil as service_profil
 from apps.comptes.services.exceptions import ErreurMetier
 
@@ -19,6 +20,13 @@ class ProfilCourantSerializer(serializers.Serializer):
     telephone = serializers.CharField(read_only=True, required=False)
     zone = serializers.IntegerField(read_only=True, required=False)
     point_eau_disponible = serializers.BooleanField(read_only=True, required=False)
+    repere = serializers.CharField(read_only=True, required=False)
+    latitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, read_only=True, required=False, allow_null=True,
+    )
+    longitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, read_only=True, required=False, allow_null=True,
+    )
     role_agent = serializers.CharField(read_only=True, required=False)
     groupes = serializers.ListField(child=serializers.CharField(), read_only=True, required=False)
 
@@ -40,6 +48,17 @@ class ProfilModificationSerializer(serializers.Serializer):
     telephone = serializers.CharField(required=False, max_length=20, allow_blank=True)
     zone = serializers.PrimaryKeyRelatedField(queryset=Zone.objects.all(), required=False)
     point_eau_disponible = serializers.BooleanField(required=False)
+    repere = serializers.CharField(
+        required=False, allow_blank=True, max_length=regles_lieu.REPERE_LONGUEUR_MAX,
+    )
+    latitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, required=False, allow_null=True,
+        min_value=-regles_lieu.LATITUDE_MAX, max_value=regles_lieu.LATITUDE_MAX,
+    )
+    longitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, required=False, allow_null=True,
+        min_value=-regles_lieu.LONGITUDE_MAX, max_value=regles_lieu.LONGITUDE_MAX,
+    )
 
     def to_internal_value(self, data):
         utilisateur = self.context['request'].user

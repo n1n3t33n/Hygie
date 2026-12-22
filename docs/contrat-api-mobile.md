@@ -26,12 +26,12 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 |---|---|---|
 | Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` | Disponible |
 | Connexion | `POST /api/auth/login/` | Disponible |
-| Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible` ; tout autre champ est refusé en 400) | Disponible |
+| Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
 | Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) | Disponible |
 | Mes abonnements | `/api/reservations/abonnements/` (souscription ; fin via `PATCH date_fin`) | Disponible |
 | Tarifs | `GET /api/paiements/tarifs/` (public, tarifs actifs) | Disponible |
-| Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `vehicule` et `abonnement` facultatifs) | Disponible |
+| Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `vehicule` et `abonnement` facultatifs). Lieu du lavage : `zone`, `repere` (obligatoire), `latitude` et `longitude` (ensemble ou aucune) ; sans lieu envoyé, le dernier lieu mémorisé du profil est repris. `point_eau_disponible` confirme le point d'eau du lieu (RG1). `memoriser_lieu` (défaut `true`) enregistre ce lieu sur le profil pour pré-remplir la prochaine réservation. Le lieu est figé : modifier son profil ne déplace pas une réservation existante | Disponible |
 | Mes réservations | `GET /api/reservations/reservations/` ; annuler : `POST …/{id}/annuler/` (jusqu'à la veille) | Disponible |
 | Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur |
 | Suivi du lavage | `GET /api/missions/missions/` : statut `planifiee`, `en_cours`, `terminee` et URL des photos avant et après | Disponible |
@@ -43,11 +43,11 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Écran | Route | Qui | État |
 |---|---|---|---|
 | Connexion, profil (téléphone modifiable), mot de passe | comme pour le Client | tous | Disponible |
-| Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible ; chaque mission porte `detail_reservation` (date, créneau, statut, client avec téléphone, zone, point d'eau, véhicule) |
+| Mes missions | `GET /api/missions/missions/` | agent : missions affectées ; chef : celles de ses tournées et les siennes | Disponible ; chaque mission porte `detail_reservation` (date, créneau, statut, client avec téléphone, `lieu` figé : zone, repère, latitude, longitude, véhicule) |
 | Démarrer | `POST /api/missions/missions/{id}/demarrer/` (multipart `photo_avant`, 5 Mo max) | agent affecté ou chef | Disponible |
 | Terminer | `POST /api/missions/missions/{id}/terminer/` (multipart `photo_apres`) ; termine aussi la réservation | agent affecté ou chef | Disponible |
 | Signaler | `POST /api/evaluations/signalements/` | agent affecté ou chef | Disponible |
-| Réservations à planifier | `GET /api/missions/reservations-a-planifier/?date=AAAA-MM-JJ` (client, créneau, véhicule, zone) | chef | Disponible |
+| Réservations à planifier | `GET /api/missions/reservations-a-planifier/?date=AAAA-MM-JJ` (client, créneau, véhicule, zone du lieu de la réservation) | chef | Disponible |
 | Mes tournées | `/api/missions/tournees/` (création pour une date à venir) | chef | Disponible |
 | Créer une mission | `POST /api/missions/missions/` (`reservation` confirmée, `tournee`, `agents`) | chef de la tournée | Disponible |
 | Choisir les agents | `GET /api/missions/agents/` (agents actifs ; avec `?date=AAAA-MM-JJ&creneau=matin\|soir`, le champ `disponible` indique s'ils sont libres) | chef | Disponible |

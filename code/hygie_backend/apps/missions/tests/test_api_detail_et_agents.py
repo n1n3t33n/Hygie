@@ -2,6 +2,8 @@
 Détail de la réservation dans une mission et liste des agents pour le Chef d'équipe
 (décisions provisoires du 22/12/2026).
 """
+from decimal import Decimal
+
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -31,6 +33,8 @@ class DetailReservationTests(APITestCase):
         self.reservation = reservation_confirmee(
             date=self.tournee.date_tournee, creneau=Creneau.SOIR,
             client=self.client_hygie, vehicule=self.vehicule,
+            repere='Immeuble Les Palmiers, 3e étage',
+            latitude=Decimal('5.359951'), longitude=Decimal('-3.996641'),
         )
         self.mission = creer_mission(self.tournee, [self.agent], reservation=self.reservation)
 
@@ -52,15 +56,29 @@ class DetailReservationTests(APITestCase):
             'id': self.client_hygie.pk, 'nom': utilisateur.last_name,
             'prenom': utilisateur.first_name, 'telephone': '0700000000',
         })
-        self.assertEqual(detail['zone'], {
-            'id_zone': self.zone.pk, 'nom': 'Cocody Angré', 'type_zone': self.zone.type_zone,
+        self.assertEqual(detail['lieu'], {
+            'zone': {
+                'id_zone': self.zone.pk, 'nom': 'Cocody Angré',
+                'type_zone': self.zone.type_zone,
+            },
+            'repere': 'Immeuble Les Palmiers, 3e étage',
+            'latitude': '5.359951', 'longitude': '-3.996641',
         })
-        self.assertFalse(detail['point_eau_disponible'])
+        self.assertNotIn('point_eau_disponible', detail)
         self.assertEqual(detail['vehicule'], {
             'id_vehicule': self.vehicule.pk,
             'immatriculation': self.vehicule.immatriculation,
             'type_vehicule': self.vehicule.type_vehicule,
         })
+
+    def test_lieu_fige_malgre_un_changement_de_profil(self):
+        autre_zone = creer_zone('Marcory Zone 4')
+        self.client_hygie.zone = autre_zone
+        self.client_hygie.repere = 'Nouvelle adresse'
+        self.client_hygie.save()
+        lieu = self._detail(self.agent.utilisateur)['lieu']
+        self.assertEqual(lieu['zone']['id_zone'], self.zone.pk)
+        self.assertEqual(lieu['repere'], 'Immeuble Les Palmiers, 3e étage')
 
     def test_vehicule_absent_donne_null(self):
         reservation = reservation_confirmee(date=self.tournee.date_tournee)

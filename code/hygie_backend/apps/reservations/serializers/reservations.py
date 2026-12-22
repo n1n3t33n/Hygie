@@ -1,6 +1,9 @@
 from rest_framework import serializers
+from rest_framework.fields import empty
 from rest_framework.settings import api_settings
 
+from apps.comptes.models import Zone
+from apps.comptes.services import lieu as regles_lieu
 from apps.reservations.models import Abonnement, Reservation, Vehicule
 from apps.reservations.services import abonnements as service_abonnements
 from apps.reservations.services import reservations as service_reservations
@@ -39,6 +42,14 @@ class _AbonnementDuClientField(serializers.PrimaryKeyRelatedField):
         return service_abonnements.abonnements_accessibles(request.user)
 
 
+class _BooleenFacultatif(serializers.BooleanField):
+    """
+    Booléen réellement facultatif, y compris en multipart / formulaire : DRF lit sinon un
+    booléen absent d'un formulaire comme « faux », ce qui fausserait RG1 et memoriser_lieu.
+    """
+    default_empty_html = empty
+
+
 class ReservationSerializer(serializers.ModelSerializer):
     """
     Lecture et création d'une réservation. Aucune règle métier ici : elles vivent dans
@@ -48,22 +59,46 @@ class ReservationSerializer(serializers.ModelSerializer):
     toujours « en attente » à la création : ni l'un ni l'autre ne se lit dans le corps de la
     requête. Le motif d'annulation est en lecture seule. Aucune modification après création
     (on annule puis on recrée).
+
+    Lieu (décision du 22/12/2026) : zone, repere, latitude, longitude sont facultatifs ;
+    absents, le dernier lieu mémorisé du profil est repris. point_eau_disponible (RG1) et
+    memoriser_lieu (défaut : oui) ne servent qu'à la création et ne sont pas relus.
     """
     vehicule = _VehiculeDuClientField(required=False, allow_null=True)
     abonnement = _AbonnementDuClientField(required=False, allow_null=True)
+    zone = serializers.PrimaryKeyRelatedField(queryset=Zone.objects.all(), required=False)
+    repere = serializers.CharField(
+        required=False, allow_blank=True, max_length=regles_lieu.REPERE_LONGUEUR_MAX,
+    )
+    latitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, required=False, allow_null=True,
+        min_value=-regles_lieu.LATITUDE_MAX, max_value=regles_lieu.LATITUDE_MAX,
+    )
+    longitude = serializers.DecimalField(
+        max_digits=9, decimal_places=6, required=False, allow_null=True,
+        min_value=-regles_lieu.LONGITUDE_MAX, max_value=regles_lieu.LONGITUDE_MAX,
+    )
+    point_eau_disponible = _BooleenFacultatif(required=False, write_only=True)
+    memoriser_lieu = _BooleenFacultatif(required=False, default=True, write_only=True)
 
     class Meta:
         model = Reservation
         fields = [
             'id_reservation', 'client', 'date_reservation', 'creneau',
             'statut', 'motif_annulation', 'vehicule', 'abonnement',
+            'zone', 'repere', 'latitude', 'longitude',
+            'point_eau_disponible', 'memoriser_lieu',
         ]
         read_only_fields = ['id_reservation', 'client', 'statut', 'motif_annulation']
         # L'unicité du créneau est portée par le service et la contrainte en base.
         validators = []
 
     def create(self, validated_data):
+        lieu = {
+            champ: validated_data.pop(champ)
+            for champ in service_reservations.CHAMPS_LIEU if champ in validated_data
+        }
         try:
-            return service_reservations.creer_reservation(**validated_data)
+            return service_reservations.creer_reservation(lieu=lieu, **validated_data)
         except ErreurMetier as erreur:
             raise _en_erreur_de_validation(erreur)

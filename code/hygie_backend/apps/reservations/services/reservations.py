@@ -2,7 +2,12 @@
 Règles de gestion de l'entité Reservation (cas d'utilisation « Réserver un lavage »).
 
 Décisions appliquées (validées le 18/10/2026 et le 21/10/2026) :
-  RG1 — réservation refusée si le client n'a pas de point d'eau disponible ;
+  RG1 — réservation refusée s'il n'y a pas de point d'eau au lieu du lavage ;
+  lieu (22/12/2026, validé) — chaque réservation fige son lieu : zone, repère (obligatoire)
+        et position GPS facultative. Sans lieu envoyé, le dernier lieu mémorisé sur le
+        profil est repris ; avec un lieu envoyé, il remplace entièrement le précédent
+        (zone par défaut : celle du profil). Le lieu utilisé est mémorisé sur le profil
+        sauf si le client le refuse (memoriser_lieu=False) ;
   R1  — date_reservation >= demain (DELAI_MINIMUM_JOURS), sans horizon maximum ;
   RG5 — le véhicule est facultatif ; s'il est fourni, il appartient au client ;
   A3  — une réservation rattachée à un abonnement : même client, date dans la période de
@@ -27,6 +32,8 @@ import datetime
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
+from apps.comptes.services import lieu as regles_lieu
+from apps.comptes.services.exceptions import ErreurMetier as ErreurMetierComptes
 from apps.reservations.models import MotifAnnulation, Reservation, StatutReservation
 
 from .exceptions import ErreurMetier
@@ -78,11 +85,55 @@ def _verifier_abonnement(client, abonnement, date_reservation):
         )
 
 
-def creer_reservation(*, client, date_reservation, creneau, vehicule=None, abonnement=None):
-    if not client.point_eau_disponible:
+CHAMPS_LIEU = ('zone', 'repere', 'latitude', 'longitude')
+
+
+def lieu_de_reservation(client, lieu_envoye):
+    """
+    Lieu du lavage : `lieu_envoye` contient seulement les champs de lieu reçus. Vide, c'est
+    le dernier lieu mémorisé du profil ; sinon il remplace entièrement l'ancien (zone par
+    défaut : celle du profil). Repère obligatoire, coordonnées ensemble ou aucune.
+    """
+    if not lieu_envoye:
+        source = {champ: getattr(client, champ) for champ in CHAMPS_LIEU}
+    else:
+        source = {champ: lieu_envoye.get(champ) for champ in CHAMPS_LIEU}
+        source['zone'] = source['zone'] or client.zone
+    lieu = {**source, 'repere': regles_lieu.normaliser_repere(source['repere'])}
+    if not lieu['repere']:
+        raise ErreurMetier(
+            "Indiquez le lieu du lavage : un repère (rue, portail, bâtiment, point connu).",
+            champ='repere',
+        )
+    try:
+        regles_lieu.verifier_coordonnees(lieu['latitude'], lieu['longitude'])
+    except ErreurMetierComptes as erreur:
+        raise ErreurMetier(erreur.message, champ=erreur.champ)
+    return lieu
+
+
+def _verifier_point_eau(client, point_eau_disponible):
+    """RG1 : point d'eau au lieu du lavage ; sans précision, la valeur du profil."""
+    if point_eau_disponible is None:
+        point_eau_disponible = client.point_eau_disponible
+    if not point_eau_disponible:
         raise ErreurMetier(
             "Réservation impossible : aucun point d'eau n'est disponible à votre adresse."
         )
+
+
+def _memoriser_lieu(client, lieu, point_eau_disponible):
+    """Le lieu utilisé devient le lieu par défaut du profil (pré-remplissage)."""
+    for champ, valeur in lieu.items():
+        setattr(client, champ, valeur)
+    champs = list(CHAMPS_LIEU)
+    if point_eau_disponible is not None:
+        client.point_eau_disponible = point_eau_disponible
+        champs.append('point_eau_disponible')
+    client.save(update_fields=champs)
+
+
+def _verifier_date_et_vehicule(client, date_reservation, vehicule):
     premiere_date = timezone.localdate() + datetime.timedelta(days=DELAI_MINIMUM_JOURS)
     if date_reservation < premiere_date:
         raise ErreurMetier(
@@ -91,6 +142,19 @@ def creer_reservation(*, client, date_reservation, creneau, vehicule=None, abonn
         )
     if vehicule is not None and vehicule.client_id != client.pk:
         raise ErreurMetier("Ce véhicule ne vous appartient pas.", champ='vehicule')
+
+
+def creer_reservation(
+    *, client, date_reservation, creneau, vehicule=None, abonnement=None,
+    lieu=None, point_eau_disponible=None, memoriser_lieu=True,
+):
+    """
+    Crée une réservation « en attente ». `lieu` : champs de lieu reçus (zone, repere,
+    latitude, longitude), voir lieu_de_reservation.
+    """
+    _verifier_point_eau(client, point_eau_disponible)
+    _verifier_date_et_vehicule(client, date_reservation, vehicule)
+    lieu_retenu = lieu_de_reservation(client, lieu or {})
 
     with transaction.atomic():
         verrouiller_client(client.pk)
@@ -105,16 +169,20 @@ def creer_reservation(*, client, date_reservation, creneau, vehicule=None, abonn
             # Savepoint : une collision rattrapée par la contrainte en base laisse la
             # transaction englobante utilisable.
             with transaction.atomic():
-                return Reservation.objects.create(
+                reservation = Reservation.objects.create(
                     client=client,
                     date_reservation=date_reservation,
                     creneau=creneau,
                     statut=StatutReservation.EN_ATTENTE,
                     vehicule=vehicule,
                     abonnement=abonnement,
+                    **lieu_retenu,
                 )
         except IntegrityError:
             raise ErreurMetier(MESSAGE_CRENEAU_PRIS, champ='creneau')
+        if memoriser_lieu:
+            _memoriser_lieu(client, lieu_retenu, point_eau_disponible)
+        return reservation
 
 
 def _relire_verrouillee(reservation):
