@@ -56,6 +56,7 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle',
     ),
     'DEFAULT_THROTTLE_RATES': {
+        **REST_FRAMEWORK.get('DEFAULT_THROTTLE_RATES', {}),
         'anon': env('LIMITE_ANONYME', default='30/minute'),
         'user': env('LIMITE_UTILISATEUR', default='600/hour'),
     },

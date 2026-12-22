@@ -443,7 +443,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 
 | App | Routes principales |
 |---|---|
-| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
+| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `mot-de-passe-oublie/` (+ `confirmer/`), `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`, `reinitialiser-mot-de-passe/`) |
 | `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
 | `paiements` | `tarifs/`, `paiements/`, `remboursements/` |
 | `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
@@ -474,7 +474,7 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 - [x] Recette de bout en bout par l'API (34 étapes, du compte client à l'avis)
 - [ ] Contrôle visuel de `/api/docs/` dans un navigateur
 - [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
-- [ ] Mot de passe oublié, paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
+- [ ] Paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -495,7 +495,8 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 |---|---|
 | Décisions du 22/12/2026 | Validées : paiement non exigé avant le lavage, remboursements faits hors application et enregistrés par l'Administrateur, lieu figé sur la réservation, règles des missions et des évaluations. Reste à valider : la liste des statistiques |
 | Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
-| Manques pour le mobile | Mot de passe oublié (canal à choisir) et paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
+| Manques pour le mobile | Paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
+| Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur SMTP à choisir au déploiement (`EMAIL_URL`, `DEFAULT_FROM_EMAIL`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
 | Notifications | Canal et budget à décider (Réf. 66) |
 | Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
 | Licence | À définir |
@@ -508,6 +509,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-22 | Mot de passe oublié | Par e-mail (code à 6 chiffres, 15 minutes, 5 essais, limitation des appels) et par l'administrateur (mot de passe temporaire) ; réglages d'e-mail |
 | 2026-12-22 | Fin fonctionnelle du backend | Missions, évaluations, statistiques, CI GitHub Actions, réglages de production, fermeture des sessions, recette de bout en bout, contrat d'API mobile |
 | 2026-12-22 | Paiements | Tarifs et enregistrement des paiements qui confirment la réservation |
 | 2026-12-21 | Comptes finalisés, tests des réservations | Zones, profil courant, mot de passe ; 105 tests des règles de réservation |
