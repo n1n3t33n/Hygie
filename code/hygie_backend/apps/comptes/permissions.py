@@ -1,4 +1,4 @@
-from rest_framework.permissions import BasePermission, DjangoModelPermissions
+from rest_framework.permissions import SAFE_METHODS, BasePermission, DjangoModelPermissions
 
 
 class IsClient(BasePermission):
@@ -96,3 +96,16 @@ class PeutCreerAdministrateur(BasePermission):
             request.user and request.user.is_authenticated
             and request.user.has_perm('comptes.creer_administrateur')
         )
+
+
+class LecturePubliqueEcritureAdmin(PermissionsModeleComplet):
+    """
+    Lecture ouverte à tous, sans connexion (catalogues affichés avant l'inscription :
+    zones, tarifs) ; écriture soumise aux permissions natives add/change/delete du modèle
+    de la vue.
+    """
+
+    def has_permission(self, request, view):
+        if request.method in SAFE_METHODS:
+            return True
+        return super().has_permission(request, view)

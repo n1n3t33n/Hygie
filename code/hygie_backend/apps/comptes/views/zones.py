@@ -1,21 +1,11 @@
 from rest_framework import generics
-from rest_framework.permissions import SAFE_METHODS
 
 from apps.comptes.api_erreurs import ConflitMetier
 from apps.comptes.models.zone import Zone
-from apps.comptes.permissions import PermissionsModeleComplet
+from apps.comptes.permissions import LecturePubliqueEcritureAdmin
 from apps.comptes.serializers.zones import ZoneSerializer
 from apps.comptes.services import zones as service_zones
 from apps.comptes.services.exceptions import ErreurMetier
-
-
-class LecturePubliqueEcritureAdmin(PermissionsModeleComplet):
-    """Lecture ouverte à tous (inscription mobile) ; écriture : add/change/delete_zone."""
-
-    def has_permission(self, request, view):
-        if request.method in SAFE_METHODS:
-            return True
-        return super().has_permission(request, view)
 
 
 class _ZoneBaseView:
