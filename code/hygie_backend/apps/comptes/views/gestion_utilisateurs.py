@@ -84,6 +84,8 @@ class DesactivationCompteAPIView(APIView):
     """
     queryset = None
     permission_classes = None
+    # Déclaré pour que drf-spectacular documente le corps attendu dans /api/docs/.
+    serializer_class = _DesactivationSerializer
 
     def post(self, request, pk):
         profil = generics.get_object_or_404(self.queryset, pk=pk)

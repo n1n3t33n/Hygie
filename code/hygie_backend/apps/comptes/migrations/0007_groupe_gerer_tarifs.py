@@ -32,7 +32,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('comptes', '0006_creer_groupes_capacites_administrateur'),
-        ('paiements', '0001_initial'),  # ⚠️ remplace par le vrai nom de la migration qui crée Tarif
+        ('paiements', '0001_initial'),  # 0001_initial de paiements crée le modèle Tarif
     ]
 
     operations = [
