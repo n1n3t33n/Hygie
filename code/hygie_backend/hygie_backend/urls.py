@@ -40,6 +40,7 @@ urlpatterns = [
     path('api/paiements/', include('apps.paiements.urls')),
     path('api/missions/', include('apps.missions.urls')),
     path('api/evaluations/', include('apps.evaluations.urls')),
+    path('api/pilotage/', include('apps.pilotage.urls')),
 
     #tokens
     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
