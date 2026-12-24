@@ -10,7 +10,9 @@ Décisions provisoires du 22/12/2026 :
        terminee_le = maintenant ET la réservation passe à « terminée » dans la même
        transaction : si elle refuse, rien n'est enregistré ;
   photos — 10 Mo au plus (TAILLE_MAX_PHOTO, relevée de 5 à 10 Mo par la décision du
-       22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField).
+       22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField) ;
+       la photo est ensuite redressée et réduite avant enregistrement (services/photos.py,
+       décision du 24/12/2026).
 Les dates sont comparées en jour local (Africa/Abidjan).
 """
 from django.db import transaction
@@ -22,6 +24,7 @@ from apps.reservations.services.exceptions import ErreurMetier
 from apps.reservations.services.reservations import terminer_reservation
 
 from .exceptions import ActionNonAutorisee
+from .photos import preparer_photo
 
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024  # 10 Mo
 
@@ -77,7 +80,7 @@ def demarrer_mission(mission, *, utilisateur, photo_avant):
                 f"({reservation.date_reservation.strftime('%d/%m/%Y')})."
             )
         _verifier_photo(photo_avant, 'photo_avant')
-        courante.photo_avant = photo_avant
+        courante.photo_avant = preparer_photo(photo_avant, 'photo_avant')
         courante.demarree_le = timezone.now()
         courante.save(update_fields=['photo_avant', 'demarree_le'])
     return courante
@@ -93,9 +96,10 @@ def terminer_mission(mission, *, utilisateur, photo_apres):
                 f"(état actuel : {courante.statut.label.lower()})."
             )
         _verifier_photo(photo_apres, 'photo_apres')
+        photo_preparee = preparer_photo(photo_apres, 'photo_apres')
         # Avant l'écriture de la photo : si la réservation refuse, rien n'est enregistré.
         terminer_reservation(courante.reservation)
-        courante.photo_apres = photo_apres
+        courante.photo_apres = photo_preparee
         courante.terminee_le = timezone.now()
         courante.save(update_fields=['photo_apres', 'terminee_le'])
     return courante
