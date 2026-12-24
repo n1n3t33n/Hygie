@@ -11,6 +11,8 @@ Décisions provisoires du 22/12/2026 :
        transaction : si elle refuse, rien n'est enregistré ;
   photos — 10 Mo au plus (TAILLE_MAX_PHOTO, relevée de 5 à 10 Mo par la décision du
        22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField) ;
+       la photo est ensuite redressée et réduite avant enregistrement (services/photos.py,
+       décision du 24/12/2026).
   notifications (24/12/2026) — le Client est prévenu du démarrage et de la fin (invitation
        à laisser un avis), voir services/notifications.py.
 Les dates sont comparées en jour local (Africa/Abidjan).
@@ -25,6 +27,7 @@ from apps.reservations.services.reservations import terminer_reservation
 
 from . import notifications
 from .exceptions import ActionNonAutorisee
+from .photos import preparer_photo
 
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024  # 10 Mo
 
@@ -80,7 +83,7 @@ def demarrer_mission(mission, *, utilisateur, photo_avant):
                 f"({reservation.date_reservation.strftime('%d/%m/%Y')})."
             )
         _verifier_photo(photo_avant, 'photo_avant')
-        courante.photo_avant = photo_avant
+        courante.photo_avant = preparer_photo(photo_avant, 'photo_avant')
         courante.demarree_le = timezone.now()
         courante.save(update_fields=['photo_avant', 'demarree_le'])
         notifications.mission_demarree(courante)
@@ -97,9 +100,10 @@ def terminer_mission(mission, *, utilisateur, photo_apres):
                 f"(état actuel : {courante.statut.label.lower()})."
             )
         _verifier_photo(photo_apres, 'photo_apres')
+        photo_preparee = preparer_photo(photo_apres, 'photo_apres')
         # Avant l'écriture de la photo : si la réservation refuse, rien n'est enregistré.
         terminer_reservation(courante.reservation)
-        courante.photo_apres = photo_apres
+        courante.photo_apres = photo_preparee
         courante.terminee_le = timezone.now()
         courante.save(update_fields=['photo_apres', 'terminee_le'])
         notifications.mission_terminee(courante)

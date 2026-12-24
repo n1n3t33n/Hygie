@@ -420,7 +420,7 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 | `ALLOWED_HOSTS` | Hôtes autorisés, séparés par des virgules |
 | `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur back-office Next.js en local) |
 
-Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS) et `FCM_FICHIER_IDENTIFIANTS` (chemin du fichier JSON du compte de service Firebase ; vide = push désactivé, les notifications restent dans l'application) sont documentées dans `.env.example`. Ce fichier JSON est un secret : il reste hors du dépôt (motifs `*firebase-adminsdk*.json` et `*compte-service*.json` dans `.gitignore`).
+Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS), l'envoi d'e-mails (Brevo), le stockage des photos (disque ou Supabase Storage) et `FCM_FICHIER_IDENTIFIANTS` (chemin du fichier JSON du compte de service Firebase ; vide = push désactivé, les notifications restent dans l'application) sont documentées dans `.env.example`. Ce fichier JSON est un secret : il reste hors du dépôt (motifs `*firebase-adminsdk*.json` et `*compte-service*.json` dans `.gitignore`).
 
 Le fichier `.env` contient des secrets : il ne doit jamais être envoyé sur GitHub.
 
@@ -507,9 +507,10 @@ Au 24 décembre 2026, le schéma OpenAPI 3.0.3 compte 58 routes ; `spectacular -
 | Décisions du 22/12/2026 | Validées : paiement non exigé avant le lavage, remboursements faits hors application et enregistrés par l'Administrateur, lieu figé sur la réservation, règles des missions et des évaluations. Reste à valider : la liste des statistiques |
 | Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
 | Manques pour le mobile | Paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
-| Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur SMTP à choisir au déploiement (`EMAIL_URL`, `DEFAULT_FROM_EMAIL`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
+| Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur retenu le 24/12/2026 : Brevo (300 e-mails par jour gratuits, SMTP) ; au déploiement, créer le compte, valider l'adresse d'expédition et renseigner `EMAIL_URL` et `DEFAULT_FROM_EMAIL` (exemple dans `.env.example`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
 | Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
-| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
+| Photos des missions | Réduites à l'envoi (JPEG, 1600 px de côté au plus). Disque en développement ; Supabase Storage (compatible S3, bucket privé, liens signés valables 1 h) retenu le 24/12/2026 pour les tests en ligne puis la production : créer le bucket et renseigner `STOCKAGE_FICHIERS=s3` et les variables `S3_*` |
+| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes, tâche quotidienne d'expiration et taille maximale des envois (10 Mo pour les photos) à configurer |
 | Licence | À définir |
 
 ---
@@ -521,6 +522,7 @@ La plus récente en premier.
 | Date | Étape | Résumé |
 |---|---|---|
 | 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
+| 2026-12-24 | Photos et e-mails | Photos réduites à l'envoi ; stockage au choix : disque ou compatible S3 (Supabase Storage) ; configuration Brevo documentée |
 | 2026-12-22 | Mot de passe oublié | Par e-mail (code à 6 chiffres, 15 minutes, 5 essais, limitation des appels) et par l'administrateur (mot de passe temporaire) ; réglages d'e-mail |
 | 2026-12-22 | Fin fonctionnelle du backend | Missions, évaluations, statistiques, CI GitHub Actions, réglages de production, fermeture des sessions, recette de bout en bout, contrat d'API mobile |
 | 2026-12-22 | Paiements | Tarifs et enregistrement des paiements qui confirment la réservation |

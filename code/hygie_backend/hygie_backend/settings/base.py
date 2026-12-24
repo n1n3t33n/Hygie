@@ -6,6 +6,8 @@ sont dans development.py / production.py, jamais ici.
 from pathlib import Path
 import environ
 
+from .stockage import configurer_stockages
+
 # __file__ = .../hygie_backend/hygie_backend/settings/base.py
 # .parent      -> settings/
 # .parent.parent -> hygie_backend/ (paquet de config)
@@ -155,3 +157,6 @@ CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[])
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+# Photos des missions : disque (défaut) ou stockage compatible S3 comme Supabase Storage
+# (STOCKAGE_FICHIERS=s3, décision du 24/12/2026) ; détails dans settings/stockage.py.
+STORAGES = configurer_stockages(env)
