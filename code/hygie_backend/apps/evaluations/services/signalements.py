@@ -5,11 +5,16 @@ Règles de gestion de l'entité Signalement (Réf. 44, décisions provisoires du
        tournée -> « agent ». La mission d'un autre est traitée comme inexistante ;
   E4 — signalement possible dès le démarrage de la mission, y compris après sa fin ;
        description obligatoire (non vide après suppression des espaces), 2000 caractères max ;
-  E5 — un signalement n'est ni modifiable ni supprimable (aucune fonction de ce type ici).
+  E5 — un signalement n'est ni modifiable ni supprimable (aucune fonction de ce type ici) ;
+  notifications (24/12/2026) — un signalement prévient les Administrateurs habilités
+       (voir services/notifications.py).
 """
+from django.db import transaction
+
 from apps.evaluations.models import Signalement, TypeSignalement
 from apps.reservations.services.exceptions import ErreurMetier
 
+from . import notifications
 from .acces import ROLES_AGENTS, evaluations_accessibles, missions_concernees
 
 LONGUEUR_MAX_DESCRIPTION = 2000
@@ -50,11 +55,14 @@ def _description_valide(description):
 
 
 def creer_signalement(utilisateur, mission, description):
-    """E3 + E4 : crée le signalement de l'utilisateur sur une mission démarrée."""
+    """E3 + E4 : crée le signalement sur une mission démarrée, puis prévient l'administration."""
     type_signalement = deduire_type(utilisateur, mission)
     texte = _description_valide(description)
     if mission.demarree_le is None:
         raise ErreurMetier(MESSAGE_MISSION_NON_DEMARREE)
-    return Signalement.objects.create(
-        mission=mission, type_signalement=type_signalement, description=texte,
-    )
+    with transaction.atomic():
+        signalement = Signalement.objects.create(
+            mission=mission, type_signalement=type_signalement, description=texte,
+        )
+        notifications.signalement_cree(signalement)
+    return signalement

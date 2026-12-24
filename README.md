@@ -76,6 +76,7 @@ Reporté à une phase ultérieure :
 | Base de données | PostgreSQL 16, pilote psycopg 3.3.5 (`psycopg[binary]`) |
 | CORS | django-cors-headers 4.9.0 |
 | Images | Pillow 12.3.0 |
+| Notifications push | firebase-admin 7.7.0 (Firebase Cloud Messaging, Android et iPhone) |
 
 Réglages Django : langue `fr`, fuseau horaire `Africa/Abidjan`, clés primaires `BigAutoField`.
 
@@ -110,7 +111,8 @@ Hygie/
 │       │   ├── paiements/
 │       │   ├── missions/
 │       │   ├── evaluations/
-│       │   └── pilotage/
+│       │   ├── pilotage/
+│       │   └── notifications/
 │       └── hygie_backend/          # Paquet de configuration
 │           ├── urls.py
 │           ├── asgi.py
@@ -123,7 +125,7 @@ Hygie/
 
 ## 5. Architecture du backend
 
-Le backend est organisé en six applications Django, une par domaine métier, regroupées dans `apps/` :
+Le backend est organisé en sept applications Django, une par domaine métier, regroupées dans `apps/` :
 
 | App | Rôle | Dépend de |
 |---|---|---|
@@ -133,6 +135,7 @@ Le backend est organisé en six applications Django, une par domaine métier, re
 | `missions` | Tournées, missions, affectation des agents, exécution avec photos | `comptes`, `reservations` |
 | `evaluations` | Avis et signalements sur les missions | `missions` |
 | `pilotage` | Statistiques de l'Administrateur (lecture seule, aucun modèle) | toutes, sans réciproque |
+| `notifications` | Notifications dans l'application (lu / non lu) et push Firebase Cloud Messaging ; appelée par les services de `reservations`, `missions` et `evaluations` | `comptes` |
 
 Ces dépendances proviennent du diagramme de packages UML. Elles déterminent l'ordre de développement : on commence par l'app dont les dépendances sont déjà terminées.
 
@@ -343,6 +346,7 @@ Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P
 | Clé étrangère `Client` directe sur `Reservation` | Écart assumé par rapport au MCD v3, où le lien passait indirectement par Véhicule ou Abonnement, tous deux optionnels |
 | Exclusivité des profils par validation dans les serializers | Choisie plutôt qu'une contrainte multi-tables complexe en base |
 | Logique métier dans `services/` | Voir [architecture du backend](#5-architecture-du-backend) |
+| Notifications : liste dans l'application + push FCM (24/12/2026) | Un WebSocket seul n'atteint pas un téléphone dont l'application est fermée ; le push part après la validation de la transaction et son échec ne bloque jamais l'action. WebSocket (Django Channels) prévu plus tard seulement |
 
 ---
 
@@ -416,7 +420,7 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 | `ALLOWED_HOSTS` | Hôtes autorisés, séparés par des virgules |
 | `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur back-office Next.js en local) |
 
-Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS) sont documentées dans `.env.example`.
+Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS) et `FCM_FICHIER_IDENTIFIANTS` (chemin du fichier JSON du compte de service Firebase ; vide = push désactivé, les notifications restent dans l'application) sont documentées dans `.env.example`. Ce fichier JSON est un secret : il reste hors du dépôt (motifs `*firebase-adminsdk*.json` et `*compte-service*.json` dans `.gitignore`).
 
 Le fichier `.env` contient des secrets : il ne doit jamais être envoyé sur GitHub.
 
@@ -441,6 +445,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | `/api/missions/` | Routes de l'app `missions` |
 | `/api/evaluations/` | Routes de l'app `evaluations` |
 | `/api/pilotage/statistiques/` | Statistiques de l'Administrateur (`?du=&au=`) |
+| `/api/notifications/` | Routes de l'app `notifications` (tous les rôles, ses propres notifications) |
 
 | App | Routes principales |
 |---|---|
@@ -449,8 +454,9 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | `paiements` | `tarifs/`, `paiements/`, `remboursements/` |
 | `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
+| `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
-Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 24 décembre 2026, le schéma OpenAPI 3.0.3 compte 58 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -476,6 +482,8 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 - [ ] Contrôle visuel de `/api/docs/` dans un navigateur
 - [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
 - [ ] Paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
+- [x] App `notifications` : liste dans l'application et push Firebase Cloud Messaging (réservation confirmée, annulée ou expirée, mission planifiée, agents modifiés, mission démarrée ou terminée, signalement)
+- [ ] Projet Firebase et fichier du compte de service à créer au déploiement (`FCM_FICHIER_IDENTIFIANTS`)
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -487,6 +495,8 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 
 - [ ] Paiement par mobile money (Wave, Orange Money, MTN Money)
 - [ ] Intégration Odoo
+- [ ] Notifications en direct dans l'application ouverte (WebSocket, Django Channels)
+- [ ] Envoi des push en tâche de fond (file d'attente) si le volume l'exige
 
 ---
 
@@ -498,7 +508,7 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 | Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
 | Manques pour le mobile | Paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
 | Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur SMTP à choisir au déploiement (`EMAIL_URL`, `DEFAULT_FROM_EMAIL`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
-| Notifications | Canal et budget à décider (Réf. 66) |
+| Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
 | Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
 | Licence | À définir |
 
@@ -510,6 +520,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
 | 2026-12-22 | Mot de passe oublié | Par e-mail (code à 6 chiffres, 15 minutes, 5 essais, limitation des appels) et par l'administrateur (mot de passe temporaire) ; réglages d'e-mail |
 | 2026-12-22 | Fin fonctionnelle du backend | Missions, évaluations, statistiques, CI GitHub Actions, réglages de production, fermeture des sessions, recette de bout en bout, contrat d'API mobile |
 | 2026-12-22 | Paiements | Tarifs et enregistrement des paiements qui confirment la réservation |

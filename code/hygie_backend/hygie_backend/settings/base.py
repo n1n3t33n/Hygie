@@ -44,6 +44,7 @@ LOCAL_APPS = [
     'apps.missions',
     'apps.evaluations',
     'apps.pilotage',
+    'apps.notifications',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -124,6 +125,11 @@ REST_FRAMEWORK = {
 EMAIL_CONFIG = env.email_url('EMAIL_URL', default='consolemail://')
 vars().update(EMAIL_CONFIG)
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Hygie Sanitaire <no-reply@hygie.ci>')
+
+# --- Notifications push (Firebase Cloud Messaging, décision du 24/12/2026) ---
+# Chemin du fichier JSON du compte de service Firebase (secret : jamais dans le dépôt).
+# Vide (défaut) : push désactivé, les notifications restent visibles dans l'application.
+FCM_FICHIER_IDENTIFIANTS = env('FCM_FICHIER_IDENTIFIANTS', default='')
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),

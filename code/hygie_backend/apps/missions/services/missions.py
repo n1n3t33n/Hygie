@@ -13,7 +13,9 @@ Décisions provisoires du 22/12/2026 :
   visibilité — Agent laveur : les missions où il est affecté ; Chef d'équipe : celles de ses
   tournées et celles où il est affecté ; Client : celles de ses réservations (lecture seule) ;
   Administrateur : toutes (l'accès effectif reste soumis à missions.view_mission, vérifié par
-  la couche API) ; tout autre profil : aucune.
+  la couche API) ; tout autre profil : aucune ;
+  notifications (24/12/2026) — à la création, le Client et les agents affectés sont prévenus ;
+  au remplacement des agents, le Client et les seuls agents nouvellement affectés.
 
 Les agents sont verrouillés (SELECT ... FOR UPDATE, ordre de clé stable) pendant la
 vérification du conflit : deux affectations simultanées du même agent sont sérialisées.
@@ -27,6 +29,7 @@ from apps.missions.models import Mission, Realise
 from apps.reservations.models import Reservation, StatutReservation
 from apps.reservations.services.exceptions import ErreurMetier
 
+from . import notifications
 from .exceptions import ActionNonAutorisee
 
 MESSAGE_CHEF_SEUL = "Seul le Chef d'équipe créateur de la tournée peut organiser ses missions."
@@ -133,6 +136,7 @@ def creer_mission(*, chef, tournee, reservation, agents):
         except IntegrityError:
             raise ErreurMetier("Cette réservation a déjà une mission.", champ='reservation')
         Realise.objects.bulk_create([Realise(agent=a, mission=mission) for a in agents])
+        notifications.mission_planifiee(mission, agents)
     return mission
 
 
@@ -150,6 +154,8 @@ def modifier_agents(mission, *, chef, agents):
         agents = _verrouiller_et_verifier_agents(
             agents, courante.reservation, hors_mission=courante,
         )
+        anciens_ids = set(Realise.objects.filter(mission=courante).values_list('agent_id', flat=True))
         Realise.objects.filter(mission=courante).delete()
         Realise.objects.bulk_create([Realise(agent=a, mission=courante) for a in agents])
+        notifications.agents_modifies(courante, anciens_ids, agents)
     return mission

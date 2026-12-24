@@ -22,7 +22,9 @@ Décisions appliquées (validées le 18/10/2026 et le 21/10/2026) :
   expiration (21/10/2026) : une réservation encore « en attente » le lendemain de sa date est
   annulée automatiquement, avec le motif « expiration » ; les réservations confirmées ou
   terminées ne sont jamais touchées. Chaque annulation enregistre son motif (client,
-  administrateur ou expiration).
+  administrateur ou expiration) ;
+  notifications (24/12/2026) — le Client est prévenu quand sa réservation est confirmée,
+  annulée par un administrateur ou expirée (voir services/notifications.py).
 
 Les dates sont comparées en jour local (Africa/Abidjan). Pour le créneau du soir,
 date_reservation est le jour où le créneau commence.
@@ -36,6 +38,7 @@ from apps.comptes.services import lieu as regles_lieu
 from apps.comptes.services.exceptions import ErreurMetier as ErreurMetierComptes
 from apps.reservations.models import MotifAnnulation, Reservation, StatutReservation
 
+from . import notifications
 from .exceptions import ErreurMetier
 from .verrous import verrouiller_client
 
@@ -211,6 +214,9 @@ def annuler_reservation(reservation, *, acteur_est_admin=False):
             MotifAnnulation.ADMINISTRATEUR if acteur_est_admin else MotifAnnulation.CLIENT
         )
         courante.save(update_fields=['statut', 'motif_annulation'])
+        if acteur_est_admin:
+            # Le Client qui annule lui-même n'a pas besoin d'en être prévenu.
+            notifications.reservation_annulee_par_administrateur(courante)
     reservation.statut = courante.statut
     reservation.motif_annulation = courante.motif_annulation
     return reservation
@@ -235,6 +241,7 @@ def confirmer_reservation(reservation):
             )
         courante.statut = StatutReservation.CONFIRMEE
         courante.save(update_fields=['statut'])
+        notifications.reservation_confirmee(courante)
     reservation.statut = StatutReservation.CONFIRMEE
     return reservation
 
@@ -273,15 +280,22 @@ def reservations_echues():
 
 def expirer_reservations_echues():
     """
-    Annule les réservations échues non traitées, avec le motif « expiration », et retourne
-    leur nombre. Idempotente : relancée, elle ne trouve plus rien. Un seul UPDATE : si un
-    administrateur confirme une réservation au même instant, PostgreSQL réévalue la
-    condition une fois son verrou levé et la laisse confirmée. Destinée à être appelée par
-    un planificateur (voir la commande de gestion `expirer_reservations`).
+    Annule les réservations échues non traitées, avec le motif « expiration », prévient
+    chaque client concerné et retourne leur nombre. Idempotente : relancée, elle ne trouve
+    plus rien. Les réservations échues sont d'abord verrouillées (SELECT ... FOR UPDATE) :
+    si un administrateur confirme une réservation au même instant, PostgreSQL réévalue la
+    condition une fois son verrou levé et la laisse confirmée (ni annulée, ni notifiée).
+    Destinée à être appelée par un planificateur (voir la commande `expirer_reservations`).
     """
-    return reservations_echues().update(
-        statut=StatutReservation.ANNULEE, motif_annulation=MotifAnnulation.EXPIRATION,
-    )
+    with transaction.atomic():
+        echues = list(reservations_echues().select_for_update().order_by('pk'))
+        if not echues:
+            return 0
+        nombre = Reservation.objects.filter(pk__in=[r.pk for r in echues]).update(
+            statut=StatutReservation.ANNULEE, motif_annulation=MotifAnnulation.EXPIRATION,
+        )
+        notifications.reservations_expirees(echues)
+    return nombre
 
 
 def reservations_apres_fin_abonnement(abonnement, nouvelle_fin):

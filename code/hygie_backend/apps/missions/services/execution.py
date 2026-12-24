@@ -10,7 +10,9 @@ Décisions provisoires du 22/12/2026 :
        terminee_le = maintenant ET la réservation passe à « terminée » dans la même
        transaction : si elle refuse, rien n'est enregistré ;
   photos — 10 Mo au plus (TAILLE_MAX_PHOTO, relevée de 5 à 10 Mo par la décision du
-       22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField).
+       22/12/2026) ; la validité d'image est contrôlée par la couche API (champ ImageField) ;
+  notifications (24/12/2026) — le Client est prévenu du démarrage et de la fin (invitation
+       à laisser un avis), voir services/notifications.py.
 Les dates sont comparées en jour local (Africa/Abidjan).
 """
 from django.db import transaction
@@ -21,6 +23,7 @@ from apps.reservations.models import StatutReservation
 from apps.reservations.services.exceptions import ErreurMetier
 from apps.reservations.services.reservations import terminer_reservation
 
+from . import notifications
 from .exceptions import ActionNonAutorisee
 
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024  # 10 Mo
@@ -80,6 +83,7 @@ def demarrer_mission(mission, *, utilisateur, photo_avant):
         courante.photo_avant = photo_avant
         courante.demarree_le = timezone.now()
         courante.save(update_fields=['photo_avant', 'demarree_le'])
+        notifications.mission_demarree(courante)
     return courante
 
 
@@ -98,4 +102,5 @@ def terminer_mission(mission, *, utilisateur, photo_apres):
         courante.photo_apres = photo_apres
         courante.terminee_le = timezone.now()
         courante.save(update_fields=['photo_apres', 'terminee_le'])
+        notifications.mission_terminee(courante)
     return courante

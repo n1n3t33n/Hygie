@@ -1,6 +1,6 @@
 # Contrat d'API : applications mobiles Client et Agent
 
-État au 22 décembre 2026 (Réf. 71 du backlog). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
+État au 24 décembre 2026 (Réf. 71 du backlog). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
 
 ## Règles communes
 
@@ -14,7 +14,7 @@
 | Rôle | lu dans le jeton d'accès, claim `role` : `client`, `agent`, `chef_equipe` ou `administrateur` |
 | Identifiant | claim `user_id` ; c'est aussi l'identifiant du profil Client ou Agent |
 | Erreurs | 400 : `{"<champ>": ["message"]}` ; 401 : non connecté ; 403 : rôle non autorisé ; 404 : objet inexistant ou non visible ; 405 : méthode non proposée ; 409 : `{"detail": "message"}`, action refusée par l'état de l'objet |
-| Listes | réservations, paiements, tournées, missions, avis, signalements : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
+| Listes | réservations, paiements, tournées, missions, avis, signalements, notifications : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
 | Limitation | production : 30 requêtes/min sans connexion, 600/h une fois connecté (429 au-delà) |
 | Fuseau | dates au format `AAAA-MM-JJ`, jour local Africa/Abidjan |
 
@@ -58,9 +58,38 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Changer les agents | `PATCH /api/missions/missions/{id}/` (`agents`) tant que la mission est planifiée | chef de la tournée | Disponible |
 | Avis reçus | `GET /api/evaluations/avis/` | missions concernées | Disponible ; les avis masqués par la modération n'apparaissent pas |
 
+## Notifications (Client et Agent)
+
+Décision du 24/12/2026 : une liste de notifications dans l'application (lu / non lu) et un envoi push par Firebase Cloud Messaging (FCM), Android et iPhone. Les routes sont ouvertes à tous les rôles ; chacun ne voit et ne modifie que les siennes (celle d'un autre répond 404). Le push n'est qu'un complément : une notification est toujours présente dans la liste, même si le push n'est pas configuré ou a échoué.
+
+| Écran ou moment | Route | État |
+|---|---|---|
+| Liste des notifications | `GET /api/notifications/` (paginée par 20, plus récentes d'abord) ; `?non_lues=true` pour les seules non lues (autre valeur que `true`/`false`/`1`/`0` : 400) | Disponible |
+| Pastille du nombre de non lues | `GET /api/notifications/non-lues/` → `{"nombre": n}` | Disponible |
+| Ouvrir une notification | `POST /api/notifications/{id}/lire/` (sans corps) → la notification, `lue: true` ; déjà lue, sa date de lecture est gardée | Disponible |
+| Tout marquer comme lu | `POST /api/notifications/tout-lire/` → `{"nombre": n}` (notifications marquées) | Disponible |
+| Après la connexion, et à chaque rafraîchissement du jeton FCM (`onTokenRefresh`) | `POST /api/notifications/appareils/` `{"jeton": "<jeton FCM>", "plateforme": "android" \| "ios" \| "web"}` : 201 si le jeton est nouveau, 200 s'il était connu (il passe au compte connecté s'il appartenait à un autre compte) ; 10 appareils au plus par compte (les moins récents sont retirés) | Disponible |
+| Déconnexion (avant d'oublier les jetons d'accès) | `DELETE /api/notifications/appareils/{jeton}/` → 204 ; 404 si ce jeton n'est pas celui du compte connecté | Disponible |
+
+Format d'une notification : `id`, `type`, `titre`, `message`, `donnees` (objet), `cree_le`, `lue_le` (null si non lue), `lue`. Le push FCM porte le même `titre` et `message` (partie `notification`) et, dans sa partie `data` (valeurs toujours en texte) : `type`, `notification_id` et les clés de `donnees`. Un appui sur le push ouvre l'écran indiqué ci-dessous puis appelle `…/{notification_id}/lire/`.
+
+| `type` | Destinataire | `donnees` | Écran à ouvrir |
+|---|---|---|---|
+| `reservation_confirmee` | Client | `reservation_id` | Détail de la réservation |
+| `reservation_annulee` | Client (annulation par un administrateur) | `reservation_id` | Détail de la réservation |
+| `reservation_expiree` | Client (réservation restée en attente après sa date) | `reservation_id` | Détail de la réservation |
+| `mission_planifiee` | Client | `mission_id`, `reservation_id` | Suivi du lavage |
+| `mission_agents_modifies` | Client | `mission_id`, `reservation_id` | Suivi du lavage |
+| `mission_affectee` | Agent ou Chef d'équipe nouvellement affecté | `mission_id`, `reservation_id` | Détail de la mission |
+| `mission_demarree` | Client | `mission_id`, `reservation_id` | Suivi du lavage |
+| `mission_terminee` | Client (invitation à laisser un avis) | `mission_id`, `reservation_id` | Donner un avis |
+| `signalement_cree` | Administrateurs habilités à consulter les signalements | `signalement_id`, `mission_id` | Back-office (signalement) |
+
+Les notifications ne contiennent aucune donnée sensible (ni téléphone, ni description de signalement). Pas encore de mise à jour en direct dans l'application ouverte : rafraîchir la liste et la pastille à l'ouverture de l'écran et à la réception d'un push (WebSocket prévu plus tard).
+
 ## Manques identifiés
 
 | Manque | Conséquence pour le mobile | Piste |
 |---|---|---|
 | Pas de paiement depuis l'app | Le client paie hors application ; l'Administrateur saisit le paiement | Intégration mobile money (phase 4) |
-| Pas de notifications | Ni confirmation, ni rappel, ni suivi en temps réel | Décision Réf. 66 (canal et budget) |
+| Pas de rappel ni de mise à jour en direct | Les notifications (liste + push FCM) couvrent les événements listés plus haut, mais pas de rappel la veille du lavage ni de rafraîchissement en direct de l'écran ouvert | Rappels planifiés ; WebSocket (Django Channels) plus tard |
