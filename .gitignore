@@ -13,6 +13,11 @@ media/
 # --- Secrets et notes locales ---
 .env
 note.md
+# Fichier JSON du compte de service Firebase (push FCM) : nom par défaut donné par la
+# console Firebase, ou nom choisi localement. Ne vise pas firebase.json (configuration
+# Flutter, non secrète).
+*firebase-adminsdk*.json
+*compte-service*.json
 
 # --- Tests et couverture ---
 .coverage
