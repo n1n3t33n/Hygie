@@ -2,7 +2,7 @@ from django.db import models
 
 from apps.reservations.models import Abonnement
 
-from .paiement import ModePaiement
+from .moyen_paiement import MoyenPaiement
 
 
 class PaiementAbonnement(models.Model):
@@ -22,7 +22,11 @@ class PaiementAbonnement(models.Model):
     )
     debut_periode = models.DateField(help_text="Premier jour du mois d'abonnement réglé.")
     montant = models.DecimalField(max_digits=10, decimal_places=2)
-    mode_paiement = models.CharField(max_length=20, choices=ModePaiement.choices)
+    mode_paiement = models.ForeignKey(
+        MoyenPaiement, to_field='code', db_column='mode_paiement',
+        on_delete=models.PROTECT,  # MP3 : un moyen utilisé ne s'efface pas
+        related_name='paiements_abonnement',
+    )
     date_paiement = models.DateTimeField()
 
     class Meta:
@@ -39,5 +43,5 @@ class PaiementAbonnement(models.Model):
     def __str__(self):
         return (
             f"Abonnement #{self.abonnement_id}, mois du {self.debut_periode:%d/%m/%Y} — "
-            f"{self.montant} FCFA ({self.get_mode_paiement_display()})"
+            f"{self.montant} FCFA ({self.mode_paiement_id})"
         )

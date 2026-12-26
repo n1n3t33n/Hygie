@@ -8,7 +8,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.paiements.models import ModePaiement, Paiement, Remboursement
+from apps.paiements.models import MoyenPaiement, Paiement, Remboursement
 from apps.paiements.services import paiements as service_paiements
 from apps.paiements.services import remboursements as service
 from apps.reservations.models import StatutReservation
@@ -23,14 +23,15 @@ URL_LISTE = reverse('paiements:remboursement-list-create')
 
 def _payer(reservation, montant='5000'):
     return Paiement.objects.create(
-        reservation=reservation, montant=Decimal(montant), mode_paiement=ModePaiement.WAVE,
+        reservation=reservation, montant=Decimal(montant), mode_paiement_id='wave',
         date_paiement=timezone.now(),
     )
 
 
 def _rembourser(paiement, montant='1000', par=None, **autres):
     return service.enregistrer_remboursement(
-        paiement=paiement, montant=Decimal(montant), mode=ModePaiement.WAVE,
+        paiement=paiement, montant=Decimal(montant),
+        mode=MoyenPaiement.objects.get(code='wave'),
         motif=autres.pop('motif', 'Lavage annulé'), enregistre_par=par or creer_superuser(), **autres,
     )
 

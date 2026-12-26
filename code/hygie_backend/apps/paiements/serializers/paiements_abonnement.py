@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from apps.paiements.models import PaiementAbonnement
+from apps.paiements.serializers.moyens_paiement import MoyenPaiementChamp
 from apps.paiements.services import paiements_abonnement as service_paiements_abonnement
 from apps.reservations.models import Abonnement
 from apps.reservations.services.exceptions import ErreurMetier
@@ -18,6 +19,7 @@ class PaiementAbonnementSerializer(serializers.ModelSerializer):
     abonnement = serializers.PrimaryKeyRelatedField(queryset=Abonnement.objects.all())
     date_periode = serializers.DateField(write_only=True)
     date_paiement = serializers.DateTimeField(required=False)
+    mode_paiement = MoyenPaiementChamp()  # code d'un moyen actif (MP2)
 
     class Meta:
         model = PaiementAbonnement

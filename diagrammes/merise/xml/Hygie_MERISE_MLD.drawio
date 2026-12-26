@@ -1,4 +1,4 @@
-<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2300" math="0" shadow="0">
+<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2700" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
@@ -201,28 +201,28 @@
       <mxGeometry height="15" width="230" x="-450" y="1492" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="116" width="230" x="-450" y="1800" as="geometry" />
+      <mxGeometry height="116" width="230" x="-450" y="2250" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PAIEMENT_ABONNEMENT" vertex="1">
-      <mxGeometry height="22" width="230" x="-450" y="1800" as="geometry" />
+      <mxGeometry height="22" width="230" x="-450" y="2250" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_paiement_abonnement (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1822" as="geometry" />
+      <mxGeometry height="15" width="230" x="-450" y="2272" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="debut_periode" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1837" as="geometry" />
+      <mxGeometry height="15" width="230" x="-450" y="2287" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant (&gt; 0)" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1852" as="geometry" />
+      <mxGeometry height="15" width="230" x="-450" y="2302" as="geometry" />
     </mxCell>
-    <mxCell id="t_paiement_abo_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode_paiement" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1867" as="geometry" />
+    <mxCell id="t_paiement_abo_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mode_paiement (FK → code)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="2317" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_paiement" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1882" as="geometry" />
+      <mxGeometry height="15" width="230" x="-450" y="2332" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_abo_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#abonnement_id (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-450" y="1897" as="geometry" />
+      <mxGeometry height="15" width="230" x="-450" y="2347" as="geometry" />
     </mxCell>
     <mxCell id="t_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
       <mxGeometry height="251" width="230" x="450" y="900" as="geometry" />
@@ -308,7 +308,7 @@
     <mxCell id="t_paiement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant" vertex="1">
       <mxGeometry height="15" width="230" x="900" y="937" as="geometry" />
     </mxCell>
-    <mxCell id="t_paiement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode_paiement" vertex="1">
+    <mxCell id="t_paiement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mode_paiement (FK → code)" vertex="1">
       <mxGeometry height="15" width="230" x="900" y="952" as="geometry" />
     </mxCell>
     <mxCell id="t_paiement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_paiement" vertex="1">
@@ -316,6 +316,30 @@
     </mxCell>
     <mxCell id="t_paiement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#reservation_id (FK)" vertex="1">
       <mxGeometry height="15" width="230" x="900" y="982" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="116" width="230" x="450" y="1800" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MOYEN_PAIEMENT" vertex="1">
+      <mxGeometry height="22" width="230" x="450" y="1800" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_moyen_paiement (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1822" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="code (unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1837" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom (unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1852" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="instructions" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1867" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="ordre" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1882" as="geometry" />
+    </mxCell>
+    <mxCell id="t_moyen_paiement_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="actif" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1897" as="geometry" />
     </mxCell>
     <mxCell id="t_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
       <mxGeometry height="146" width="230" x="1350" y="900" as="geometry" />
@@ -329,7 +353,7 @@
     <mxCell id="t_remboursement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant" vertex="1">
       <mxGeometry height="15" width="230" x="1350" y="937" as="geometry" />
     </mxCell>
-    <mxCell id="t_remboursement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode" vertex="1">
+    <mxCell id="t_remboursement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mode (FK → code)" vertex="1">
       <mxGeometry height="15" width="230" x="1350" y="952" as="geometry" />
     </mxCell>
     <mxCell id="t_remboursement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_remboursement" vertex="1">
@@ -618,6 +642,15 @@
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
     <mxCell id="fk28" edge="1" parent="1" source="t_paiement_abo" target="t_abonnement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk29" edge="1" parent="1" source="t_paiement" target="t_moyen_paiement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk30" edge="1" parent="1" source="t_remboursement" target="t_moyen_paiement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk31" edge="1" parent="1" source="t_paiement_abo" target="t_moyen_paiement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
     <mxCell id="note_legende" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;MLD v5 (26/12/2026)&lt;/b&gt;, déduit du MCD v5 et identique aux migrations Django. Script SQL complet : diagrammes/merise/sql/Hygie_MPD.sql.&lt;br&gt;Flèche = clé étrangère (de la table qui la porte vers la table référencée).&lt;br&gt;Contraintes notables : une seule réservation non annulée par client, date et créneau ; motif_annulation seulement si annulée ; latitude et longitude ensemble ; photo_avant exigée si démarrée, photo_apres si terminée ; remboursement de montant positif ; type de véhicule sans prix non proposé ; total payé d&#x27;une réservation ≤ montant, d&#x27;un mois d&#x27;abonnement ≤ prix_mensuel (contrôlé par les services).&lt;br&gt;Les tables techniques de Django (groupes, permissions, sessions, liste noire des jetons) ne sont pas représentées." vertex="1">

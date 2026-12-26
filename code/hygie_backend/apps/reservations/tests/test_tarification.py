@@ -10,7 +10,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.paiements.models import ModePaiement, PaiementAbonnement
+from apps.paiements.models import PaiementAbonnement
 from apps.reservations.models import Creneau, StatutReservation, TypeVehicule
 from apps.reservations.services import abonnements as service_abonnements
 from apps.reservations.services import forfaits
@@ -46,7 +46,7 @@ def payer_le_mois(abonnement, jour, montant='1000'):
     debut, _ = forfaits.periode_contenant(abonnement, jour)
     return PaiementAbonnement.objects.create(
         abonnement=abonnement, debut_periode=debut, montant=Decimal(montant),
-        mode_paiement=ModePaiement.WAVE, date_paiement=datetime.datetime.now(datetime.UTC),
+        mode_paiement_id='wave', date_paiement=datetime.datetime.now(datetime.UTC),
     )
 
 

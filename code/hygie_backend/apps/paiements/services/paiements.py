@@ -29,6 +29,7 @@ from apps.reservations.models import Reservation, StatutReservation
 from apps.reservations.services import reservations as service_reservations
 from apps.reservations.services.exceptions import ErreurMetier
 
+from . import moyens_paiement as service_moyens
 from .montants import formater_montant
 
 MONTANT_MINIMUM = Decimal('0')
@@ -112,6 +113,7 @@ def _confirmer_si_en_attente(reservation):
 
 def enregistrer_paiement(*, reservation, montant, mode_paiement, date_paiement=None):
     """Enregistre un paiement reçu et confirme la réservation si elle était en attente."""
+    service_moyens.verifier_moyen_utilisable(mode_paiement)
     with transaction.atomic():
         courante = reservation_verrouillee(reservation)
         verifier_paiement(reservation=courante, montant=montant, date_paiement=date_paiement)

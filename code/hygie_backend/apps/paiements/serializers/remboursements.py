@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from apps.paiements.models import Remboursement
+from apps.paiements.serializers.moyens_paiement import MoyenPaiementChamp
 from apps.paiements.services import remboursements as service_remboursements
 from apps.reservations.services.exceptions import ErreurMetier
 
@@ -12,6 +13,7 @@ class RemboursementSerializer(serializers.ModelSerializer):
     authentifiée, jamais du corps de la requête.
     """
     date_remboursement = serializers.DateTimeField(required=False)
+    mode = MoyenPaiementChamp()  # code d'un moyen actif (MP2)
     reservation = serializers.IntegerField(source='paiement.reservation_id', read_only=True)
 
     class Meta:

@@ -32,7 +32,7 @@ from apps.comptes.models import Client
 from apps.evaluations.models import Avis, Signalement, TypeSignalement
 from apps.missions.models import Mission
 from apps.paiements.models import Paiement, PaiementAbonnement, Remboursement
-from apps.paiements.models.paiement import ModePaiement
+from apps.paiements.models import MoyenPaiement
 from apps.reservations.models import Reservation, StatutReservation
 from apps.reservations.models.reservation import MotifAnnulation
 from apps.reservations.services.exceptions import ErreurMetier
@@ -96,7 +96,7 @@ def _encaissements(modele, debut, fin):
             'nombre': par_mode.get(mode, {}).get('nombre', 0),
             'montant': f"{par_mode.get(mode, {}).get('montant') or 0:.2f}",
         }
-        for mode in ModePaiement.values
+        for mode in MoyenPaiement.objects.order_by('ordre', 'nom').values_list('code', flat=True)
     }
 
 

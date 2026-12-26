@@ -29,8 +29,8 @@
     <mxCell id="cls_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Abonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idAbonnement : BigInt {PK}&lt;br&gt;- lavagesParMois : Integer {figé}&lt;br&gt;- remise : Decimal(5,2) {figée}&lt;br&gt;- prixMensuel : Decimal(10,2) {figé}&lt;br&gt;- dateDebut : Date&lt;br&gt;- dateFin : Date [0..1]&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ souscrire()&lt;br&gt;+ modifierDateFin()&lt;br&gt;+ etatDuMois(date)" vertex="1">
       <mxGeometry height="212" width="300" x="-520" y="1800" as="geometry" />
     </mxCell>
-    <mxCell id="cls_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;PaiementAbonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiementAbonnement : BigInt {PK}&lt;br&gt;- debutPeriode : Date&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- modePaiement : ModePaiement «enum»&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ prix mensuel}" vertex="1">
-      <mxGeometry height="158" width="300" x="-520" y="2400" as="geometry" />
+    <mxCell id="cls_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;PaiementAbonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiementAbonnement : BigInt {PK}&lt;br&gt;- debutPeriode : Date&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ prix mensuel}" vertex="1">
+      <mxGeometry height="140" width="300" x="-520" y="3000" as="geometry" />
     </mxCell>
     <mxCell id="cls_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Reservation&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idReservation : BigInt {PK}&lt;br&gt;- dateReservation : Date {≥ demain}&lt;br&gt;- creneau : Creneau «enum» (RG3)&lt;br&gt;- statut : StatutReservation «enum»&lt;br&gt;- motifAnnulation : MotifAnnulation [0..1]&lt;br&gt;- montant : Decimal(10,2) {figé}&lt;br&gt;- repere : String (lieu figé)&lt;br&gt;- latitude : Decimal [0..1]&lt;br&gt;- longitude : Decimal [0..1]&lt;br&gt;- rappelEnvoyeLe : DateTime [0..1] {un seul rappel}&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ annuler() {RG4}&lt;br&gt;+ confirmer()&lt;br&gt;+ terminer()&lt;br&gt;+ expirer()&lt;br&gt;+ rappelerLaVeille()" vertex="1">
       <mxGeometry height="320" width="300" x="520" y="1200" as="geometry" />
@@ -38,11 +38,14 @@
     <mxCell id="cls_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Tarif&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idTarif : BigInt {PK}&lt;br&gt;- nom : String&lt;br&gt;- description : String&lt;br&gt;- prix : Decimal(10,2)&lt;br&gt;- actif : Boolean" vertex="1">
       <mxGeometry height="130" width="300" x="2080" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="cls_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Paiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- modePaiement : ModePaiement «enum»&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ reste à payer, confirme}" vertex="1">
-      <mxGeometry height="140" width="300" x="1040" y="1200" as="geometry" />
+    <mxCell id="cls_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Paiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ reste à payer, confirme}" vertex="1">
+      <mxGeometry height="122" width="300" x="1040" y="1200" as="geometry" />
     </mxCell>
-    <mxCell id="cls_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Remboursement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idRemboursement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- mode : ModePaiement «enum»&lt;br&gt;- dateRemboursement : TimestampTZ&lt;br&gt;- motif : String&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ montant payé}" vertex="1">
-      <mxGeometry height="158" width="300" x="1560" y="1200" as="geometry" />
+    <mxCell id="cls_moyen_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;MoyenPaiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idMoyenPaiement : BigInt {PK}&lt;br&gt;- code : Slug {unique, figé}&lt;br&gt;- nom : String {unique}&lt;br&gt;- instructions : String&lt;br&gt;- ordre : Integer&lt;br&gt;- actif : Boolean&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ desactiver() {pas de suppression}" vertex="1">
+      <mxGeometry height="176" width="300" x="1040" y="2100" as="geometry" />
+    </mxCell>
+    <mxCell id="cls_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Remboursement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idRemboursement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- dateRemboursement : TimestampTZ&lt;br&gt;- motif : String&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ montant payé}" vertex="1">
+      <mxGeometry height="140" width="300" x="1560" y="1200" as="geometry" />
     </mxCell>
     <mxCell id="cls_tournee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Tournee&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idTournee : BigInt {PK}&lt;br&gt;- dateTournee : Date" vertex="1">
       <mxGeometry height="76" width="300" x="1560" y="1800" as="geometry" />
@@ -74,14 +77,11 @@
     <mxCell id="enum_Creneau" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div style=&quot;text-align:center;font-style:italic;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Creneau&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;matin (4h – 6h30)&lt;br&gt;soir (20h – 00h)" vertex="1">
       <mxGeometry height="88" width="240" x="2600" y="290" as="geometry" />
     </mxCell>
-    <mxCell id="enum_ModePaiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div style=&quot;text-align:center;font-style:italic;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;ModePaiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;wave&lt;br&gt;orange_money&lt;br&gt;mtn_money" vertex="1">
-      <mxGeometry height="106" width="240" x="2600" y="408" as="geometry" />
-    </mxCell>
     <mxCell id="enum_RoleAgent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div style=&quot;text-align:center;font-style:italic;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;RoleAgent&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;agent_laveur&lt;br&gt;chef_equipe" vertex="1">
-      <mxGeometry height="88" width="240" x="2600" y="544" as="geometry" />
+      <mxGeometry height="88" width="240" x="2600" y="408" as="geometry" />
     </mxCell>
     <mxCell id="enum_TypeNotification" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;div style=&quot;text-align:center;font-style:italic;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;TypeNotification&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;reservation_confirmee&lt;br&gt;reservation_annulee&lt;br&gt;reservation_expiree&lt;br&gt;rappel_veille&lt;br&gt;mission_planifiee&lt;br&gt;mission_agents_modifies&lt;br&gt;mission_affectee&lt;br&gt;mission_demarree&lt;br&gt;mission_terminee&lt;br&gt;signalement_cree" vertex="1">
-      <mxGeometry height="232" width="240" x="2600" y="662" as="geometry" />
+      <mxGeometry height="232" width="240" x="2600" y="526" as="geometry" />
     </mxCell>
     <mxCell id="assoc_profil_client" edge="1" parent="1" source="cls_client" target="cls_utilisateur" style="html=1;endArrow=diamondThin;endFill=1;endSize=14;startArrow=none;fontSize=10;" value="profil">
       <mxGeometry relative="1" as="geometry" />
@@ -400,6 +400,45 @@
       </mxGeometry>
     </mxCell>
     <mxCell id="assoc_abo_paiement_lblB" connectable="0" parent="assoc_abo_paiement" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_paiement_p" edge="1" parent="1" source="cls_moyen_paiement" target="cls_paiement" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="moyen">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_moyen_paiement_p_lblA" connectable="0" parent="assoc_moyen_paiement_p" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_paiement_p_lblB" connectable="0" parent="assoc_moyen_paiement_p" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_remb" edge="1" parent="1" source="cls_moyen_paiement" target="cls_remboursement" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="moyen">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_moyen_remb_lblA" connectable="0" parent="assoc_moyen_remb" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_remb_lblB" connectable="0" parent="assoc_moyen_remb" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_abo" edge="1" parent="1" source="cls_moyen_paiement" target="cls_paiement_abo" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="moyen">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_moyen_abo_lblA" connectable="0" parent="assoc_moyen_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_moyen_abo_lblB" connectable="0" parent="assoc_moyen_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
       <mxGeometry relative="1" x="0.8" as="geometry">
         <mxPoint as="offset" />
       </mxGeometry>

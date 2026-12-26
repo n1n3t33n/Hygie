@@ -233,7 +233,8 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | `Abonnement` | reservations | Formule et type de véhicule choisis à la souscription ; lavages par mois, remise et prix mensuel figés ; date de début et de fin, lié à un Client |
 | `Reservation` | reservations | Date, créneau (matin / soir), statut, type de véhicule, montant figé, lieu figé (zone, repère, GPS facultatif), lié à un Véhicule (0..1) et à un Abonnement (0..1) |
 | `Tarif` | paiements | Catalogue libre (options, suppléments), sans effet sur les montants |
-| `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
+| `MoyenPaiement` | paiements | Moyen de paiement accepté (code stable, nom, instructions affichées au client, ordre, actif), géré dans le back-office ; au départ Wave, Orange Money et MTN Money, l'Administrateur peut en ajouter (espèces…) ou en désactiver |
+| `Paiement` | paiements | Montant, moyen de paiement (`MoyenPaiement`), date ; lié à une Réservation |
 | `PaiementAbonnement` | paiements | Paiement d'un mois d'abonnement (forfait), saisi par l'Administrateur ; plafonné au prix mensuel |
 | `Remboursement` | paiements | Remboursement d'un Paiement fait à la main hors application, enregistré par l'Administrateur : montant, mode, date, motif ; jamais modifiable ni supprimable |
 | `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
@@ -257,7 +258,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | RG7 | Une mission ne se termine qu'après avoir été démarrée |
 | RG8 | Un Chef d'équipe n'encadre que sa propre tournée |
 | RG9 | Un avis n'est possible qu'après la fin de la mission |
-| RG10 | Paiement par mobile money uniquement |
+| RG10 | Paiement hors application, par un moyen de paiement actif de la liste gérée dans le back-office (rien en dur) ; un moyen se désactive, il ne se supprime pas, et l'historique le garde |
 | Prix | Le prix d'un lavage dépend du type de véhicule (table administrable, rien en dur) ; le type est obligatoire sur une réservation et son montant est figé à la création. Acompte libre ; le total payé ne dépasse jamais le montant |
 | Forfait | Abonnement = forfait mensuel (lavages par mois × prix du type × (1 − remise)) ; les lavages compris (montant 0) sont confirmés dès que leur mois a reçu un paiement ; au-delà du quota, prix normal |
 
@@ -464,12 +465,12 @@ Routes déclarées dans `hygie_backend/urls.py`.
 |---|---|
 | `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `mot-de-passe-oublie/` (+ `confirmer/`), `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`, `reinitialiser-mot-de-passe/`) |
 | `reservations` | `types-vehicule/`, `formules-abonnement/`, `vehicules/`, `abonnements/` (+ `mois/`), `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
-| `paiements` | `tarifs/`, `paiements/`, `paiements-abonnement/`, `remboursements/` |
+| `paiements` | `tarifs/`, `moyens-paiement/`, `paiements/`, `paiements-abonnement/`, `remboursements/` |
 | `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
 | `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
-Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -500,7 +501,8 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular -
 - [x] Prix selon le type de véhicule et abonnement en forfait mensuel
 - [x] Connexion par téléphone, e-mail ou nom d'utilisateur (un numéro = un compte)
 - [x] Rappel la veille du lavage
-- [ ] Moyens de paiement configurables, messages en français et en anglais, back-office (admin Django, thème Unfold), version `v1.1.0-backend`
+- [x] Moyens de paiement configurables dans le back-office
+- [ ] Messages en français et en anglais, back-office (admin Django, thème Unfold), version `v1.1.0-backend`
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -540,6 +542,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Moyens de paiement configurables | Table `MoyenPaiement` gérée dans le back-office (nom, instructions, ordre, activation ; code stable) ; liste publique `GET /api/paiements/moyens-paiement/` pour le mobile ; un nouveau paiement ou remboursement n'accepte qu'un moyen actif ; reprise de Wave, Orange Money et MTN Money par migration |
 | 2026-12-26 | Rappel la veille du lavage | Notification `rappel_veille` (liste et push) pour chaque réservation confirmée du lendemain ; commande `envoyer_rappels_veille` sans doublon (date d'envoi gardée sur la réservation) ; diagrammes MCD, MLD, classes et MPD |
 | 2026-12-26 | Connexion par téléphone ou e-mail | Téléphone porté par le compte (un numéro = un compte, format +225 normalisé, contrainte en base) ; un seul champ `identifiant` (téléphone, e-mail ou nom d'utilisateur) pour l'API et le back-office ; migration qui s'arrête sur un numéro illisible ou partagé |
 | 2026-12-26 | Diagrammes de la tarification | MCD, MLD, classes, séquences P1 à P4 et MPD mis à jour (types de véhicule, formules et paiements d'abonnement, montant figé) ; PNG et SVG réexportés |
