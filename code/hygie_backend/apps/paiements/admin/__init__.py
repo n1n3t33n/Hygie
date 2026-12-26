@@ -2,7 +2,7 @@ from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
 
-from apps.paiements.models import Paiement, PaiementAbonnement, Remboursement, Tarif
+from apps.paiements.models import MoyenPaiement, Paiement, PaiementAbonnement, Remboursement, Tarif
 from apps.paiements.services import paiements as service_paiements
 from apps.paiements.services import paiements_abonnement as service_paiements_abonnement
 from apps.reservations.services.exceptions import ErreurMetier
@@ -20,6 +20,26 @@ class TarifAdmin(admin.ModelAdmin):
         return False
 
 
+@admin.register(MoyenPaiement)
+class MoyenPaiementAdmin(admin.ModelAdmin):
+    """Moyens de paiement affichés au client (MP1 à MP4, services/moyens_paiement.py)."""
+    list_display = ('nom', 'code', 'ordre', 'actif')
+    list_editable = ('ordre', 'actif')
+    list_filter = ('actif',)
+    search_fields = ('nom', 'code')
+
+    def get_readonly_fields(self, request, obj=None):
+        return ('code',) if obj is not None else ()  # MP3 : le code ne change plus
+
+    def has_delete_permission(self, request, obj=None):
+        return False  # MP3 : un moyen se désactive
+
+
+def _moyens_actifs(formulaire, champ):
+    """MP2 : le back-office ne propose que les moyens actifs pour un nouvel enregistrement."""
+    formulaire.fields[champ].queryset = MoyenPaiement.objects.filter(actif=True)
+
+
 class PaiementAdminForm(forms.ModelForm):
     """
     Applique au back-office les mêmes règles que l'API (services/paiements.py). La page de
@@ -30,6 +50,10 @@ class PaiementAdminForm(forms.ModelForm):
     class Meta:
         model = Paiement
         fields = ['reservation', 'montant', 'mode_paiement', 'date_paiement']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _moyens_actifs(self, 'mode_paiement')
 
     def clean(self):
         donnees = super().clean()
@@ -108,6 +132,10 @@ class PaiementAbonnementAdminForm(forms.ModelForm):
     class Meta:
         model = PaiementAbonnement
         fields = ['abonnement', 'montant', 'mode_paiement', 'date_paiement']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        _moyens_actifs(self, 'mode_paiement')
 
     def clean(self):
         donnees = super().clean()

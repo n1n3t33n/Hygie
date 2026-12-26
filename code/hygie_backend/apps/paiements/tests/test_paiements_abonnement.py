@@ -11,7 +11,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.paiements.models import ModePaiement, PaiementAbonnement
+from apps.paiements.models import MoyenPaiement, PaiementAbonnement
 from apps.paiements.services import paiements as service_paiements
 from apps.paiements.services import paiements_abonnement as service
 from apps.reservations.models import StatutReservation
@@ -27,14 +27,15 @@ URL_LISTE = reverse('paiements:paiement-abonnement-list-create')
 
 def _payer_reservation(reservation, montant):
     return service_paiements.enregistrer_paiement(
-        reservation=reservation, montant=Decimal(montant), mode_paiement=ModePaiement.WAVE,
+        reservation=reservation, montant=Decimal(montant),
+        mode_paiement=MoyenPaiement.objects.get(code='wave'),
     )
 
 
 def _payer_mois(abonnement, montant, jour=None):
     return service.enregistrer_paiement_abonnement(
         abonnement=abonnement, date_periode=jour or aujourd_hui(), montant=Decimal(montant),
-        mode_paiement=ModePaiement.ORANGE_MONEY,
+        mode_paiement=MoyenPaiement.objects.get(code='orange_money'),
     )
 
 

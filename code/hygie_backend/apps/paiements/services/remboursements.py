@@ -22,6 +22,8 @@ from django.utils import timezone
 from apps.paiements.models import Paiement, Remboursement
 from apps.reservations.services.exceptions import ErreurMetier
 
+from . import moyens_paiement as service_moyens
+
 MONTANT_MINIMUM = Decimal('0')
 
 
@@ -70,6 +72,7 @@ def enregistrer_remboursement(
     *, paiement, montant, mode, motif, enregistre_par, date_remboursement=None,
 ):
     """Enregistre un remboursement déjà effectué hors application (R1 à R4)."""
+    service_moyens.verifier_moyen_utilisable(mode, champ='mode')
     with transaction.atomic():
         courant = Paiement.objects.select_for_update().get(pk=paiement.pk)
         verifier_remboursement(

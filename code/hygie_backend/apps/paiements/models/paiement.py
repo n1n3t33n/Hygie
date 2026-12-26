@@ -2,14 +2,7 @@ from django.db import models
 
 from apps.reservations.models import Reservation
 
-
-class ModePaiement(models.TextChoices):
-    """
-    Moyens de paiement mobile money supportés (RG10).
-    """
-    WAVE = 'wave', 'Wave'
-    ORANGE_MONEY = 'orange_money', 'Orange Money'
-    MTN_MONEY = 'mtn_money', 'MTN Money'
+from .moyen_paiement import MoyenPaiement
 
 
 class Paiement(models.Model):
@@ -31,7 +24,11 @@ class Paiement(models.Model):
         related_name='paiements',
     )
     montant = models.DecimalField(max_digits=10, decimal_places=2)
-    mode_paiement = models.CharField(max_length=20, choices=ModePaiement.choices)
+    mode_paiement = models.ForeignKey(
+        MoyenPaiement, to_field='code', db_column='mode_paiement',
+        on_delete=models.PROTECT,  # MP3 : un moyen utilisé ne s'efface pas
+        related_name='paiements',
+    )
     date_paiement = models.DateTimeField()
 
     class Meta:
@@ -40,4 +37,4 @@ class Paiement(models.Model):
         verbose_name_plural = 'Paiements'
 
     def __str__(self):
-        return f"Paiement #{self.id_paiement} — {self.montant} FCFA ({self.get_mode_paiement_display()})"
+        return f"Paiement #{self.id_paiement} — {self.montant} FCFA ({self.mode_paiement_id})"

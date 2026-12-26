@@ -25,14 +25,14 @@ URL = reverse('pilotage:statistiques')
 
 def _payer(reservation, montant, mode='wave', il_y_a_jours=0):
     return Paiement.objects.create(
-        reservation=reservation, montant=Decimal(montant), mode_paiement=mode,
+        reservation=reservation, montant=Decimal(montant), mode_paiement_id=mode,
         date_paiement=timezone.now() - datetime.timedelta(days=il_y_a_jours),
     )
 
 
 def _rembourser(paiement, montant, il_y_a_jours=0):
     return Remboursement.objects.create(
-        paiement=paiement, montant=Decimal(montant), mode='wave', motif='Annulation',
+        paiement=paiement, montant=Decimal(montant), mode_id='wave', motif='Annulation',
         date_remboursement=timezone.now() - datetime.timedelta(days=il_y_a_jours),
         enregistre_par=creer_superuser(),
     )

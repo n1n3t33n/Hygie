@@ -1,4 +1,4 @@
-<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2300" math="0" shadow="0">
+<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2700" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
@@ -29,8 +29,8 @@
     <mxCell id="e_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;ABONNEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_abonnement (id)&lt;br&gt;lavages_par_mois (figé)&lt;br&gt;remise (figée)&lt;br&gt;prix_mensuel (figé)&lt;br&gt;date_début&lt;br&gt;date_fin" vertex="1">
       <mxGeometry height="130" width="230" x="-450" y="1350" as="geometry" />
     </mxCell>
-    <mxCell id="e_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;PAIEMENT_ABONNEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_paiement_abonnement (id)&lt;br&gt;début_période&lt;br&gt;montant&lt;br&gt;mode_paiement&lt;br&gt;date_paiement" vertex="1">
-      <mxGeometry height="114" width="230" x="-450" y="1800" as="geometry" />
+    <mxCell id="e_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;PAIEMENT_ABONNEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_paiement_abonnement (id)&lt;br&gt;début_période&lt;br&gt;montant&lt;br&gt;date_paiement" vertex="1">
+      <mxGeometry height="98" width="230" x="-450" y="2250" as="geometry" />
     </mxCell>
     <mxCell id="e_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;RESERVATION&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_reservation (id)&lt;br&gt;date_reservation&lt;br&gt;créneau&lt;br&gt;statut&lt;br&gt;motif_annulation&lt;br&gt;montant (figé)&lt;br&gt;repère&lt;br&gt;latitude&lt;br&gt;longitude&lt;br&gt;rappel_envoyé_le" vertex="1">
       <mxGeometry height="194" width="230" x="450" y="900" as="geometry" />
@@ -38,11 +38,14 @@
     <mxCell id="e_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;TARIF&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_tarif (id)&lt;br&gt;nom&lt;br&gt;description&lt;br&gt;prix&lt;br&gt;actif" vertex="1">
       <mxGeometry height="114" width="230" x="1800" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="e_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;PAIEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_paiement (id)&lt;br&gt;montant&lt;br&gt;mode_paiement&lt;br&gt;date_paiement" vertex="1">
-      <mxGeometry height="98" width="230" x="900" y="900" as="geometry" />
+    <mxCell id="e_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;PAIEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_paiement (id)&lt;br&gt;montant&lt;br&gt;date_paiement" vertex="1">
+      <mxGeometry height="82" width="230" x="900" y="900" as="geometry" />
     </mxCell>
-    <mxCell id="e_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;REMBOURSEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_remboursement (id)&lt;br&gt;montant&lt;br&gt;mode&lt;br&gt;date_remboursement&lt;br&gt;motif&lt;br&gt;créé_le" vertex="1">
-      <mxGeometry height="130" width="230" x="1350" y="900" as="geometry" />
+    <mxCell id="e_moyen_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;MOYEN_PAIEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_moyen_paiement (id)&lt;br&gt;code (unique, figé)&lt;br&gt;nom (unique)&lt;br&gt;instructions&lt;br&gt;ordre&lt;br&gt;actif" vertex="1">
+      <mxGeometry height="130" width="230" x="1125" y="1575" as="geometry" />
+    </mxCell>
+    <mxCell id="e_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;REMBOURSEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_remboursement (id)&lt;br&gt;montant&lt;br&gt;date_remboursement&lt;br&gt;motif&lt;br&gt;créé_le" vertex="1">
+      <mxGeometry height="114" width="230" x="1350" y="900" as="geometry" />
     </mxCell>
     <mxCell id="e_tournee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;TOURNEE&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_tournee (id)&lt;br&gt;date_tournee" vertex="1">
       <mxGeometry height="66" width="230" x="1350" y="1350" as="geometry" />
@@ -105,13 +108,13 @@
       <mxGeometry height="55" width="160" x="35" y="1178" as="geometry" />
     </mxCell>
     <mxCell id="a_regle" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="RÈGLE" vertex="1">
-      <mxGeometry height="55" width="160" x="710" y="946" as="geometry" />
+      <mxGeometry height="55" width="160" x="710" y="942" as="geometry" />
     </mxCell>
     <mxCell id="a_rembourse" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="REMBOURSE" vertex="1">
-      <mxGeometry height="55" width="160" x="1160" y="930" as="geometry" />
+      <mxGeometry height="55" width="160" x="1160" y="922" as="geometry" />
     </mxCell>
     <mxCell id="a_enregistre" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="ENREGISTRE" vertex="1">
-      <mxGeometry height="55" width="160" x="935" y="724" as="geometry" />
+      <mxGeometry height="55" width="160" x="935" y="720" as="geometry" />
     </mxCell>
     <mxCell id="a_donne_lieu" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="DONNE LIEU" vertex="1">
       <mxGeometry height="55" width="160" x="485" y="1174" as="geometry" />
@@ -144,7 +147,16 @@
       <mxGeometry height="55" width="160" x="-640" y="1388" as="geometry" />
     </mxCell>
     <mxCell id="a_regle_mois" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="RÈGLE (mois)" vertex="1">
-      <mxGeometry height="55" width="160" x="-415" y="1608" as="geometry" />
+      <mxGeometry height="55" width="160" x="-415" y="1830" as="geometry" />
+    </mxCell>
+    <mxCell id="a_paye_par" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="PAYÉ PAR" vertex="1">
+      <mxGeometry height="55" width="160" x="1048" y="1263" as="geometry" />
+    </mxCell>
+    <mxCell id="a_rembourse_par" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="REMBOURSÉ PAR" vertex="1">
+      <mxGeometry height="55" width="160" x="1272" y="1271" as="geometry" />
+    </mxCell>
+    <mxCell id="a_mois_paye_par" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="PAYÉ PAR (mois)" vertex="1">
+      <mxGeometry height="55" width="160" x="372" y="1942" as="geometry" />
     </mxCell>
     <mxCell id="ed_profil_client_a" edge="1" parent="1" source="e_utilisateur" target="a_profil_client" style="endArrow=none;html=1;fontSize=10;" value="0,1">
       <mxGeometry relative="1" as="geometry" />
@@ -308,7 +320,25 @@
     <mxCell id="ed_regle_mois_b" edge="1" parent="1" source="a_regle_mois" target="e_paiement_abo" style="endArrow=none;html=1;fontSize=10;" value="1,1">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="note_legende" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;MCD v5 (26/12/2026), conforme au code&lt;/b&gt;&lt;br&gt;UTILISATEUR porte le compte : connexion par téléphone, e-mail ou identifiant ; e-mail et téléphone uniques (un numéro = un compte). CLIENT, AGENT et ADMINISTRATEUR en sont les profils, avec le même identifiant (id_utilisateur).&lt;br&gt;Prix : TYPE_VEHICULE (géré dans le back-office) donne le prix d&#x27;un lavage ; RESERVATION.montant le fige à la création. ABONNEMENT = forfait mensuel : lavages, remise et prix mensuel figés depuis la FORMULE et le type ; un mois se règle par PAIEMENT_ABONNEMENT. TARIF reste un catalogue libre, sans effet sur les montants.&lt;br&gt;Le lieu du lavage (zone, repère, coordonnées) est figé sur la RESERVATION ; celui du CLIENT n&#x27;est que le dernier lieu mémorisé.&lt;br&gt;statut : en_attente, confirmee, annulee, terminee ; motif_annulation : client, administrateur, expiration (renseigné seulement si annulée).&lt;br&gt;L&#x27;état d&#x27;une MISSION se déduit de démarrée_le et terminée_le." vertex="1">
+    <mxCell id="ed_paye_par_a" edge="1" parent="1" source="e_paiement" target="a_paye_par" style="endArrow=none;html=1;fontSize=10;" value="1,1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ed_paye_par_b" edge="1" parent="1" source="a_paye_par" target="e_moyen_paiement" style="endArrow=none;html=1;fontSize=10;" value="0,n">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ed_rembourse_par_a" edge="1" parent="1" source="e_remboursement" target="a_rembourse_par" style="endArrow=none;html=1;fontSize=10;" value="1,1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ed_rembourse_par_b" edge="1" parent="1" source="a_rembourse_par" target="e_moyen_paiement" style="endArrow=none;html=1;fontSize=10;" value="0,n">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ed_mois_paye_par_a" edge="1" parent="1" source="e_paiement_abo" target="a_mois_paye_par" style="endArrow=none;html=1;fontSize=10;" value="1,1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="ed_mois_paye_par_b" edge="1" parent="1" source="a_mois_paye_par" target="e_moyen_paiement" style="endArrow=none;html=1;fontSize=10;" value="0,n">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="note_legende" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;MCD v5 (26/12/2026), conforme au code&lt;/b&gt;&lt;br&gt;UTILISATEUR porte le compte : connexion par téléphone, e-mail ou identifiant ; e-mail et téléphone uniques (un numéro = un compte). CLIENT, AGENT et ADMINISTRATEUR en sont les profils, avec le même identifiant (id_utilisateur).&lt;br&gt;Prix : TYPE_VEHICULE (géré dans le back-office) donne le prix d&#x27;un lavage ; RESERVATION.montant le fige à la création. ABONNEMENT = forfait mensuel : lavages, remise et prix mensuel figés depuis la FORMULE et le type ; un mois se règle par PAIEMENT_ABONNEMENT. TARIF reste un catalogue libre, sans effet sur les montants. Les paiements et remboursements citent un MOYEN_PAIEMENT (liste gérée dans le back-office : désactivable, jamais supprimé).&lt;br&gt;Le lieu du lavage (zone, repère, coordonnées) est figé sur la RESERVATION ; celui du CLIENT n&#x27;est que le dernier lieu mémorisé.&lt;br&gt;statut : en_attente, confirmee, annulee, terminee ; motif_annulation : client, administrateur, expiration (renseigné seulement si annulée).&lt;br&gt;L&#x27;état d&#x27;une MISSION se déduit de démarrée_le et terminée_le." vertex="1">
       <mxGeometry height="200" width="690" x="1350" y="1800" as="geometry" />
     </mxCell>
   </root>

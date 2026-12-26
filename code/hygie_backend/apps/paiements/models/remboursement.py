@@ -3,7 +3,8 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
-from apps.paiements.models.paiement import ModePaiement, Paiement
+from apps.paiements.models.moyen_paiement import MoyenPaiement
+from apps.paiements.models.paiement import Paiement
 
 
 class Remboursement(models.Model):
@@ -22,7 +23,11 @@ class Remboursement(models.Model):
         related_name='remboursements',
     )
     montant = models.DecimalField(max_digits=10, decimal_places=2)
-    mode = models.CharField(max_length=20, choices=ModePaiement.choices)
+    mode = models.ForeignKey(
+        MoyenPaiement, to_field='code', db_column='mode',
+        on_delete=models.PROTECT,  # MP3 : un moyen utilisé ne s'efface pas
+        related_name='remboursements',
+    )
     date_remboursement = models.DateTimeField(default=timezone.now)
     motif = models.CharField(max_length=500)
     enregistre_par = models.ForeignKey(
@@ -43,4 +48,4 @@ class Remboursement(models.Model):
         ]
 
     def __str__(self):
-        return f"Remboursement #{self.id_remboursement} — {self.montant} FCFA ({self.get_mode_display()})"
+        return f"Remboursement #{self.id_remboursement} — {self.montant} FCFA ({self.mode_id})"

@@ -23,6 +23,7 @@ from apps.reservations.services import reservations as service_reservations
 from apps.reservations.services.exceptions import ErreurMetier
 from apps.reservations.services.verrous import verrouiller_client
 
+from . import moyens_paiement as service_moyens
 from .montants import formater_montant
 
 
@@ -98,6 +99,7 @@ def enregistrer_paiement_abonnement(
     même instant est soit vu ici et confirmé, soit créé après et confirmé à sa création.
     L'attribut `reservations_confirmees` du paiement retourné liste les réservations confirmées.
     """
+    service_moyens.verifier_moyen_utilisable(mode_paiement)
     with transaction.atomic():
         courant = abonnement_verrouille(abonnement)
         debut = verifier_paiement_abonnement(
