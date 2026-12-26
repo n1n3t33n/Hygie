@@ -19,6 +19,7 @@ class ConnexionView(TokenObtainPairView):
             if service_connexion.connexion_bloquee(request.data.get('identifiant')):
                 raise Throttled(
                     wait=settings.CONNEXION_BLOCAGE_MINUTES * 60,
-                    detail=service_connexion.MESSAGE_TROP_D_ECHECS,
+                    # str() : Throttled concatène le détail, rédigé dans la langue de la requête.
+                    detail=str(service_connexion.MESSAGE_TROP_D_ECHECS),
                 )
             raise

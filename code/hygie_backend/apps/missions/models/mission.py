@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models import Agent
 from apps.reservations.models import Reservation
@@ -8,9 +9,9 @@ from .tournee import Tournee
 
 class StatutMission(models.TextChoices):
     """États dérivés d'une mission (jamais stockés : voir Mission.statut)."""
-    PLANIFIEE = 'planifiee', 'Planifiée'
-    EN_COURS = 'en_cours', 'En cours'
-    TERMINEE = 'terminee', 'Terminée'
+    PLANIFIEE = 'planifiee', gettext_lazy('Planifiée')
+    EN_COURS = 'en_cours', gettext_lazy('En cours')
+    TERMINEE = 'terminee', gettext_lazy('Terminée')
 
 
 class Mission(models.Model):

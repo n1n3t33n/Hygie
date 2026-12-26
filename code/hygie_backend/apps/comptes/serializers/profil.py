@@ -1,5 +1,6 @@
 from rest_framework import serializers
 
+from apps.comptes.models.utilisateur import Langue
 from apps.comptes.models.zone import Zone
 from apps.comptes.services import lieu as regles_lieu
 from apps.comptes.services import profil as service_profil
@@ -17,6 +18,7 @@ class ProfilCourantSerializer(serializers.Serializer):
     nom = serializers.CharField(read_only=True)
     prenom = serializers.CharField(read_only=True)
     role = serializers.CharField(read_only=True, allow_null=True)
+    langue = serializers.ChoiceField(choices=Langue.choices, read_only=True)
     telephone = serializers.CharField(read_only=True, required=False)
     zone = serializers.IntegerField(read_only=True, required=False)
     point_eau_disponible = serializers.BooleanField(read_only=True, required=False)
@@ -45,6 +47,8 @@ class ProfilModificationSerializer(serializers.Serializer):
     email = serializers.EmailField(required=False)
     nom = serializers.CharField(required=False, max_length=150)
     prenom = serializers.CharField(required=False, max_length=150)
+    # Langue des notifications et des push (services/langues.py, L2).
+    langue = serializers.ChoiceField(choices=Langue.choices, required=False)
     telephone = serializers.CharField(required=False, max_length=30, allow_blank=True)
     zone = serializers.PrimaryKeyRelatedField(queryset=Zone.objects.all(), required=False)
     point_eau_disponible = serializers.BooleanField(required=False)

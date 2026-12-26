@@ -14,6 +14,8 @@ type de véhicule, géré dans le back-office, rien en dur dans le code).
         mais il ne peut être réservé qu'une fois son type de nouveau proposé (aucun prix n'est
         inventé, y compris pour les types repris par la migration 0011, créés sans prix).
 """
+from django.utils.translation import gettext
+
 from decimal import Decimal
 
 from apps.reservations.models import TypeVehicule
@@ -40,7 +42,7 @@ def types_proposes():
 def valider_prix(prix):
     """TV2 : retourne le prix s'il est vide ou strictement positif, lève ErreurMetier sinon."""
     if prix is not None and prix <= PRIX_MINIMUM:
-        raise ErreurMetier("Le prix doit être strictement positif.", champ='prix')
+        raise ErreurMetier(gettext("Le prix doit être strictement positif."), champ='prix')
     return prix
 
 
@@ -48,12 +50,14 @@ def valider_nom(nom, *, exclure_pk=None):
     """TV2 : retourne le nom sans espaces superflus s'il n'est pas déjà pris."""
     nom = ' '.join(str(nom).split())
     if not nom:
-        raise ErreurMetier("Le nom ne peut pas être vide.", champ='nom')
+        raise ErreurMetier(gettext("Le nom ne peut pas être vide."), champ='nom')
     doublons = TypeVehicule.objects.filter(nom__iexact=nom)
     if exclure_pk is not None:
         doublons = doublons.exclude(pk=exclure_pk)
     if doublons.exists():
-        raise ErreurMetier(f"Un type de véhicule s'appelle déjà « {nom} ».", champ='nom')
+        raise ErreurMetier(
+            gettext("Un type de véhicule s'appelle déjà « {nom} ».").format(nom=nom), champ='nom',
+        )
     return nom
 
 
@@ -65,7 +69,9 @@ def verifier_type_propose(type_vehicule, *, champ='type_vehicule'):
     type_vehicule.refresh_from_db()
     if not type_vehicule.est_propose:
         raise ErreurMetier(
-            f"Le type de véhicule « {type_vehicule.nom} » n'est pas proposé pour le moment.",
+            gettext(
+                "Le type de véhicule « {nom} » n'est pas proposé pour le moment."
+            ).format(nom=type_vehicule.nom),
             champ=champ,
         )
     return type_vehicule

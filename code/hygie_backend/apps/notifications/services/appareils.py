@@ -11,6 +11,8 @@ Appareils qui reçoivent les notifications push (jetons FCM remis par l'applicat
 """
 from django.db import transaction
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.services.exceptions import ErreurMetier
 from apps.notifications.models import AppareilNotification, Plateforme
@@ -18,9 +20,14 @@ from apps.notifications.models.appareil import LONGUEUR_MAX_JETON
 
 MAX_APPAREILS_PAR_UTILISATEUR = 10
 
-MESSAGE_JETON_VIDE = "Le jeton de l'appareil est obligatoire."
-MESSAGE_JETON_LONG = f"Le jeton ne doit pas dépasser {LONGUEUR_MAX_JETON} caractères."
-MESSAGE_PLATEFORME = f"Plateforme invalide. Valeurs possibles : {', '.join(Plateforme.values)}."
+MESSAGE_JETON_VIDE = gettext_lazy("Le jeton de l'appareil est obligatoire.")
+MESSAGE_JETON_LONG = format_lazy(
+    gettext_lazy("Le jeton ne doit pas dépasser {maximum} caractères."), maximum=LONGUEUR_MAX_JETON,
+)
+MESSAGE_PLATEFORME = format_lazy(
+    gettext_lazy("Plateforme invalide. Valeurs possibles : {valeurs}."),
+    valeurs=', '.join(Plateforme.values),
+)
 
 
 def appareils_de(utilisateur):

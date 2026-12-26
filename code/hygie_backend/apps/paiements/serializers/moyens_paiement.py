@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import serializers
 from rest_framework.relations import PKOnlyObject
 
@@ -33,7 +35,9 @@ class MoyenPaiementChamp(serializers.SlugRelatedField):
     def __init__(self, **kwargs):
         kwargs.setdefault('queryset', MoyenPaiement.objects.all())
         kwargs.setdefault(
-            'help_text', "Code d'un moyen de paiement actif (liste : /api/paiements/moyens-paiement/).",
+            'help_text', gettext(
+                "Code d'un moyen de paiement actif (liste : /api/paiements/moyens-paiement/)."
+            ),
         )
         super().__init__(slug_field='code', **kwargs)
 

@@ -15,6 +15,7 @@ Garde-fous en base : contraintes utilisateur_telephone_unique et utilisateur_tel
 import re
 
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models.utilisateur import Utilisateur
 
@@ -25,10 +26,12 @@ INDICATIF_CI = '+225'
 _NUMERO_NATIONAL = re.compile(r'[02][0-9]{9}')
 _SEPARATEURS = re.compile(r'[\s.\-()/]')
 
-MESSAGE_FORMAT = "Numéro ivoirien attendu : 10 chiffres, par exemple 07 07 12 34 56."
-MESSAGE_ETRANGER = "Seuls les numéros ivoiriens (+225) sont acceptés pour le moment."
-MESSAGE_VIDE = "Le téléphone est obligatoire."
-MESSAGE_TELEPHONE_PRIS = "Ce numéro de téléphone est déjà utilisé par un autre compte."
+MESSAGE_FORMAT = gettext_lazy("Numéro ivoirien attendu : 10 chiffres, par exemple 07 07 12 34 56.")
+MESSAGE_ETRANGER = gettext_lazy("Seuls les numéros ivoiriens (+225) sont acceptés pour le moment.")
+MESSAGE_VIDE = gettext_lazy("Le téléphone est obligatoire.")
+MESSAGE_TELEPHONE_PRIS = gettext_lazy(
+    "Ce numéro de téléphone est déjà utilisé par un autre compte."
+)
 CONTRAINTE_UNICITE = 'utilisateur_telephone_unique'
 
 

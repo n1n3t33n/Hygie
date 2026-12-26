@@ -7,12 +7,13 @@ pas concernée. Sert au « mot de passe oublié » par e-mail (envoi du code en 
 Garde-fou en base : contrainte utilisateur_email_unique_insensible_casse.
 """
 from django.core.mail import send_mail
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.comptes.models.utilisateur import Utilisateur
 
 from .exceptions import ErreurMetier
 
-MESSAGE_EMAIL_PRIS = "Cette adresse e-mail est déjà utilisée par un autre compte."
+MESSAGE_EMAIL_PRIS = gettext_lazy("Cette adresse e-mail est déjà utilisée par un autre compte.")
 CONTRAINTE_UNICITE = 'utilisateur_email_unique_insensible_casse'
 
 
@@ -43,13 +44,13 @@ def envoyer_code_reinitialisation(utilisateur, code, duree_validite):
     """
     minutes = int(duree_validite.total_seconds() // 60)
     corps = (
-        f"Bonjour {utilisateur.first_name or utilisateur.username},\n\n"
-        f"Votre code de réinitialisation du mot de passe Hygie Sanitaire est : {code}\n\n"
-        f"Il est valable {minutes} minutes.\n\n"
-        "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : "
-        "votre mot de passe actuel reste inchangé.\n"
+        gettext(
+            "Bonjour {nom},\n\nVotre code de réinitialisation du mot de passe Hygie Sanitaire est : "
+            "{code}\n\nIl est valable {minutes} minutes.\n\nSi vous n'êtes pas à l'origine de cette "
+            "demande, ignorez ce message : votre mot de passe actuel reste inchangé.\n"
+        ).format(nom=utilisateur.first_name or utilisateur.username, code=code, minutes=minutes)
     )
     send_mail(
-        subject="Votre code de réinitialisation Hygie Sanitaire",
+        subject=gettext("Votre code de réinitialisation Hygie Sanitaire"),
         message=corps, from_email=None, recipient_list=[utilisateur.email],
     )

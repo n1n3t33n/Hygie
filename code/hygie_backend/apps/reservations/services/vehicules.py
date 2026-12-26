@@ -10,6 +10,7 @@ Décisions appliquées (validées le 18/10/2026) :
 """
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.reservations.models import Vehicule
 
@@ -18,9 +19,9 @@ from .exceptions import ErreurMetier
 
 LONGUEUR_MAX_IMMATRICULATION = Vehicule._meta.get_field('immatriculation').max_length
 
-MESSAGE_DOUBLON = "Vous avez déjà enregistré un véhicule avec cette immatriculation."
+MESSAGE_DOUBLON = gettext_lazy("Vous avez déjà enregistré un véhicule avec cette immatriculation.")
 MESSAGE_SUPPRESSION_REFUSEE = (
-    "Ce véhicule est lié à des réservations : il ne peut pas être supprimé."
+    gettext_lazy("Ce véhicule est lié à des réservations : il ne peut pas être supprimé.")
 )
 
 
@@ -36,10 +37,14 @@ def valider_immatriculation(valeur):
     """Retourne l'immatriculation normalisée, ou lève ErreurMetier si elle est inutilisable."""
     normalisee = normaliser_immatriculation(valeur)
     if not normalisee:
-        raise ErreurMetier("L'immatriculation ne peut pas être vide.", champ='immatriculation')
+        raise ErreurMetier(
+            gettext("L'immatriculation ne peut pas être vide."), champ='immatriculation',
+        )
     if len(normalisee) > LONGUEUR_MAX_IMMATRICULATION:
         raise ErreurMetier(
-            f"L'immatriculation ne peut pas dépasser {LONGUEUR_MAX_IMMATRICULATION} caractères.",
+            gettext(
+                "L'immatriculation ne peut pas dépasser {maximum} caractères."
+            ).format(maximum=LONGUEUR_MAX_IMMATRICULATION),
             champ='immatriculation',
         )
     return normalisee

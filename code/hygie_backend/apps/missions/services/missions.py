@@ -22,6 +22,7 @@ vérification du conflit : deux affectations simultanées du même agent sont s�
 """
 from django.db import IntegrityError, transaction
 from django.db.models import Q
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.comptes.models import Agent
 from apps.comptes.models.agent import Role
@@ -32,7 +33,9 @@ from apps.reservations.services.exceptions import ErreurMetier
 from . import notifications
 from .exceptions import ActionNonAutorisee
 
-MESSAGE_CHEF_SEUL = "Seul le Chef d'équipe créateur de la tournée peut organiser ses missions."
+MESSAGE_CHEF_SEUL = gettext_lazy(
+    "Seul le Chef d'équipe créateur de la tournée peut organiser ses missions."
+)
 
 
 def _avec_relations(queryset):
@@ -85,8 +88,10 @@ def _verifier_conflits_agents(agents, reservation, *, hors_mission=None):
     premier = occupes.select_related('agent__utilisateur').first()
     if premier is not None:
         raise ErreurMetier(
-            f"{premier.agent} est déjà affecté à une autre mission le même jour sur le "
-            f"créneau « {reservation.get_creneau_display()} ».",
+            gettext(
+                "{agent} est déjà affecté à une autre mission le même jour sur le créneau "
+                "« {creneau} »."
+            ).format(agent=premier.agent, creneau=reservation.get_creneau_display()),
             champ='agents',
         )
 
@@ -95,7 +100,7 @@ def _verrouiller_et_verifier_agents(agents, reservation, *, hors_mission=None):
     """M3 : au moins un agent, puis verrou et contrôle de disponibilité."""
     agents = _dedoublonner(agents)
     if not agents:
-        raise ErreurMetier("Une mission doit avoir au moins un agent.", champ='agents')
+        raise ErreurMetier(gettext("Une mission doit avoir au moins un agent."), champ='agents')
     list(Agent.objects.select_for_update().filter(pk__in=[a.pk for a in agents]).order_by('pk'))
     _verifier_conflits_agents(agents, reservation, hors_mission=hors_mission)
     return agents
@@ -105,15 +110,18 @@ def _verifier_reservation(reservation, tournee):
     """M2 : réservation confirmée, sans mission, datée comme la tournée."""
     if reservation.statut != StatutReservation.CONFIRMEE:
         raise ErreurMetier(
-            "Seule une réservation confirmée peut être planifiée "
-            f"(statut actuel : {reservation.get_statut_display().lower()}).",
+            gettext(
+                "Seule une réservation confirmée peut être planifiée (statut actuel : {statut})."
+            ).format(statut=reservation.get_statut_display().lower()),
             champ='reservation',
         )
     if Mission.objects.filter(reservation=reservation).exists():
-        raise ErreurMetier("Cette réservation a déjà une mission.", champ='reservation')
+        raise ErreurMetier(gettext("Cette réservation a déjà une mission."), champ='reservation')
     if reservation.date_reservation != tournee.date_tournee:
         raise ErreurMetier(
-            "La date de la réservation doit être celle de la tournée.", champ='reservation',
+            gettext(
+                "La date de la réservation doit être celle de la tournée."
+            ), champ='reservation',
         )
 
 
@@ -134,7 +142,9 @@ def creer_mission(*, chef, tournee, reservation, agents):
             with transaction.atomic():
                 mission = Mission.objects.create(reservation=reservation, tournee=tournee)
         except IntegrityError:
-            raise ErreurMetier("Cette réservation a déjà une mission.", champ='reservation')
+            raise ErreurMetier(
+                gettext("Cette réservation a déjà une mission."), champ='reservation',
+            )
         Realise.objects.bulk_create([Realise(agent=a, mission=mission) for a in agents])
         notifications.mission_planifiee(mission, agents)
     return mission
@@ -149,7 +159,7 @@ def modifier_agents(mission, *, chef, agents):
         )
         if courante.demarree_le is not None:
             raise ErreurMetier(
-                "Les agents ne peuvent plus être modifiés : la mission est déjà démarrée."
+                gettext("Les agents ne peuvent plus être modifiés : la mission est déjà démarrée.")
             )
         agents = _verrouiller_et_verifier_agents(
             agents, courante.reservation, hors_mission=courante,

@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -39,7 +41,9 @@ class PaiementAbonnementListCreateView(_PaiementAbonnementBaseView, generics.Lis
         abonnement = self.request.query_params.get('abonnement')
         if abonnement is not None:
             if not abonnement.isdigit():
-                raise ValidationError({'abonnement': ["Identifiant d'abonnement invalide."]})
+                raise ValidationError({'abonnement': [gettext(
+                    "Identifiant d'abonnement invalide."
+                )]})
             queryset = queryset.filter(abonnement_id=int(abonnement))
         return queryset.order_by('-date_paiement', '-id_paiement_abonnement')
 

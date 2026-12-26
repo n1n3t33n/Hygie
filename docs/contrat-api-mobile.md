@@ -19,6 +19,7 @@
 | Montants | chaînes décimales en FCFA (`"5000.00"`) ; aucun prix n'est écrit dans l'application : ils viennent tous de l'API |
 | Limitation | production : 30 requêtes/min sans connexion, 600/h une fois connecté (429 au-delà) |
 | Fuseau | dates au format `AAAA-MM-JJ`, jour local Africa/Abidjan |
+| Langue | les messages (erreurs, refus, confirmations) suivent l'en-tête `Accept-Language` de chaque requête : `fr` (défaut, aussi pour une langue non proposée) ou `en` ; l'application envoie la langue de l'appareil ou celle choisie par l'utilisateur. Les codes et noms de champs ne changent pas. Notifications et push : rédigés dans la `langue` du compte (voir Mon profil), quelle que soit la personne qui les déclenche |
 
 Attention au nom du rôle Agent : à la création d'un compte (par l'Administrateur), la valeur est `agent_laveur` ; dans le jeton, le rôle vaut `agent`.
 
@@ -26,9 +27,9 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Écran | Route | État |
 |---|---|---|
-| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` ; `telephone` obligatoire et unique ; `email` facultatif mais unique, sans tenir compte des majuscules (adresse déjà prise : 400 sur `email`) ; `username` ne peut être ni un numéro ni une adresse e-mail | Disponible |
+| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` ; `telephone` obligatoire et unique ; `email` facultatif mais unique, sans tenir compte des majuscules (adresse déjà prise : 400 sur `email`) ; `username` ne peut être ni un numéro ni une adresse e-mail ; `langue` facultative (`fr` ou `en`, par défaut celle de `Accept-Language`) | Disponible |
 | Connexion | `POST /api/auth/login/` : un seul champ « téléphone, e-mail ou nom d'utilisateur » | Disponible |
-| Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
+| Mon profil | `GET /api/comptes/me/` ; la réponse porte `langue` (`fr` ou `en`) ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `langue`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
 | Mot de passe oublié (étape 1) | `POST /api/comptes/mot-de-passe-oublie/` (`email`, sans connexion) : toujours 202 avec le même message, que l'adresse existe ou non ; un code à 6 chiffres, valable 15 minutes, est envoyé par e-mail (3 codes par heure et par compte au plus) | Disponible |
 | Mot de passe oublié sans e-mail | compte sans adresse : l'application affiche « contactez Hygie » ; l'Administrateur réinitialise le mot de passe (mot de passe temporaire, `POST …/gestion-utilisateurs/{clients|agents}/{id}/reinitialiser-mot-de-passe/`) ; le SMS viendra plus tard (décision du 26/12/2026) | Disponible (par l'Administrateur) |

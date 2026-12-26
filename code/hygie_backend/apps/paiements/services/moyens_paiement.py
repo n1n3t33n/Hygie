@@ -10,11 +10,13 @@ Moyens de paiement configurables (décision du 25/12/2026, Notion Réf. 76).
         moyen déjà utilisé) ; son code ne change pas après la création ;
   MP4 — la gestion est réservée aux administrateurs habilités (groupe « Gérer les tarifs »).
 """
+from django.utils.translation import gettext_lazy
+
 from apps.paiements.models import MoyenPaiement
 from apps.reservations.services.exceptions import ErreurMetier
 
-MESSAGE_MOYEN_INACTIF = "Ce moyen de paiement n'est plus accepté."
-MESSAGE_CODE_FIGE = "Le code d'un moyen de paiement ne change pas après sa création."
+MESSAGE_MOYEN_INACTIF = gettext_lazy("Ce moyen de paiement n'est plus accepté.")
+MESSAGE_CODE_FIGE = gettext_lazy("Le code d'un moyen de paiement ne change pas après sa création.")
 
 
 def moyens_visibles(utilisateur):

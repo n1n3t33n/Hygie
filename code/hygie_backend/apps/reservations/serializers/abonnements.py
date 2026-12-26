@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import serializers
 
 from apps.comptes.models import Client
@@ -53,7 +55,7 @@ class AbonnementSerializer(serializers.ModelSerializer):
             attrs['client'] = utilisateur.client
         elif 'client' not in attrs:
             raise serializers.ValidationError(
-                {'client': ["Ce champ est obligatoire pour un administrateur."]}
+                {'client': [gettext("Ce champ est obligatoire pour un administrateur.")]}
             )
         return attrs
 
@@ -92,7 +94,9 @@ class AbonnementFinSerializer(serializers.ModelSerializer):
         interdits = set(self.initial_data) - {'date_fin', 'annuler_reservations'}
         if interdits:
             raise serializers.ValidationError({
-                champ: ["Ce champ n'est pas modifiable : seule la date de fin peut l'être."]
+                champ: [gettext(
+                    "Ce champ n'est pas modifiable : seule la date de fin peut l'être."
+                )]
                 for champ in sorted(interdits)
             })
         return attrs

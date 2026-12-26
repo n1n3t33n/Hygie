@@ -27,6 +27,7 @@ from decimal import Decimal
 
 from django.db.models import Avg, Count, Sum
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.comptes.models import Client
 from apps.evaluations.models import Avis, Signalement, TypeSignalement
@@ -50,9 +51,17 @@ def periode_par_defaut():
 def verifier_periode(du, au):
     """Période ordonnée et limitée à PERIODE_MAX_JOURS jours."""
     if du > au:
-        raise ErreurMetier("La date de fin doit être postérieure ou égale à la date de début.", champ='au')
+        raise ErreurMetier(
+            gettext("La date de fin doit être postérieure ou égale à la date de début."),
+            champ='au',
+        )
     if (au - du).days + 1 > PERIODE_MAX_JOURS:
-        raise ErreurMetier(f"La période ne peut pas dépasser {PERIODE_MAX_JOURS} jours.", champ='au')
+        raise ErreurMetier(
+            gettext("La période ne peut pas dépasser {maximum} jours.").format(
+                maximum=PERIODE_MAX_JOURS,
+            ),
+            champ='au',
+        )
 
 
 def _bornes(du, au):

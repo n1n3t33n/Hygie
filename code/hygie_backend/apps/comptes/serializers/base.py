@@ -1,8 +1,9 @@
 from django.contrib.auth.password_validation import validate_password as _valider_politique_mdp
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext
 from rest_framework import serializers
 
-from apps.comptes.models.utilisateur import Utilisateur
+from apps.comptes.models.utilisateur import Langue, Utilisateur
 from apps.comptes.services import connexion as service_connexion
 from apps.comptes.services import emails as service_emails
 from apps.comptes.services import telephones as service_telephones
@@ -33,7 +34,7 @@ class CompteMixin(serializers.Serializer):
 
     def validate_username(self, value):
         if Utilisateur.objects.filter(username=value).exists():
-            raise serializers.ValidationError("Ce nom d'utilisateur est déjà pris.")
+            raise serializers.ValidationError(gettext("Ce nom d'utilisateur est déjà pris."))
         try:
             service_connexion.verifier_nom_utilisateur(value)
         except ErreurMetier as erreur:
@@ -67,6 +68,7 @@ class CompteMixin(serializers.Serializer):
                     last_name=validated_data.pop('nom'),
                     first_name=validated_data.pop('prenom'),
                     telephone=validated_data.pop('telephone', ''),
+                    langue=validated_data.pop('langue', Langue.FRANCAIS),
                 )
         except IntegrityError as erreur:
             refus = service_telephones.erreur_d_unicite(erreur)

@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models import Client, Zone
 
@@ -11,18 +12,18 @@ class Creneau(models.TextChoices):
     """
     Créneaux horaires proposés (RG3 : sécurité des agents en horaire de nuit).
     """
-    MATIN = 'matin', 'Matin (4h–6h30)'
-    SOIR = 'soir', 'Soir (20h–00h)'
+    MATIN = 'matin', gettext_lazy('Matin (4h–6h30)')
+    SOIR = 'soir', gettext_lazy('Soir (20h–00h)')
 
 
 class StatutReservation(models.TextChoices):
     """
     Statut de la réservation (07 UML, diagramme de classes v2 ; diagramme d'états-transitions).
     """
-    EN_ATTENTE = 'en_attente', 'En attente'
-    CONFIRMEE = 'confirmee', 'Confirmée'
-    ANNULEE = 'annulee', 'Annulée'
-    TERMINEE = 'terminee', 'Terminée'
+    EN_ATTENTE = 'en_attente', gettext_lazy('En attente')
+    CONFIRMEE = 'confirmee', gettext_lazy('Confirmée')
+    ANNULEE = 'annulee', gettext_lazy('Annulée')
+    TERMINEE = 'terminee', gettext_lazy('Terminée')
 
 
 class MotifAnnulation(models.TextChoices):

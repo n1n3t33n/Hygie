@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
@@ -29,7 +31,7 @@ class _PermissionHistoriqueFinancier(BasePermission):
 
 class PeutGererPaiements(_PermissionHistoriqueFinancier):
     """API Paiement (décision du 22/12/2026, provisoire) : view_paiement, add_paiement."""
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les paiements."
+    message = gettext_lazy("Vous n'avez pas le droit d'effectuer cette action sur les paiements.")
     perm_lecture = 'paiements.view_paiement'
     perm_ajout = 'paiements.add_paiement'
 
@@ -39,7 +41,9 @@ class PeutGererRemboursements(_PermissionHistoriqueFinancier):
     API Remboursement (décision du 22/12/2026, validée par le propriétaire du projet) :
     view_remboursement, add_remboursement.
     """
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les remboursements."
+    message = gettext_lazy(
+        "Vous n'avez pas le droit d'effectuer cette action sur les remboursements."
+    )
     perm_lecture = 'paiements.view_remboursement'
     perm_ajout = 'paiements.add_remboursement'
 
@@ -49,6 +53,8 @@ class PeutGererPaiementsAbonnement(_PermissionHistoriqueFinancier):
     API PaiementAbonnement (décision du 26/12/2026, validée) : le Client lit les paiements de
     ses abonnements ; view_paiementabonnement, add_paiementabonnement pour l'Administrateur.
     """
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les paiements d'abonnement."
+    message = gettext_lazy(
+        "Vous n'avez pas le droit d'effectuer cette action sur les paiements d'abonnement."
+    )
     perm_lecture = 'paiements.view_paiementabonnement'
     perm_ajout = 'paiements.add_paiementabonnement'

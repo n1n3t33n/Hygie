@@ -55,6 +55,9 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',   # doit être avant CommonMiddleware
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Langue de chaque réponse selon Accept-Language (fr par défaut) : après les sessions,
+    # avant CommonMiddleware (documentation Django).
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -95,6 +98,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # --- Internationalisation ---
 LANGUAGE_CODE = 'fr'
+# Langues proposées (Réf. 77) : messages de l'API, notifications et push. Les textes sources
+# sont en français ; la traduction anglaise est dans locale/en/LC_MESSAGES/django.po.
+LANGUAGES = [('fr', 'Français'), ('en', 'English')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'Africa/Abidjan'   # fuseau horaire d'Abidjan, cohérent avec RG3 (créneaux 4h-6h30 / 20h-00h)
 USE_I18N = True
 USE_TZ = True

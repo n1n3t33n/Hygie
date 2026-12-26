@@ -18,16 +18,17 @@ import hashlib
 
 from django.conf import settings
 from django.core.cache import cache
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models.utilisateur import Utilisateur
 
 from . import telephones as service_telephones
 from .exceptions import ErreurMetier
 
-MESSAGE_TROP_D_ECHECS = (
+MESSAGE_TROP_D_ECHECS = gettext_lazy(
     "Trop de tentatives de connexion avec un mot de passe incorrect. Réessayez plus tard."
 )
-MESSAGE_NOM_AMBIGU = (
+MESSAGE_NOM_AMBIGU = gettext_lazy(
     "Le nom d'utilisateur ne peut être ni un numéro de téléphone ni une adresse e-mail."
 )
 

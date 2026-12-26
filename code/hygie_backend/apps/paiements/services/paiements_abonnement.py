@@ -15,6 +15,7 @@ Règles de gestion de l'entité PaiementAbonnement : paiement du forfait mensuel
 """
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.paiements.models import PaiementAbonnement
 from apps.reservations.models import Abonnement, StatutReservation
@@ -55,18 +56,22 @@ def abonnement_verrouille(abonnement):
 def verifier_paiement_abonnement(*, abonnement, date_periode, montant, date_paiement=None):
     """PA1 à PA3, sans rien enregistrer. Retourne le premier jour du mois réglé."""
     if montant is None or montant <= forfaits.ZERO:
-        raise ErreurMetier("Le montant doit être strictement positif.", champ='montant')
+        raise ErreurMetier(gettext("Le montant doit être strictement positif."), champ='montant')
     if date_paiement is not None and date_paiement > timezone.now():
         raise ErreurMetier(
-            "La date de paiement ne peut pas être dans le futur.", champ='date_paiement',
+            gettext("La date de paiement ne peut pas être dans le futur."), champ='date_paiement',
         )
     debut, _ = forfaits.periode_contenant(abonnement, date_periode, champ='date_periode')
     reste = abonnement.prix_mensuel - forfaits.montant_paye_du_mois(abonnement, debut)
     if reste <= forfaits.ZERO:
-        raise ErreurMetier("Ce mois d'abonnement est déjà entièrement payé.", champ='date_periode')
+        raise ErreurMetier(
+            gettext("Ce mois d'abonnement est déjà entièrement payé."), champ='date_periode',
+        )
     if montant > reste:
         raise ErreurMetier(
-            f"Le montant dépasse le reste à payer pour ce mois ({formater_montant(reste)}).",
+            gettext(
+                "Le montant dépasse le reste à payer pour ce mois ({reste})."
+            ).format(reste=formater_montant(reste)),
             champ='montant',
         )
     return debut

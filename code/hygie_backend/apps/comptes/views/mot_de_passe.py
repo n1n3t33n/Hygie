@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
@@ -18,7 +20,9 @@ class ChangementMotDePasseView(APIView):
         serializer = ChangementMotDePasseSerializer(data=request.data, context={'request': request})
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response({'detail': 'Mot de passe modifié avec succès.'}, status=status.HTTP_200_OK)
+        return Response({'detail': gettext(
+            "Mot de passe modifié avec succès."
+        )}, status=status.HTTP_200_OK)
 
 
 class _ReinitialisationAnonymeView(APIView):
@@ -48,4 +52,6 @@ class ConfirmationReinitialisationView(_ReinitialisationAnonymeView):
         serializer = ConfirmationReinitialisationSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
-        return Response({'detail': 'Mot de passe réinitialisé avec succès.'}, status=status.HTTP_200_OK)
+        return Response({'detail': gettext(
+            "Mot de passe réinitialisé avec succès."
+        )}, status=status.HTTP_200_OK)
