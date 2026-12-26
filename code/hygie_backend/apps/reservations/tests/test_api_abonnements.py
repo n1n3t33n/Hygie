@@ -7,7 +7,7 @@ from apps.reservations.models import Abonnement, StatutReservation
 
 from .fabriques import (
     aujourd_hui, creer_abonnement, creer_administrateur, creer_agent, creer_client,
-    creer_reservation, dans, GROUPE_ABONNEMENTS,
+    creer_formule, creer_reservation, creer_type_vehicule, dans, GROUPE_ABONNEMENTS,
 )
 
 URL_LISTE = reverse('reservations:abonnement-list-create')
@@ -21,7 +21,10 @@ class SouscriptionApiTests(APITestCase):
 
     def setUp(self):
         self.client_hygie = creer_client()
-        self.donnees = {'frequence': 'mensuelle', 'date_debut': aujourd_hui().isoformat()}
+        self.donnees = {
+            'formule': creer_formule().pk, 'type_vehicule': creer_type_vehicule().pk,
+            'date_debut': aujourd_hui().isoformat(),
+        }
 
     def test_le_client_souscrit_pour_lui_meme_quel_que_soit_le_corps(self):
         self.client.force_authenticate(user=self.client_hygie.utilisateur)
@@ -66,10 +69,10 @@ class FinAbonnementApiTests(APITestCase):
 
     def test_seule_la_date_de_fin_est_modifiable(self):
         reponse = self.client.patch(
-            url_detail(self.abonnement), {'date_fin': dans(5).isoformat(), 'frequence': 'mensuelle'},
+            url_detail(self.abonnement), {'date_fin': dans(5).isoformat(), 'formule': 1},
         )
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertIn('frequence', reponse.data)
+        self.assertIn('formule', reponse.data)
 
     def test_suppression_inexistante(self):
         reponse = self.client.delete(url_detail(self.abonnement))

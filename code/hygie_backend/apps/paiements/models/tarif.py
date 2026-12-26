@@ -8,9 +8,10 @@ class Tarif(models.Model):
     noté dans 07 UML, diagramme de séquence P7).
 
     Consultable par l'Administrateur (cas d'utilisation "Gérer les tarifs", 07 UML).
-    Volontairement SANS lien en base avec Reservation/Abonnement/Paiement pour l'instant
-    (décision prise le 07/09/2026) : le montant réellement facturé reste saisi librement
-    sur Paiement.
+    Catalogue libre (options, suppléments), SANS effet sur les montants (décision du
+    26/12/2026, qui remplace celle du 07/09/2026) : le prix d'un lavage vient du type de
+    véhicule (reservations.TypeVehicule) et celui d'un abonnement de sa formule
+    (reservations.FormuleAbonnement).
     """
     id_tarif = models.BigAutoField(primary_key=True)
     nom = models.CharField(max_length=100)

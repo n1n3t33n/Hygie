@@ -24,7 +24,9 @@ class _ReservationBaseView:
         # drf-spectacular génère le schéma Swagger sans utilisateur réel.
         if getattr(self, 'swagger_fake_view', False):
             return Reservation.objects.none()
-        return service_reservations.reservations_accessibles(self.request.user)
+        return service_reservations.avec_soldes(
+            service_reservations.reservations_accessibles(self.request.user),
+        ).select_related('type_vehicule')
 
 
 class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView):

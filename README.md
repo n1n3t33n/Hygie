@@ -4,7 +4,7 @@ Plateforme numérique de gestion d'un service de lavage automobile mobile destin
 
 **Statut : développement actif du backend.** L'analyse et la modélisation (MERISE + UML) sont terminées. Le backend Django est actuellementc onstruit application par application.
 
-Dernière mise à jour du README : vendredi 25 décembre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
+Dernière mise à jour du README : samedi 26 décembre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
 
 ---
 
@@ -225,11 +225,14 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 |---|---|---|
 | `Zone` | comptes | Zone de service. Types : `compound_ferme`, `quartier_ouvert` |
 | `Client`, `Agent`, `Administrateur` | comptes | Profils liés à `Utilisateur` |
-| `Vehicule` | reservations | Immatriculation, type (`citadine`, `berline`, `suv_4x4`, `utilitaire`), lié à un Client |
-| `Abonnement` | reservations | Fréquence (`hebdomadaire`, `bimensuelle`, `mensuelle`), date de début et de fin, lié à un Client |
-| `Reservation` | reservations | Date, créneau (matin / soir), statut, lieu figé (zone, repère, GPS facultatif), lié à un Véhicule (0..1) et à un Abonnement (0..1) |
-| `Tarif` | paiements | Tarification indicative |
+| `TypeVehicule` | reservations | Type de véhicule et prix d'un lavage, gérés dans le back-office (ajout, renommage, désactivation, prix) |
+| `FormuleAbonnement` | reservations | Formule de forfait mensuel gérée dans le back-office : lavages par mois, remise en % |
+| `Vehicule` | reservations | Immatriculation, type (`TypeVehicule`), lié à un Client |
+| `Abonnement` | reservations | Formule et type de véhicule choisis à la souscription ; lavages par mois, remise et prix mensuel figés ; date de début et de fin, lié à un Client |
+| `Reservation` | reservations | Date, créneau (matin / soir), statut, type de véhicule, montant figé, lieu figé (zone, repère, GPS facultatif), lié à un Véhicule (0..1) et à un Abonnement (0..1) |
+| `Tarif` | paiements | Catalogue libre (options, suppléments), sans effet sur les montants |
 | `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
+| `PaiementAbonnement` | paiements | Paiement d'un mois d'abonnement (forfait), saisi par l'Administrateur ; plafonné au prix mensuel |
 | `Remboursement` | paiements | Remboursement d'un Paiement fait à la main hors application, enregistré par l'Administrateur : montant, mode, date, motif ; jamais modifiable ni supprimable |
 | `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
 | `Mission` | missions | Exécution d'une réservation : agents (table `Realise`), démarrage, fin, photos avant et après |
@@ -252,12 +255,14 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | RG8 | Un Chef d'équipe n'encadre que sa propre tournée |
 | RG9 | Un avis n'est possible qu'après la fin de la mission |
 | RG10 | Paiement par mobile money uniquement |
+| Prix | Le prix d'un lavage dépend du type de véhicule (table administrable, rien en dur) ; le type est obligatoire sur une réservation et son montant est figé à la création. Acompte libre ; le total payé ne dépasse jamais le montant |
+| Forfait | Abonnement = forfait mensuel (lavages par mois × prix du type × (1 − remise)) ; les lavages compris (montant 0) sont confirmés dès que leur mois a reçu un paiement ; au-delà du quota, prix normal |
 
 Les décisions provisoires du 22/12/2026 (paiement, missions, évaluations, statistiques) sont écrites dans la docstring de chaque service et dans les notes du backlog Notion.
 
 ### Cycle de vie d'une réservation
 
-`en_attente` puis `confirmee` (par un paiement ou par l'Administrateur) puis `terminee` (à la fin de la mission), ou `annulee` (client jusqu'à la veille, administrateur, ou expiration automatique d'une réservation restée en attente).
+`en_attente` puis `confirmee` (par un paiement, par le paiement du mois d'abonnement pour un lavage compris, ou par l'Administrateur) puis `terminee` (à la fin de la mission), ou `annulee` (client jusqu'à la veille, administrateur, ou expiration automatique d'une réservation restée en attente).
 
 Les états d'une mission (`planifiee`, `en_cours`, `terminee`) sont dérivés des horodatages (pas de champ de statut littéral).
 
@@ -452,13 +457,13 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | App | Routes principales |
 |---|---|
 | `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `mot-de-passe-oublie/` (+ `confirmer/`), `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`, `reinitialiser-mot-de-passe/`) |
-| `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
-| `paiements` | `tarifs/`, `paiements/`, `remboursements/` |
+| `reservations` | `types-vehicule/`, `formules-abonnement/`, `vehicules/`, `abonnements/` (+ `mois/`), `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
+| `paiements` | `tarifs/`, `paiements/`, `paiements-abonnement/`, `remboursements/` |
 | `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
 | `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
-Au 24 décembre 2026, le schéma OpenAPI 3.0.3 compte 58 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -523,6 +528,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Prix selon le type de véhicule | Types de véhicule et formules d'abonnement gérés dans le back-office (rien en dur) ; montant figé sur la réservation, paiements plafonnés avec reste à payer ; abonnement en forfait mensuel (quota de lavages compris, paiement du mois qui les confirme) |
 | 2026-12-25 | Diagrammes conformes au code | MCD, MLD, MCT, classes, états, séquences P1 à P7, cas d'utilisation, activité, communication, composants, paquets et déploiement mis à jour ; MPD en SQL généré depuis les migrations |
 | 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
 | 2026-12-24 | Photos et e-mails | Photos réduites à l'envoi ; stockage au choix : disque ou compatible S3 (Supabase Storage) ; configuration Brevo documentée |

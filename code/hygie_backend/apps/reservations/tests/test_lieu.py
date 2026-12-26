@@ -12,7 +12,7 @@ from rest_framework.test import APITestCase
 from apps.reservations.services import reservations as service
 from apps.reservations.services.exceptions import ErreurMetier
 
-from .fabriques import REPERE_PAR_DEFAUT, creer_client, creer_zone, dans
+from .fabriques import REPERE_PAR_DEFAUT, creer_client, creer_type_vehicule, creer_zone, dans
 
 URL_LISTE = reverse('reservations:reservation-list-create')
 LATITUDE = Decimal('5.359951')
@@ -20,6 +20,7 @@ LONGITUDE = Decimal('-3.996641')
 
 
 def reserver(client, lieu=None, **autres):
+    autres.setdefault('type_vehicule', creer_type_vehicule())
     return service.creer_reservation(
         client=client, date_reservation=dans(2), creneau='matin', lieu=lieu, **autres,
     )
@@ -115,7 +116,10 @@ class LieuDeReservationApiTests(APITestCase):
     def setUp(self):
         self.client_hygie = creer_client()
         self.client.force_authenticate(user=self.client_hygie.utilisateur)
-        self.donnees = {'date_reservation': dans(2).isoformat(), 'creneau': 'matin'}
+        self.donnees = {
+            'date_reservation': dans(2).isoformat(), 'creneau': 'matin',
+            'type_vehicule': creer_type_vehicule().pk,
+        }
 
     def test_creation_avec_lieu_et_lecture(self):
         zone = creer_zone('Marcory')

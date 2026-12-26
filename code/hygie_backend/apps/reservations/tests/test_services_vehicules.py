@@ -1,13 +1,13 @@
 """Règles V1 et V2 du service véhicules (services/vehicules.py)."""
 from django.test import TestCase
 
-from apps.reservations.models import TypeVehicule, Vehicule
+from apps.reservations.models import Vehicule
 from apps.reservations.services import vehicules as service
 from apps.reservations.services.exceptions import ErreurMetier
 
 from .fabriques import (
-    creer_administrateur, creer_agent, creer_client, creer_reservation, creer_vehicule,
-    GROUPE_VEHICULES,
+    creer_administrateur, creer_agent, creer_client, creer_reservation, creer_type_vehicule,
+    creer_vehicule, GROUPE_VEHICULES,
 )
 
 
@@ -42,7 +42,7 @@ class CreationVehiculeTests(TestCase):
     def test_creation_enregistre_l_immatriculation_normalisee(self):
         vehicule = service.creer_vehicule(
             client=self.client_hygie, immatriculation='ab 1234 ci',
-            type_vehicule=TypeVehicule.SUV_4X4,
+            type_vehicule=creer_type_vehicule(),
         )
         self.assertEqual(vehicule.immatriculation, 'AB1234CI')
         self.assertEqual(vehicule.client, self.client_hygie)
@@ -52,7 +52,7 @@ class CreationVehiculeTests(TestCase):
         with self.assertRaises(ErreurMetier) as contexte:
             service.creer_vehicule(
                 client=self.client_hygie, immatriculation='ab 1234 ci',
-                type_vehicule=TypeVehicule.BERLINE,
+                type_vehicule=creer_type_vehicule(),
             )
         self.assertEqual(contexte.exception.champ, 'immatriculation')
         self.assertEqual(Vehicule.objects.count(), 1)
@@ -60,7 +60,7 @@ class CreationVehiculeTests(TestCase):
     def test_meme_plaque_chez_deux_clients_differents_acceptee(self):
         creer_vehicule(self.client_hygie, immatriculation='AB1234CI')
         vehicule = service.creer_vehicule(
-            client=creer_client(), immatriculation='AB1234CI', type_vehicule=TypeVehicule.BERLINE,
+            client=creer_client(), immatriculation='AB1234CI', type_vehicule=creer_type_vehicule(),
         )
         self.assertIsNotNone(vehicule.pk)
 
@@ -84,9 +84,10 @@ class ModificationVehiculeTests(TestCase):
         self.assertEqual(self.vehicule.immatriculation, 'AB1234CI')
 
     def test_seul_le_type_peut_changer(self):
-        service.modifier_vehicule(self.vehicule, type_vehicule=TypeVehicule.UTILITAIRE)
+        utilitaire = creer_type_vehicule('Utilitaire')
+        service.modifier_vehicule(self.vehicule, type_vehicule=utilitaire)
         self.vehicule.refresh_from_db()
-        self.assertEqual(self.vehicule.type_vehicule, TypeVehicule.UTILITAIRE)
+        self.assertEqual(self.vehicule.type_vehicule, utilitaire)
         self.assertEqual(self.vehicule.immatriculation, 'AB1234CI')
 
 

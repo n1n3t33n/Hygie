@@ -28,6 +28,11 @@ class _VehiculeDetailSerializer(serializers.Serializer):
     type_vehicule = serializers.CharField()
 
 
+class _TypeVehiculeSerializer(serializers.Serializer):
+    id_type_vehicule = serializers.IntegerField()
+    nom = serializers.CharField()
+
+
 class _LieuSerializer(serializers.Serializer):
     zone = _ZoneDetailSerializer()
     repere = serializers.CharField()
@@ -42,6 +47,7 @@ class DetailReservationSerializer(serializers.Serializer):
     statut = serializers.CharField()
     client = _ClientContactSerializer()
     lieu = _LieuSerializer()
+    type_vehicule = _TypeVehiculeSerializer()
     vehicule = _VehiculeDetailSerializer(allow_null=True)
 
 
@@ -116,6 +122,7 @@ class ReservationAPlanifierSerializer(serializers.Serializer):
     creneau = serializers.CharField()
     client = serializers.SerializerMethodField()
     zone = serializers.SerializerMethodField()
+    type_vehicule = serializers.SerializerMethodField()
     vehicule = serializers.SerializerMethodField()
 
     def get_client(self, reservation) -> dict:
@@ -123,6 +130,10 @@ class ReservationAPlanifierSerializer(serializers.Serializer):
 
     def get_zone(self, reservation) -> dict:
         return formats_reservation.format_zone(reservation.zone)
+
+    @extend_schema_field(_TypeVehiculeSerializer)
+    def get_type_vehicule(self, reservation):
+        return formats_reservation.format_type_vehicule(reservation.type_vehicule)
 
     def get_vehicule(self, reservation) -> dict | None:
         return formats_reservation.format_vehicule(reservation.vehicule)

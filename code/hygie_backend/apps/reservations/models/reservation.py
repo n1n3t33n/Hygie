@@ -3,6 +3,7 @@ from django.db import models
 from apps.comptes.models import Client, Zone
 
 from .abonnement import Abonnement
+from .type_vehicule import TypeVehicule
 from .vehicule import Vehicule
 
 
@@ -74,6 +75,15 @@ class Reservation(models.Model):
         blank=True,
         related_name='reservations',
     )
+    # Prix (décision du 26/12/2026) : le type de véhicule est obligatoire, même sans véhicule
+    # enregistré (RG5) ; le montant est calculé à la création à partir du prix du type puis
+    # figé. 0 = lavage compris dans le forfait d'un abonnement.
+    type_vehicule = models.ForeignKey(
+        TypeVehicule,
+        on_delete=models.PROTECT,
+        related_name='reservations',
+    )
+    montant = models.DecimalField(max_digits=10, decimal_places=2)
     # Lien optionnel Abonnement↔Réservation (07 UML, diagramme de classes v2)
     abonnement = models.ForeignKey(
         Abonnement,
@@ -111,6 +121,9 @@ class Reservation(models.Model):
             models.CheckConstraint(
                 condition=models.Q(statut='annulee') | models.Q(motif_annulation__isnull=True),
                 name='motif_annulation_seulement_si_annulee',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(montant__gte=0), name='reservation_montant_positif',
             ),
             # Position GPS : les deux coordonnées ou aucune, dans les bornes terrestres.
             models.CheckConstraint(

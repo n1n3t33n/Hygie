@@ -10,6 +10,8 @@ Décision provisoire du 22/12/2026 (liste à valider, facile à compléter) : su
                     selon leur date de remboursement : montant_rembourse et montant_net
                     (= montant_total - montant_rembourse, négatif si le remboursé dépasse l'encaissé
                     de la période) ;
+  - paiements_abonnements : forfaits mensuels encaissés (décision du 26/12/2026), par date de
+                    paiement, nombre, montant total et répartition par mode ;
   - missions      : nombre de missions terminées dans la période ;
   - avis          : avis des missions terminées dans la période, nombre et note moyenne
                     (un avis n'a pas de date propre) ; les avis masqués par la modération
@@ -29,7 +31,7 @@ from django.utils import timezone
 from apps.comptes.models import Client
 from apps.evaluations.models import Avis, Signalement, TypeSignalement
 from apps.missions.models import Mission
-from apps.paiements.models import Paiement, Remboursement
+from apps.paiements.models import Paiement, PaiementAbonnement, Remboursement
 from apps.paiements.models.paiement import ModePaiement
 from apps.reservations.models import Reservation, StatutReservation
 from apps.reservations.models.reservation import MotifAnnulation
@@ -79,8 +81,9 @@ def _reservations(du, au):
     }
 
 
-def _paiements(debut, fin):
-    paiements = Paiement.objects.filter(date_paiement__gte=debut, date_paiement__lt=fin)
+def _encaissements(modele, debut, fin):
+    """Nombre, total et répartition par mode des paiements d'un modèle sur la période."""
+    paiements = modele.objects.filter(date_paiement__gte=debut, date_paiement__lt=fin)
     par_mode = {
         ligne['mode_paiement']: ligne
         for ligne in paiements.order_by().values('mode_paiement').annotate(
@@ -88,21 +91,31 @@ def _paiements(debut, fin):
         )
     }
     total = paiements.aggregate(montant=Sum('montant'))['montant'] or Decimal('0')
+    return paiements.count(), total, {
+        mode: {
+            'nombre': par_mode.get(mode, {}).get('nombre', 0),
+            'montant': f"{par_mode.get(mode, {}).get('montant') or 0:.2f}",
+        }
+        for mode in ModePaiement.values
+    }
+
+
+def _paiements_abonnements(debut, fin):
+    nombre, total, par_mode = _encaissements(PaiementAbonnement, debut, fin)
+    return {'nombre': nombre, 'montant_total': f'{total:.2f}', 'par_mode': par_mode}
+
+
+def _paiements(debut, fin):
+    nombre, total, par_mode = _encaissements(Paiement, debut, fin)
     rembourse = Remboursement.objects.filter(
         date_remboursement__gte=debut, date_remboursement__lt=fin,
     ).aggregate(montant=Sum('montant'))['montant'] or Decimal('0')
     return {
-        'nombre': paiements.count(),
+        'nombre': nombre,
         'montant_total': f'{total:.2f}',
         'montant_rembourse': f'{rembourse:.2f}',
         'montant_net': f'{total - rembourse:.2f}',
-        'par_mode': {
-            mode: {
-                'nombre': par_mode.get(mode, {}).get('nombre', 0),
-                'montant': f"{par_mode.get(mode, {}).get('montant') or 0:.2f}",
-            }
-            for mode in ModePaiement.values
-        },
+        'par_mode': par_mode,
     }
 
 
@@ -135,6 +148,7 @@ def statistiques(du, au):
         'periode': {'du': du.isoformat(), 'au': au.isoformat()},
         'reservations': _reservations(du, au),
         'paiements': _paiements(debut, fin),
+        'paiements_abonnements': _paiements_abonnements(debut, fin),
         'missions': {
             'terminees': Mission.objects.filter(terminee_le__gte=debut, terminee_le__lt=fin).count(),
         },
