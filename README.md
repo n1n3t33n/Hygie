@@ -286,7 +286,7 @@ diagrammes/
 
 Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P7).
 
-Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes). Les images PNG et SVG ci-dessous sont exportées depuis ces sources avec draw.io ; les SVG contiennent aussi le diagramme, ils s'ouvrent donc directement dans draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
+Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes), puis le 26/12/2026 pour la tarification (version 5 du MCD, du MLD, des classes et des séquences P1 à P4 : types de véhicule, formules et paiements d'abonnement, montant figé, 21 entités). Les images PNG et SVG ci-dessous sont exportées depuis ces sources avec draw.io ; les SVG contiennent aussi le diagramme, ils s'ouvrent donc directement dans draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
 
 ### 8.1 Diagramme de cas d'utilisation
 
@@ -528,6 +528,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Diagrammes de la tarification | MCD, MLD, classes, séquences P1 à P4 et MPD mis à jour (types de véhicule, formules et paiements d'abonnement, montant figé) ; PNG et SVG réexportés |
 | 2026-12-26 | Prix selon le type de véhicule | Types de véhicule et formules d'abonnement gérés dans le back-office (rien en dur) ; montant figé sur la réservation, paiements plafonnés avec reste à payer ; abonnement en forfait mensuel (quota de lavages compris, paiement du mois qui les confirme) |
 | 2026-12-25 | Diagrammes conformes au code | MCD, MLD, MCT, classes, états, séquences P1 à P7, cas d'utilisation, activité, communication, composants, paquets et déploiement mis à jour ; MPD en SQL généré depuis les migrations |
 | 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
