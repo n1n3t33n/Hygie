@@ -7,14 +7,19 @@ ici : l'appelant charge les relations (select_related).
 
 
 def format_vehicule(vehicule):
-    """Véhicule de la réservation, ou None si elle n'en a pas."""
+    """Véhicule de la réservation, ou None si elle n'en a pas (nom de son type)."""
     if vehicule is None:
         return None
     return {
         'id_vehicule': vehicule.pk,
         'immatriculation': vehicule.immatriculation,
-        'type_vehicule': vehicule.type_vehicule,
+        'type_vehicule': vehicule.type_vehicule.nom,
     }
+
+
+def format_type_vehicule(type_vehicule):
+    """Type de véhicule à laver, toujours connu (décision du 26/12/2026), même sans véhicule."""
+    return {'id_type_vehicule': type_vehicule.pk, 'nom': type_vehicule.nom}
 
 
 def format_zone(zone, *, avec_type=False):
@@ -56,7 +61,7 @@ def format_lieu(reservation):
 def format_detail_reservation(reservation):
     """
     Détail en lecture seule de la réservation d'une mission : date, créneau, statut, client,
-    lieu et véhicule (décision du 22/12/2026, visible par tous ceux qui voient déjà la
+    lieu, type de véhicule et véhicule (décision du 22/12/2026, visible par tous ceux qui voient déjà la
     mission).
     """
     return {
@@ -65,5 +70,6 @@ def format_detail_reservation(reservation):
         'statut': reservation.statut,
         'client': format_client_contact(reservation.client),
         'lieu': format_lieu(reservation),
+        'type_vehicule': format_type_vehicule(reservation.type_vehicule),
         'vehicule': format_vehicule(reservation.vehicule),
     }

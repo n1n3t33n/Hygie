@@ -24,7 +24,17 @@ Décisions appliquées (validées le 18/10/2026 et le 21/10/2026) :
   terminées ne sont jamais touchées. Chaque annulation enregistre son motif (client,
   administrateur ou expiration) ;
   notifications (24/12/2026) — le Client est prévenu quand sa réservation est confirmée,
-  annulée par un administrateur ou expirée (voir services/notifications.py).
+  annulée par un administrateur ou expirée (voir services/notifications.py) ;
+  prix (26/12/2026, validé) :
+    PX1 — le type de véhicule est obligatoire. Avec un véhicule enregistré, c'est le sien (un
+          type différent envoyé en plus est refusé) ; il doit être proposé (TV4) ;
+    PX2 — le montant est le prix du type au moment de la création, puis il est figé : un
+          changement de prix ne touche pas les réservations existantes ;
+    PX3 — rattachée à un abonnement, la réservation doit être du type de l'abonnement. Dans la
+          limite du quota du mois (services/forfaits.py), le lavage est compris : montant 0 ;
+          au-delà, il est facturé au prix normal du type ;
+    PX4 — un lavage compris est confirmé dès la création si son mois d'abonnement a déjà reçu
+          un paiement, sinon au moment où ce mois est payé (app paiements).
 
 Les dates sont comparées en jour local (Africa/Abidjan). Pour le créneau du soir,
 date_reservation est le jour où le créneau commence.
@@ -32,13 +42,17 @@ date_reservation est le jour où le créneau commence.
 import datetime
 
 from django.db import IntegrityError, transaction
+from django.db.models import DecimalField, ExpressionWrapper, F, Sum, Value
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from apps.comptes.services import lieu as regles_lieu
 from apps.comptes.services.exceptions import ErreurMetier as ErreurMetierComptes
 from apps.reservations.models import MotifAnnulation, Reservation, StatutReservation
 
+from . import forfaits
 from . import notifications
+from . import types_vehicule as regles_types
 from .exceptions import ErreurMetier
 from .verrous import verrouiller_client
 
@@ -69,6 +83,20 @@ def reservations_accessibles(utilisateur):
     if role == 'administrateur':
         return Reservation.objects.all()
     return Reservation.objects.none()
+
+
+def avec_soldes(queryset):
+    """
+    Ajoute montant_paye (somme des paiements reçus, remboursements non déduits) et
+    reste_a_payer à chaque réservation, en une seule requête (pas de N+1). Le remboursement est
+    un geste séparé (app paiements, R2) : il ne rouvre pas le droit de payer.
+    """
+    decimal = DecimalField(max_digits=12, decimal_places=2)
+    montant_paye = Coalesce(Sum('paiements__montant'), Value(forfaits.ZERO), output_field=decimal)
+    return queryset.annotate(
+        montant_paye=montant_paye,
+        reste_a_payer=ExpressionWrapper(F('montant') - montant_paye, output_field=decimal),
+    )
 
 
 def _verifier_abonnement(client, abonnement, date_reservation):
@@ -147,13 +175,53 @@ def _verifier_date_et_vehicule(client, date_reservation, vehicule):
         raise ErreurMetier("Ce véhicule ne vous appartient pas.", champ='vehicule')
 
 
+def _type_retenu(type_vehicule, vehicule):
+    """PX1 : le type du véhicule enregistré, sinon le type choisi ; il doit être proposé."""
+    if vehicule is not None:
+        if type_vehicule is not None and type_vehicule.pk != vehicule.type_vehicule_id:
+            raise ErreurMetier(
+                "Le type choisi ne correspond pas au véhicule "
+                f"{vehicule.immatriculation} ({vehicule.type_vehicule}).",
+                champ='type_vehicule',
+            )
+        type_vehicule = vehicule.type_vehicule
+    if type_vehicule is None:
+        raise ErreurMetier("Choisissez le type de véhicule à laver.", champ='type_vehicule')
+    return regles_types.verifier_type_propose(type_vehicule)
+
+
+def _montant(type_vehicule, abonnement, date_reservation):
+    """PX2 et PX3 : (montant figé, lavage compris dans le forfait ?)."""
+    if abonnement is None:
+        return type_vehicule.prix, False
+    if abonnement.type_vehicule_id != type_vehicule.pk:
+        raise ErreurMetier(
+            "Cet abonnement couvre les véhicules de type "
+            f"« {abonnement.type_vehicule} » : choisissez un véhicule de ce type ou réservez "
+            "sans l'abonnement.",
+            champ='abonnement',
+        )
+    debut, fin = forfaits.periode_contenant(abonnement, date_reservation)
+    if forfaits.lavages_compris_utilises(abonnement, debut, fin) < abonnement.lavages_par_mois:
+        return forfaits.ZERO, True
+    return type_vehicule.prix, False
+
+
+def _confirmer_si_mois_paye(reservation, abonnement, date_reservation):
+    """PX4, à la création."""
+    debut, _ = forfaits.periode_contenant(abonnement, date_reservation)
+    if forfaits.montant_paye_du_mois(abonnement, debut) > forfaits.ZERO:
+        confirmer_reservation(reservation)
+
+
 def creer_reservation(
-    *, client, date_reservation, creneau, vehicule=None, abonnement=None,
+    *, client, date_reservation, creneau, type_vehicule=None, vehicule=None, abonnement=None,
     lieu=None, point_eau_disponible=None, memoriser_lieu=True,
 ):
     """
-    Crée une réservation « en attente ». `lieu` : champs de lieu reçus (zone, repere,
-    latitude, longitude), voir lieu_de_reservation.
+    Crée une réservation « en attente » au montant figé (PX1 à PX3) ; un lavage compris dans
+    un mois d'abonnement déjà payé est aussitôt confirmé (PX4). `lieu` : champs de lieu reçus
+    (zone, repere, latitude, longitude), voir lieu_de_reservation.
     """
     _verifier_point_eau(client, point_eau_disponible)
     _verifier_date_et_vehicule(client, date_reservation, vehicule)
@@ -163,6 +231,8 @@ def creer_reservation(
         verrouiller_client(client.pk)
         if abonnement is not None:
             _verifier_abonnement(client, abonnement, date_reservation)
+        type_vehicule = _type_retenu(type_vehicule, vehicule)
+        montant, compris = _montant(type_vehicule, abonnement, date_reservation)
         deja_prise = Reservation.objects.filter(
             client=client, date_reservation=date_reservation, creneau=creneau,
         ).exclude(statut=StatutReservation.ANNULEE).exists()
@@ -177,6 +247,8 @@ def creer_reservation(
                     date_reservation=date_reservation,
                     creneau=creneau,
                     statut=StatutReservation.EN_ATTENTE,
+                    type_vehicule=type_vehicule,
+                    montant=montant,
                     vehicule=vehicule,
                     abonnement=abonnement,
                     **lieu_retenu,
@@ -185,6 +257,8 @@ def creer_reservation(
             raise ErreurMetier(MESSAGE_CRENEAU_PRIS, champ='creneau')
         if memoriser_lieu:
             _memoriser_lieu(client, lieu_retenu, point_eau_disponible)
+        if compris:
+            _confirmer_si_mois_paye(reservation, abonnement, date_reservation)
         return reservation
 
 

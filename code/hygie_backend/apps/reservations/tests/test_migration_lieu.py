@@ -23,11 +23,21 @@ def _dernier_etat():
     return MigrationExecutor(connection).loader.graph.leaf_nodes()
 
 
+def _vider_les_reservations():
+    """
+    Réservations créées sous un ancien schéma : la migration 0011 (tarification) refuse de
+    s'appliquer tant qu'il en reste, puisqu'elle ne peut pas inventer leur prix.
+    """
+    with connection.cursor() as curseur:
+        curseur.execute('DELETE FROM reservation')
+
+
 class CopieZoneClientMigrationTests(TransactionTestCase):
     # Restaure après le test les données créées par les migrations (groupes d'administrateur).
     serialized_rollback = True
 
     def tearDown(self):
+        _vider_les_reservations()
         _migrer(_dernier_etat())  # rend une base complète aux tests suivants
 
     def test_les_reservations_existantes_prennent_la_zone_du_client(self):

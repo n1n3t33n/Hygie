@@ -68,7 +68,7 @@ class DetailReservationTests(APITestCase):
         self.assertEqual(detail['vehicule'], {
             'id_vehicule': self.vehicule.pk,
             'immatriculation': self.vehicule.immatriculation,
-            'type_vehicule': self.vehicule.type_vehicule,
+            'type_vehicule': self.vehicule.type_vehicule.nom,
         })
 
     def test_lieu_fige_malgre_un_changement_de_profil(self):

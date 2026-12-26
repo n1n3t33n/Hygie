@@ -2,9 +2,17 @@ from rest_framework import serializers
 
 from apps.comptes.models import Client
 from apps.reservations.api_erreurs import ConfirmationRequise
-from apps.reservations.models import Abonnement
+from apps.reservations.models import Abonnement, FormuleAbonnement, TypeVehicule
 from apps.reservations.services import abonnements as service_abonnements
 from apps.reservations.services.exceptions import AnnulationAConfirmer, ErreurMetier
+
+
+# Valeurs du forfait recopiées et figées à la souscription (A4), en lecture seule.
+VALEURS_FIGEES = ['lavages_par_mois', 'remise', 'prix_mensuel']
+CHAMPS_ABONNEMENT = [
+    'id_abonnement', 'formule', 'formule_nom', 'type_vehicule', 'type_vehicule_nom',
+    *VALEURS_FIGEES, 'date_debut', 'date_fin', 'client',
+]
 
 
 def _en_erreur_de_validation(erreur):
@@ -19,16 +27,24 @@ class AbonnementSerializer(serializers.ModelSerializer):
     Lecture et création d'un abonnement. Aucune règle métier ici : elles vivent dans
     services/abonnements.py.
 
+    Forfait mensuel (décision du 26/12/2026) : on souscrit une formule pour un type de véhicule ;
+    le nombre de lavages par mois, la remise et le prix mensuel sont figés à la souscription.
+
     Le propriétaire dépend du rôle de l'appelant :
       - Client         : toujours lui-même, le champ « client » du corps est ignoré ;
       - Administrateur : le champ « client » est obligatoire (il crée pour un client).
     """
     client = serializers.PrimaryKeyRelatedField(queryset=Client.objects.all(), required=False)
+    formule_nom = serializers.CharField(source='formule.nom', read_only=True)
+    type_vehicule_nom = serializers.CharField(source='type_vehicule.nom', read_only=True)
+    # Formule active et type proposé (A4, vérifiés par le service).
+    formule = serializers.PrimaryKeyRelatedField(queryset=FormuleAbonnement.objects.all())
+    type_vehicule = serializers.PrimaryKeyRelatedField(queryset=TypeVehicule.objects.all())
 
     class Meta:
         model = Abonnement
-        fields = ['id_abonnement', 'frequence', 'date_debut', 'date_fin', 'client']
-        read_only_fields = ['id_abonnement']
+        fields = CHAMPS_ABONNEMENT
+        read_only_fields = ['id_abonnement', *VALEURS_FIGEES]
 
     def validate(self, attrs):
         # Création uniquement : la modification passe par AbonnementFinSerializer.
@@ -62,14 +78,15 @@ class AbonnementFinSerializer(serializers.ModelSerializer):
     annuler_reservations = serializers.BooleanField(
         required=False, allow_null=True, write_only=True,
     )
+    formule_nom = serializers.CharField(source='formule.nom', read_only=True)
+    type_vehicule_nom = serializers.CharField(source='type_vehicule.nom', read_only=True)
 
     class Meta:
         model = Abonnement
-        fields = [
-            'id_abonnement', 'frequence', 'date_debut', 'date_fin', 'client',
-            'annuler_reservations',
+        fields = [*CHAMPS_ABONNEMENT, 'annuler_reservations']
+        read_only_fields = [
+            champ for champ in CHAMPS_ABONNEMENT if champ != 'date_fin'
         ]
-        read_only_fields = ['id_abonnement', 'frequence', 'date_debut', 'client']
 
     def validate(self, attrs):
         interdits = set(self.initial_data) - {'date_fin', 'annuler_reservations'}
@@ -107,3 +124,20 @@ class AbonnementFinSerializer(serializers.ModelSerializer):
             )
         except ErreurMetier as erreur:
             raise _en_erreur_de_validation(erreur)
+
+class EtatMoisSerializer(serializers.Serializer):
+    """Situation d'un mois d'abonnement (services/forfaits.py, etat_du_mois), lecture seule."""
+    debut = serializers.DateField()
+    fin = serializers.DateField()
+    lavages_compris = serializers.IntegerField()
+    lavages_utilises = serializers.IntegerField()
+    lavages_restants = serializers.IntegerField()
+    prix_mensuel = serializers.DecimalField(max_digits=10, decimal_places=2)
+    montant_paye = serializers.DecimalField(max_digits=12, decimal_places=2)
+    reste_a_payer = serializers.DecimalField(max_digits=12, decimal_places=2)
+    paye = serializers.BooleanField()
+
+
+class DateDuMoisSerializer(serializers.Serializer):
+    """Paramètre de requête facultatif ?date=AAAA-MM-JJ (par défaut : aujourd'hui)."""
+    date = serializers.DateField(required=False)

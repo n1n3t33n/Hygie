@@ -2,14 +2,8 @@ from django.db import models
 
 from apps.comptes.models import Client
 
-
-class Frequence(models.TextChoices):
-    """
-    Fréquence de l'abonnement (07 UML, diagramme de classes v2).
-    """
-    HEBDOMADAIRE = 'hebdomadaire', 'Hebdomadaire'
-    BIMENSUELLE = 'bimensuelle', 'Bimensuelle'
-    MENSUELLE = 'mensuelle', 'Mensuelle'
+from .formule_abonnement import FormuleAbonnement
+from .type_vehicule import TypeVehicule
 
 
 class Abonnement(models.Model):
@@ -18,9 +12,22 @@ class Abonnement(models.Model):
     Relation SOUSCRIT : Client (1) — Abonnement (0..*) ; chaque abonnement appartient
     à un seul client (cardinalité 1,1 côté Abonnement, corrigée lors de la dérivation
     du MLD — voir 06 MERISE).
+
+    Forfait mensuel (décision du 26/12/2026) : la formule et le type de véhicule sont choisis à
+    la souscription ; le nombre de lavages, la remise et le prix mensuel qui en découlent sont
+    recopiés ici et figés (un changement de formule ou de prix ne touche pas un abonnement
+    déjà souscrit). Les mois de l'abonnement se comptent à partir de date_debut.
     """
     id_abonnement = models.BigAutoField(primary_key=True)
-    frequence = models.CharField(max_length=20, choices=Frequence.choices)
+    formule = models.ForeignKey(
+        FormuleAbonnement, on_delete=models.PROTECT, related_name='abonnements',
+    )
+    type_vehicule = models.ForeignKey(
+        TypeVehicule, on_delete=models.PROTECT, related_name='abonnements',
+    )
+    lavages_par_mois = models.PositiveSmallIntegerField()
+    remise = models.DecimalField(max_digits=5, decimal_places=2)
+    prix_mensuel = models.DecimalField(max_digits=10, decimal_places=2)
     date_debut = models.DateField()
     date_fin = models.DateField(
         null=True,
@@ -37,6 +44,15 @@ class Abonnement(models.Model):
         db_table = 'abonnement'
         verbose_name = 'Abonnement'
         verbose_name_plural = 'Abonnements'
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(lavages_par_mois__gte=1),
+                name='abonnement_au_moins_un_lavage',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(prix_mensuel__gte=0), name='abonnement_prix_mensuel_positif',
+            ),
+        ]
 
     def __str__(self):
-        return f"{self.get_frequence_display()} — {self.client}"
+        return f"{self.formule} ({self.type_vehicule}) — {self.client}"

@@ -1,11 +1,14 @@
 """Règles A1, A2 et A3 du service abonnements (services/abonnements.py)."""
 from django.test import TestCase
 
-from apps.reservations.models import Abonnement, Frequence, StatutReservation
+from apps.reservations.models import Abonnement, StatutReservation
 from apps.reservations.services import abonnements as service
 from apps.reservations.services.exceptions import AnnulationAConfirmer, ErreurMetier
 
-from .fabriques import aujourd_hui, creer_abonnement, creer_client, creer_reservation, dans
+from .fabriques import (
+    aujourd_hui, creer_abonnement, creer_client, creer_formule, creer_reservation,
+    creer_type_vehicule, dans,
+)
 
 
 class CreationAbonnementTests(TestCase):
@@ -15,7 +18,8 @@ class CreationAbonnementTests(TestCase):
 
     def _souscrire(self, debut, fin=None, client=None):
         return service.creer_abonnement(
-            client=client or self.client_hygie, frequence=Frequence.MENSUELLE,
+            client=client or self.client_hygie, formule=creer_formule(),
+            type_vehicule=creer_type_vehicule(),
             date_debut=debut, date_fin=fin,
         )
 
@@ -43,7 +47,8 @@ class NonChevauchementTests(TestCase):
 
     def _souscrire(self, debut, fin=None, client=None):
         return service.creer_abonnement(
-            client=client or self.client_hygie, frequence=Frequence.HEBDOMADAIRE,
+            client=client or self.client_hygie, formule=creer_formule(),
+            type_vehicule=creer_type_vehicule(),
             date_debut=debut, date_fin=fin,
         )
 

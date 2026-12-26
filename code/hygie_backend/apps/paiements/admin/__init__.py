@@ -2,13 +2,15 @@ from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
 
-from apps.paiements.models import Paiement, Remboursement, Tarif
+from apps.paiements.models import Paiement, PaiementAbonnement, Remboursement, Tarif
 from apps.paiements.services import paiements as service_paiements
+from apps.paiements.services import paiements_abonnement as service_paiements_abonnement
 from apps.reservations.services.exceptions import ErreurMetier
 
 
 @admin.register(Tarif)
 class TarifAdmin(admin.ModelAdmin):
+    """Catalogue libre (options, suppléments), sans effet sur les montants (26/12/2026)."""
     list_display = ('nom', 'prix', 'actif')
     list_filter = ('actif',)
     search_fields = ('nom',)
@@ -19,7 +21,11 @@ class TarifAdmin(admin.ModelAdmin):
 
 
 class PaiementAdminForm(forms.ModelForm):
-    """Applique au back-office les mêmes règles que l'API (services/paiements.py)."""
+    """
+    Applique au back-office les mêmes règles que l'API (services/paiements.py). La page de
+    saisie est une seule transaction : la réservation est verrouillée dès la vérification, et
+    l'enregistrement (save_model) ne peut donc plus échouer sur le plafond.
+    """
 
     class Meta:
         model = Paiement
@@ -31,7 +37,7 @@ class PaiementAdminForm(forms.ModelForm):
             return donnees
         try:
             service_paiements.verifier_paiement(
-                reservation=donnees['reservation'],
+                reservation=service_paiements.reservation_verrouillee(donnees['reservation']),
                 montant=donnees['montant'],
                 date_paiement=donnees.get('date_paiement'),
             )
@@ -82,6 +88,72 @@ class RemboursementAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class PaiementAbonnementAdminForm(forms.ModelForm):
+    """
+    Paiement d'un mois d'abonnement : la date indique le mois réglé (n'importe quel jour de ce
+    mois d'abonnement). Mêmes règles que l'API (services/paiements_abonnement.py).
+    """
+    date_periode = forms.DateField(
+        label='Mois réglé', help_text="Un jour quelconque du mois d'abonnement payé.",
+    )
+
+    class Meta:
+        model = PaiementAbonnement
+        fields = ['abonnement', 'montant', 'mode_paiement', 'date_paiement']
+
+    def clean(self):
+        donnees = super().clean()
+        if self.errors:
+            return donnees
+        try:
+            service_paiements_abonnement.verifier_paiement_abonnement(
+                abonnement=service_paiements_abonnement.abonnement_verrouille(donnees['abonnement']),
+                date_periode=donnees['date_periode'],
+                montant=donnees['montant'],
+                date_paiement=donnees.get('date_paiement'),
+            )
+        except ErreurMetier as erreur:
+            raise ValidationError({erreur.champ: erreur.message} if erreur.champ else erreur.message)
+        return donnees
+
+
+@admin.register(PaiementAbonnement)
+class PaiementAbonnementAdmin(admin.ModelAdmin):
+    """
+    Saisie du paiement d'un mois d'abonnement (forfait mensuel, décision du 26/12/2026).
+    L'enregistrement passe par le service, qui confirme les lavages compris de ce mois (PA4).
+    Ni modifiable ni supprimable : historique financier.
+    """
+    form = PaiementAbonnementAdminForm
+    list_display = (
+        'id_paiement_abonnement', 'abonnement', 'debut_periode', 'montant', 'mode_paiement',
+        'date_paiement',
+    )
+    list_filter = ('mode_paiement',)
+    search_fields = ('abonnement__client__utilisateur__username',)
+    date_hierarchy = 'date_paiement'
+    list_select_related = ('abonnement__client__utilisateur', 'abonnement__formule',
+                           'abonnement__type_vehicule')
+
+    def save_model(self, request, obj, form, change):
+        enregistre = service_paiements_abonnement.enregistrer_paiement_abonnement(
+            abonnement=obj.abonnement,
+            date_periode=form.cleaned_data['date_periode'],
+            montant=obj.montant,
+            mode_paiement=obj.mode_paiement,
+            date_paiement=obj.date_paiement,
+        )
+        obj.pk = enregistre.pk
+        obj.debut_periode = enregistre.debut_periode
+        obj.date_paiement = enregistre.date_paiement
 
     def has_change_permission(self, request, obj=None):
         return False

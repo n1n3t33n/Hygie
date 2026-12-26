@@ -39,7 +39,7 @@ def _avec_relations(queryset):
     # Le détail de la réservation (client, lieu, véhicule) est chargé ici : pas de N+1.
     return queryset.select_related(
         'tournee', 'reservation__client__utilisateur', 'reservation__zone',
-        'reservation__vehicule',
+        'reservation__type_vehicule', 'reservation__vehicule__type_vehicule',
     ).prefetch_related('agents')
 
 

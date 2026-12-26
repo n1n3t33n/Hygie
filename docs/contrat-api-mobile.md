@@ -1,6 +1,6 @@
 # Contrat d'API : applications mobiles Client et Agent
 
-État au 24 décembre 2026 (Réf. 71 du backlog). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
+État au 26 décembre 2026 (Réf. 71 du backlog ; prix selon le type de véhicule et forfait mensuel ajoutés le 26/12). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
 
 ## Règles communes
 
@@ -14,7 +14,8 @@
 | Rôle | lu dans le jeton d'accès, claim `role` : `client`, `agent`, `chef_equipe` ou `administrateur` |
 | Identifiant | claim `user_id` ; c'est aussi l'identifiant du profil Client ou Agent |
 | Erreurs | 400 : `{"<champ>": ["message"]}` ; 401 : non connecté ; 403 : rôle non autorisé ; 404 : objet inexistant ou non visible ; 405 : méthode non proposée ; 409 : `{"detail": "message"}`, action refusée par l'état de l'objet |
-| Listes | réservations, paiements, tournées, missions, avis, signalements, notifications : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
+| Listes | réservations, paiements, paiements d'abonnement, tournées, missions, avis, signalements, notifications : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, types de véhicule, formules d'abonnement, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
+| Montants | chaînes décimales en FCFA (`"5000.00"`) ; aucun prix n'est écrit dans l'application : ils viennent tous de l'API |
 | Limitation | production : 30 requêtes/min sans connexion, 600/h une fois connecté (429 au-delà) |
 | Fuseau | dates au format `AAAA-MM-JJ`, jour local Africa/Abidjan |
 
@@ -30,12 +31,15 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
 | Mot de passe oublié (étape 1) | `POST /api/comptes/mot-de-passe-oublie/` (`email`, sans connexion) : toujours 202 avec le même message, que l'adresse existe ou non ; un code à 6 chiffres, valable 15 minutes, est envoyé par e-mail (3 codes par heure et par compte au plus) | Disponible |
 | Mot de passe oublié (étape 2) | `POST /api/comptes/mot-de-passe-oublie/confirmer/` (`email`, `code`, `nouveau_mot_de_passe`) : 200 et toutes les sessions sont fermées ; 400 « Code invalide ou expiré. » pour toute cause d'échec (5 essais par code) ; 400 sur `nouveau_mot_de_passe` si la politique n'est pas respectée ; 429 au-delà de 5 appels par minute | Disponible |
-| Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) | Disponible |
-| Mes abonnements | `/api/reservations/abonnements/` (souscription ; fin via `PATCH date_fin`) | Disponible |
-| Tarifs | `GET /api/paiements/tarifs/` (public, tarifs actifs) | Disponible |
-| Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `vehicule` et `abonnement` facultatifs). Lieu du lavage : `zone`, `repere` (obligatoire), `latitude` et `longitude` (ensemble ou aucune) ; sans lieu envoyé, le dernier lieu mémorisé du profil est repris. `point_eau_disponible` confirme le point d'eau du lieu (RG1). `memoriser_lieu` (défaut `true`) enregistre ce lieu sur le profil pour pré-remplir la prochaine réservation. Le lieu est figé : modifier son profil ne déplace pas une réservation existante | Disponible |
+| Types de véhicule et prix | `GET /api/reservations/types-vehicule/` (public) : types proposés (actifs et tarifés), `nom` et `prix` d'un lavage ; gérés par l'Administrateur dans le back-office | Disponible |
+| Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) ; `type_vehicule` = identifiant d'un type proposé, la réponse donne aussi `type_vehicule_nom` (affiché même si le type a été désactivé depuis) | Disponible |
+| Formules d'abonnement | `GET /api/reservations/formules-abonnement/` (public) : `nom`, `description`, `lavages_par_mois`, `remise` (en %) et `prix_par_type` (prix mensuel pour chaque type proposé = lavages × prix du type × (1 − remise), arrondi au franc) | Disponible |
+| Mes abonnements | `/api/reservations/abonnements/` : souscription avec `formule`, `type_vehicule`, `date_debut`, `date_fin` (facultative) ; la réponse fige `lavages_par_mois`, `remise` et `prix_mensuel` (un changement de prix ne touche pas un abonnement souscrit) ; fin via `PATCH date_fin`. Mois en cours : `GET …/{id}/mois/?date=AAAA-MM-JJ` (défaut aujourd'hui) donne `debut`, `fin`, `lavages_compris`, `lavages_utilises`, `lavages_restants`, `prix_mensuel`, `montant_paye`, `reste_a_payer`, `paye`. Les mois se comptent à partir de `date_debut` | Disponible |
+| Tarifs | `GET /api/paiements/tarifs/` (public) : catalogue libre (options, suppléments), sans effet sur les montants | Disponible |
+| Réserver | `POST /api/reservations/reservations/` (`date_reservation` au plus tôt demain, `creneau` `matin` ou `soir`, `type_vehicule` obligatoire sans véhicule enregistré, sinon c'est celui du `vehicule` ; `vehicule` et `abonnement` facultatifs). La réponse donne `montant` (prix du type au moment de la réservation, figé), `montant_paye` et `reste_a_payer`. Avec un `abonnement` (même type de véhicule obligatoire) : dans la limite des lavages du mois, `montant` vaut 0 et la réservation est confirmée dès que le mois d'abonnement a reçu un paiement ; au-delà, le lavage est facturé au prix normal. Lieu du lavage : `zone`, `repere` (obligatoire), `latitude` et `longitude` (ensemble ou aucune) ; sans lieu envoyé, le dernier lieu mémorisé du profil est repris. `point_eau_disponible` confirme le point d'eau du lieu (RG1). `memoriser_lieu` (défaut `true`) enregistre ce lieu sur le profil pour pré-remplir la prochaine réservation. Le lieu est figé : modifier son profil ne déplace pas une réservation existante | Disponible |
 | Mes réservations | `GET /api/reservations/reservations/` ; annuler : `POST …/{id}/annuler/` (jusqu'à la veille) | Disponible |
-| Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur ; chaque paiement expose `montant_rembourse` |
+| Mes paiements | `GET /api/paiements/paiements/` (`?reservation=<id>`) | Lecture ; le paiement est saisi par l'Administrateur (acompte libre, le total ne dépasse jamais le `montant` de la réservation ; le premier paiement la confirme) ; chaque paiement expose `montant_rembourse` |
+| Paiements de mes abonnements | `GET /api/paiements/paiements-abonnement/` (`?abonnement=<id>`) : `abonnement`, `debut_periode` (premier jour du mois réglé), `montant`, `mode_paiement`, `date_paiement` | Lecture ; saisi par l'Administrateur, total d'un mois plafonné au `prix_mensuel` |
 | Mes remboursements | `GET /api/paiements/remboursements/` (`?paiement=<id>`, `?reservation=<id>`), `GET /api/paiements/remboursements/<id>/` | Lecture seule ; remboursement fait à la main par Hygie (hors application) et enregistré par l'Administrateur : à afficher dans l'écran Paiements du Client |
 | Suivi du lavage | `GET /api/missions/missions/` : statut `planifiee`, `en_cours`, `terminee` et URL des photos avant et après (JPEG réduit à 1600 px ; en ligne, lien signé valable 1 h : ne pas l'enregistrer, relire la mission pour en obtenir un neuf) | Disponible |
 | Donner un avis | `POST /api/evaluations/avis/` (`mission`, `note` de 1 à 5, `commentaire`), mission terminée, un seul par mission | Disponible |

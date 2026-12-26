@@ -4,13 +4,16 @@ Règles de gestion de l'entité Vehicule (cas d'utilisation « Ajouter un véhic
 Décisions appliquées (validées le 18/10/2026) :
   V1 — immatriculation normalisée (espaces supprimés, majuscules, sans regex de format) et
        unique par client ;
-  V2 — suppression refusée si le véhicule a des réservations.
+  V2 — suppression refusée si le véhicule a des réservations ;
+  TV4 (26/12/2026) — le type est choisi parmi les types proposés (services/types_vehicule.py) ;
+       un véhicule garde son type si celui-ci est désactivé plus tard.
 """
 from django.db import IntegrityError, transaction
 from django.db.models import ProtectedError
 
 from apps.reservations.models import Vehicule
 
+from . import types_vehicule as regles_types
 from .exceptions import ErreurMetier
 
 LONGUEUR_MAX_IMMATRICULATION = Vehicule._meta.get_field('immatriculation').max_length
@@ -70,6 +73,7 @@ def creer_vehicule(*, client, immatriculation, type_vehicule):
     """P1 message 6 : create(immatriculation, typeVehicule, idClient)."""
     immatriculation = valider_immatriculation(immatriculation)
     _verifier_unicite(client, immatriculation)
+    type_vehicule = regles_types.verifier_type_propose(type_vehicule)
     try:
         # Savepoint : une collision concurrente (deux requêtes simultanées) est rattrapée
         # ici, et la transaction englobante reste utilisable.
@@ -92,8 +96,8 @@ def modifier_vehicule(vehicule, *, immatriculation=None, type_vehicule=None):
             _verifier_unicite(vehicule.client, immatriculation, exclure_pk=vehicule.pk)
             vehicule.immatriculation = immatriculation
             champs.append('immatriculation')
-    if type_vehicule is not None and type_vehicule != vehicule.type_vehicule:
-        vehicule.type_vehicule = type_vehicule
+    if type_vehicule is not None and type_vehicule.pk != vehicule.type_vehicule_id:
+        vehicule.type_vehicule = regles_types.verifier_type_propose(type_vehicule)
         champs.append('type_vehicule')
     if champs:
         try:

@@ -16,9 +16,9 @@ class _VehiculeBaseView:
         # drf-spectacular génère le schéma Swagger sans utilisateur réel.
         if getattr(self, 'swagger_fake_view', False):
             return Vehicule.objects.none()
-        return service_vehicules.vehicules_accessibles(self.request.user).order_by(
-            'immatriculation', 'id_vehicule'
-        )
+        return service_vehicules.vehicules_accessibles(self.request.user).select_related(
+            'type_vehicule',
+        ).order_by('immatriculation', 'id_vehicule')
 
 
 class VehiculeListCreateView(_VehiculeBaseView, generics.ListCreateAPIView):

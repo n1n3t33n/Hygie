@@ -2,15 +2,7 @@ from django.db import models
 
 from apps.comptes.models import Client
 
-
-class TypeVehicule(models.TextChoices):
-    """
-    Types de véhicules pris en charge (07 UML, diagramme de classes v2).
-    """
-    CITADINE = 'citadine', 'Citadine'
-    BERLINE = 'berline', 'Berline'
-    SUV_4X4 = 'suv_4x4', 'SUV / 4x4'
-    UTILITAIRE = 'utilitaire', 'Utilitaire'
+from .type_vehicule import TypeVehicule
 
 
 class Vehicule(models.Model):
@@ -20,7 +12,13 @@ class Vehicule(models.Model):
     """
     id_vehicule = models.BigAutoField(primary_key=True)
     immatriculation = models.CharField(max_length=20)
-    type_vehicule = models.CharField(max_length=20, choices=TypeVehicule.choices)
+    # Décision du 26/12/2026 : le type vient de la table administrable TypeVehicule (plus de
+    # liste en dur). PROTECT : un type utilisé se désactive, il ne s'efface pas.
+    type_vehicule = models.ForeignKey(
+        TypeVehicule,
+        on_delete=models.PROTECT,
+        related_name='vehicules',
+    )
     client = models.ForeignKey(
         Client,
         on_delete=models.CASCADE,  # un véhicule n'a pas de sens sans son propriétaire — à confirmer
@@ -42,4 +40,4 @@ class Vehicule(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.immatriculation} ({self.get_type_vehicule_display()})"
+        return f"{self.immatriculation} ({self.type_vehicule})"

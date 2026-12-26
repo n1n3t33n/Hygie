@@ -12,6 +12,6 @@ def reservations_a_planifier(date):
         Reservation.objects.filter(
             statut=StatutReservation.CONFIRMEE, date_reservation=date, mission__isnull=True,
         )
-        .select_related('client__utilisateur', 'zone', 'vehicule')
+        .select_related('client__utilisateur', 'zone', 'type_vehicule', 'vehicule__type_vehicule')
         .order_by('zone__nom', 'creneau', 'id_reservation')
     )
