@@ -17,19 +17,28 @@
     <mxCell id="cls_zone" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Zone&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idZone : BigInt {PK}&lt;br&gt;- nom : String&lt;br&gt;- typeZone : String {compound_ferme, quartier_ouvert}" vertex="1">
       <mxGeometry height="94" width="300" x="-520" y="600" as="geometry" />
     </mxCell>
-    <mxCell id="cls_vehicule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Vehicule&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idVehicule : BigInt {PK}&lt;br&gt;- immatriculation : String {unique par client}&lt;br&gt;- typeVehicule : String {citadine, berline, suv_4x4, utilitaire}" vertex="1">
-      <mxGeometry height="94" width="300" x="-520" y="1200" as="geometry" />
+    <mxCell id="cls_vehicule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Vehicule&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idVehicule : BigInt {PK}&lt;br&gt;- immatriculation : String {unique par client}" vertex="1">
+      <mxGeometry height="76" width="300" x="-520" y="1200" as="geometry" />
     </mxCell>
-    <mxCell id="cls_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Abonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idAbonnement : BigInt {PK}&lt;br&gt;- frequence : String {hebdomadaire, bimensuelle, mensuelle}&lt;br&gt;- dateDebut : Date&lt;br&gt;- dateFin : Date [0..1]&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ modifierDateFin()" vertex="1">
-      <mxGeometry height="140" width="300" x="-520" y="1800" as="geometry" />
+    <mxCell id="cls_type_vehicule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;TypeVehicule&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idTypeVehicule : BigInt {PK}&lt;br&gt;- nom : String {unique}&lt;br&gt;- prix : Decimal(10,2) [0..1] {&amp;gt; 0}&lt;br&gt;- actif : Boolean&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ estPropose() : Boolean {actif et prix}" vertex="1">
+      <mxGeometry height="140" width="300" x="0" y="1800" as="geometry" />
     </mxCell>
-    <mxCell id="cls_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Reservation&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idReservation : BigInt {PK}&lt;br&gt;- dateReservation : Date {≥ demain}&lt;br&gt;- creneau : Creneau «enum» (RG3)&lt;br&gt;- statut : StatutReservation «enum»&lt;br&gt;- motifAnnulation : MotifAnnulation [0..1]&lt;br&gt;- repere : String (lieu figé)&lt;br&gt;- latitude : Decimal [0..1]&lt;br&gt;- longitude : Decimal [0..1]&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ annuler() {RG4}&lt;br&gt;+ confirmer()&lt;br&gt;+ terminer()&lt;br&gt;+ expirer()" vertex="1">
-      <mxGeometry height="266" width="300" x="520" y="1200" as="geometry" />
+    <mxCell id="cls_formule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;FormuleAbonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idFormule : BigInt {PK}&lt;br&gt;- nom : String {unique}&lt;br&gt;- description : String&lt;br&gt;- lavagesParMois : Integer {≥ 1}&lt;br&gt;- remise : Decimal(5,2) {0 ≤ r &amp;lt; 100}&lt;br&gt;- actif : Boolean&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ prixMensuel(type) : Decimal" vertex="1">
+      <mxGeometry height="176" width="300" x="-1040" y="1800" as="geometry" />
+    </mxCell>
+    <mxCell id="cls_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Abonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idAbonnement : BigInt {PK}&lt;br&gt;- lavagesParMois : Integer {figé}&lt;br&gt;- remise : Decimal(5,2) {figée}&lt;br&gt;- prixMensuel : Decimal(10,2) {figé}&lt;br&gt;- dateDebut : Date&lt;br&gt;- dateFin : Date [0..1]&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ souscrire()&lt;br&gt;+ modifierDateFin()&lt;br&gt;+ etatDuMois(date)" vertex="1">
+      <mxGeometry height="212" width="300" x="-520" y="1800" as="geometry" />
+    </mxCell>
+    <mxCell id="cls_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;PaiementAbonnement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiementAbonnement : BigInt {PK}&lt;br&gt;- debutPeriode : Date&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- modePaiement : ModePaiement «enum»&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ prix mensuel}" vertex="1">
+      <mxGeometry height="158" width="300" x="-520" y="2400" as="geometry" />
+    </mxCell>
+    <mxCell id="cls_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Reservation&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idReservation : BigInt {PK}&lt;br&gt;- dateReservation : Date {≥ demain}&lt;br&gt;- creneau : Creneau «enum» (RG3)&lt;br&gt;- statut : StatutReservation «enum»&lt;br&gt;- motifAnnulation : MotifAnnulation [0..1]&lt;br&gt;- montant : Decimal(10,2) {figé}&lt;br&gt;- repere : String (lieu figé)&lt;br&gt;- latitude : Decimal [0..1]&lt;br&gt;- longitude : Decimal [0..1]&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ annuler() {RG4}&lt;br&gt;+ confirmer()&lt;br&gt;+ terminer()&lt;br&gt;+ expirer()" vertex="1">
+      <mxGeometry height="284" width="300" x="520" y="1200" as="geometry" />
     </mxCell>
     <mxCell id="cls_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Tarif&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idTarif : BigInt {PK}&lt;br&gt;- nom : String&lt;br&gt;- description : String&lt;br&gt;- prix : Decimal(10,2)&lt;br&gt;- actif : Boolean" vertex="1">
       <mxGeometry height="130" width="300" x="2080" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="cls_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Paiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- modePaiement : ModePaiement «enum»&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {confirme la réservation}" vertex="1">
+    <mxCell id="cls_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Paiement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idPaiement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- modePaiement : ModePaiement «enum»&lt;br&gt;- datePaiement : TimestampTZ&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ reste à payer, confirme}" vertex="1">
       <mxGeometry height="140" width="300" x="1040" y="1200" as="geometry" />
     </mxCell>
     <mxCell id="cls_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;spacingRight=6;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;text-align:center;font-weight:bold;&quot;&gt;Remboursement&lt;/div&gt;&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;- idRemboursement : BigInt {PK}&lt;br&gt;- montant : Decimal(10,2) {&amp;gt; 0}&lt;br&gt;- mode : ModePaiement «enum»&lt;br&gt;- dateRemboursement : TimestampTZ&lt;br&gt;- motif : String&lt;hr size=&quot;1&quot; style=&quot;margin:3px 0;&quot;&gt;+ enregistrer() {≤ montant payé}" vertex="1">
@@ -330,7 +339,72 @@
         <mxPoint as="offset" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="note_legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;Diagramme de classes v4 (25/12/2026), conforme au code.&lt;/b&gt;&lt;br&gt;&quot;-&quot; = privé, &quot;+&quot; = public. Les énumérations (à droite) sont référencées par leur nom dans les attributs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Profils&lt;/b&gt; : Client, Agent et Administrateur sont des profils d&#x27;un Utilisateur (composition : le profil disparaît avec le compte).&lt;br&gt;&lt;b&gt;Tarif&lt;/b&gt; : catalogue indépendant, sans lien avec Paiement (décision du 07/09/2026).&lt;br&gt;&lt;b&gt;Lieu&lt;/b&gt; : figé sur la Reservation ; celui du Client est le dernier lieu mémorisé.&lt;br&gt;&lt;b&gt;Mission&lt;/b&gt; : état déduit de demarreeLe et termineeLe (voir le diagramme d&#x27;états).&lt;br&gt;&lt;b&gt;Méthodes&lt;/b&gt; : elles correspondent aux services métier du backend (dossiers services/), pas à des méthodes des modèles Django." vertex="1">
+    <mxCell id="assoc_type_vehicule_v" edge="1" parent="1" source="cls_type_vehicule" target="cls_vehicule" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="type">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_type_vehicule_v_lblA" connectable="0" parent="assoc_type_vehicule_v" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_type_vehicule_v_lblB" connectable="0" parent="assoc_type_vehicule_v" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_type_resa" edge="1" parent="1" source="cls_type_vehicule" target="cls_reservation" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="type lavé">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_type_resa_lblA" connectable="0" parent="assoc_type_resa" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_type_resa_lblB" connectable="0" parent="assoc_type_resa" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_type_abo" edge="1" parent="1" source="cls_type_vehicule" target="cls_abonnement" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="type">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_type_abo_lblA" connectable="0" parent="assoc_type_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_type_abo_lblB" connectable="0" parent="assoc_type_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_formule_abo" edge="1" parent="1" source="cls_formule" target="cls_abonnement" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="formule">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_formule_abo_lblA" connectable="0" parent="assoc_formule_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_formule_abo_lblB" connectable="0" parent="assoc_formule_abo" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_abo_paiement" edge="1" parent="1" source="cls_abonnement" target="cls_paiement_abo" style="html=1;endArrow=none;startArrow=none;fontSize=10;" value="mois réglés">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="assoc_abo_paiement_lblA" connectable="0" parent="assoc_abo_paiement" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1" vertex="1">
+      <mxGeometry relative="1" x="-0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="assoc_abo_paiement_lblB" connectable="0" parent="assoc_abo_paiement" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="0..*" vertex="1">
+      <mxGeometry relative="1" x="0.8" as="geometry">
+        <mxPoint as="offset" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="note_legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;Diagramme de classes v5 (26/12/2026), conforme au code.&lt;/b&gt;&lt;br&gt;&quot;-&quot; = privé, &quot;+&quot; = public. Les énumérations (à droite) sont référencées par leur nom dans les attributs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Profils&lt;/b&gt; : Client, Agent et Administrateur sont des profils d&#x27;un Utilisateur (composition : le profil disparaît avec le compte).&lt;br&gt;&lt;b&gt;Prix&lt;/b&gt; : TypeVehicule donne le prix d&#x27;un lavage, figé sur la Reservation ; l&#x27;Abonnement fige le forfait de sa FormuleAbonnement (lavages × prix du type × (1 − remise)). Tarif reste un catalogue libre.&lt;br&gt;&lt;b&gt;Lieu&lt;/b&gt; : figé sur la Reservation ; celui du Client est le dernier lieu mémorisé.&lt;br&gt;&lt;b&gt;Mission&lt;/b&gt; : état déduit de demarreeLe et termineeLe (voir le diagramme d&#x27;états).&lt;br&gt;&lt;b&gt;Méthodes&lt;/b&gt; : elles correspondent aux services métier du backend (dossiers services/), pas à des méthodes des modèles Django." vertex="1">
       <mxGeometry height="260" width="760" x="1560" y="2400" as="geometry" />
     </mxCell>
   </root>

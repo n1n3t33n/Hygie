@@ -1,4 +1,4 @@
-<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1072" math="0" shadow="0">
+<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1737" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
@@ -8,160 +8,288 @@
     <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«contrôle»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;: API Hygie (services)&lt;/div&gt;' vertex="1">
       <mxGeometry height="50" width="170" x="270" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Abonnement&lt;/u&gt;" vertex="1">
+    <mxCell id="formule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: FormuleAbonnement&lt;/u&gt;" vertex="1">
       <mxGeometry height="50" width="170" x="500" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Reservation&lt;/u&gt;" vertex="1">
+    <mxCell id="abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Abonnement&lt;/u&gt;" vertex="1">
       <mxGeometry height="50" width="170" x="730" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: PaiementAbonnement&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="960" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Reservation&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="1190" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Administrateur&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="1420" y="40" as="geometry" />
     </mxCell>
     <mxCell id="vie_client" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="90" as="sourcePoint" />
-        <mxPoint x="125" y="1032" as="targetPoint" />
+        <mxPoint x="125" y="1697" as="targetPoint" />
       </mxGeometry>
     </mxCell>
     <mxCell id="vie_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="90" as="sourcePoint" />
-        <mxPoint x="355" y="1032" as="targetPoint" />
+        <mxPoint x="355" y="1697" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_formule" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="585" y="90" as="sourcePoint" />
+        <mxPoint x="585" y="1697" as="targetPoint" />
       </mxGeometry>
     </mxCell>
     <mxCell id="vie_abonnement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="585" y="90" as="sourcePoint" />
-        <mxPoint x="585" y="1032" as="targetPoint" />
+        <mxPoint x="815" y="90" as="sourcePoint" />
+        <mxPoint x="815" y="1697" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_paiement_abo" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1045" y="90" as="sourcePoint" />
+        <mxPoint x="1045" y="1697" as="targetPoint" />
       </mxGeometry>
     </mxCell>
     <mxCell id="vie_reservation" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="815" y="90" as="sourcePoint" />
-        <mxPoint x="815" y="1032" as="targetPoint" />
+        <mxPoint x="1275" y="90" as="sourcePoint" />
+        <mxPoint x="1275" y="1697" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="1: POST /api/reservations/abonnements/ (fréquence, dateDébut, dateFin?)">
+    <mxCell id="vie_admin" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1505" y="90" as="sourcePoint" />
+        <mxPoint x="1505" y="1697" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="1: GET /api/reservations/formules-abonnement/ (public)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="130" as="sourcePoint" />
         <mxPoint x="355" y="130" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="2: dateDébut ≥ aujourd'hui ; dateFin ≥ dateDébut">
+    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="2: formules : lavages par mois, remise, prix mensuel par type proposé">
       <mxGeometry relative="1" as="geometry">
-        <Array as="points">
-          <mxPoint x="415" y="170" />
-          <mxPoint x="415" y="194" />
-        </Array>
         <mxPoint x="355" y="170" as="sourcePoint" />
-        <mxPoint x="355" y="194" as="targetPoint" />
+        <mxPoint x="125" y="170" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="g_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[aucun chevauchement avec ses autres abonnements, bornes incluses (A2)]" vertex="1">
-      <mxGeometry height="16" width="850" x="50" y="228" as="geometry" />
-    </mxCell>
-    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="3: create(client, fréquence, dateDébut, dateFin)">
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="3: POST /api/reservations/abonnements/ (formule, type_vehicule, dateDébut, dateFin?)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="272" as="sourcePoint" />
-        <mxPoint x="585" y="272" as="targetPoint" />
+        <mxPoint x="125" y="210" as="sourcePoint" />
+        <mxPoint x="355" y="210" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_5" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="4: 201 abonnement créé">
-      <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="312" as="sourcePoint" />
-        <mxPoint x="125" y="312" as="targetPoint" />
-      </mxGeometry>
-    </mxCell>
-    <mxCell id="g_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[période qui chevauche]" vertex="1">
-      <mxGeometry height="16" width="850" x="50" y="342" as="geometry" />
-    </mxCell>
-    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="5: refus : chevauche un autre abonnement du client (A2)">
-      <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="386" as="sourcePoint" />
-        <mxPoint x="125" y="386" as="targetPoint" />
-      </mxGeometry>
-    </mxCell>
-    <mxCell id="f_8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
-      <mxGeometry height="208" width="900" x="20" y="214" as="geometry" />
-    </mxCell>
-    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
-      <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="338" as="sourcePoint" />
-        <mxPoint x="920" y="338" as="targetPoint" />
-      </mxGeometry>
-    </mxCell>
-    <mxCell id="e_10" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="6: POST /api/reservations/reservations/ (date, créneau, abonnement)">
-      <mxGeometry relative="1" as="geometry">
-        <mxPoint x="125" y="446" as="sourcePoint" />
-        <mxPoint x="355" y="446" as="targetPoint" />
-      </mxGeometry>
-    </mxCell>
-    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="7: A3 : date comprise dans la période de l'abonnement, puis règles de P2">
+    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="4: dateDébut ≥ aujourd'hui ; dateFin ≥ dateDébut ; formule active ; type proposé">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="415" y="486" />
-          <mxPoint x="415" y="510" />
+          <mxPoint x="415" y="250" />
+          <mxPoint x="415" y="274" />
         </Array>
-        <mxPoint x="355" y="486" as="sourcePoint" />
-        <mxPoint x="355" y="510" as="targetPoint" />
+        <mxPoint x="355" y="250" as="sourcePoint" />
+        <mxPoint x="355" y="274" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="8: create(statut = en_attente, abonnement)">
+    <mxCell id="g_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[aucun chevauchement avec ses autres abonnements, bornes incluses (A2)]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="308" as="geometry" />
+    </mxCell>
+    <mxCell id="e_6" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="5: lire lavages par mois et remise">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="540" as="sourcePoint" />
-        <mxPoint x="815" y="540" as="targetPoint" />
+        <mxPoint x="355" y="352" as="sourcePoint" />
+        <mxPoint x="585" y="352" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="9: 201 réservation en attente">
+    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="6: create(lavages, remise, prix_mensuel = lavages × prix du type × (1 − remise), figés)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="580" as="sourcePoint" />
-        <mxPoint x="125" y="580" as="targetPoint" />
+        <mxPoint x="355" y="392" as="sourcePoint" />
+        <mxPoint x="815" y="392" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="10: PATCH /api/reservations/abonnements/{id}/ (dateFin plus tôt)">
+    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="7: 201 abonnement souscrit">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="125" y="620" as="sourcePoint" />
-        <mxPoint x="355" y="620" as="targetPoint" />
+        <mxPoint x="355" y="432" as="sourcePoint" />
+        <mxPoint x="125" y="432" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="g_15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[aucune réservation au-delà, ou accord explicite du client]" vertex="1">
-      <mxGeometry height="16" width="850" x="50" y="664" as="geometry" />
+    <mxCell id="g_9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[période qui chevauche]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="462" as="geometry" />
     </mxCell>
-    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="11: annuler les réservations au-delà de la nouvelle fin">
+    <mxCell id="e_10" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="8: refus : chevauche un autre abonnement du client (A2)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="708" as="sourcePoint" />
-        <mxPoint x="815" y="708" as="targetPoint" />
+        <mxPoint x="355" y="506" as="sourcePoint" />
+        <mxPoint x="125" y="506" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="12: dateFin = nouvelle date">
+    <mxCell id="f_11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="248" width="1590" x="20" y="294" as="geometry" />
+    </mxCell>
+    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="748" as="sourcePoint" />
-        <mxPoint x="585" y="748" as="targetPoint" />
+        <mxPoint x="20" y="458" as="sourcePoint" />
+        <mxPoint x="1610" y="458" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="13: 200 abonnement raccourci">
+    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="9: POST /api/paiements/paiements-abonnement/ (abonnement, date du mois, montant, mode)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="788" as="sourcePoint" />
-        <mxPoint x="125" y="788" as="targetPoint" />
+        <mxPoint x="1505" y="566" as="sourcePoint" />
+        <mxPoint x="355" y="566" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="g_19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[réservations au-delà et pas d'accord]" vertex="1">
-      <mxGeometry height="16" width="850" x="50" y="818" as="geometry" />
-    </mxCell>
-    <mxCell id="e_20" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="14: 409 confirmation requise (liste des réservations concernées)">
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="10: verrouiller client puis abonnement ; mois = période contenant la date (M1)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="355" y="862" as="sourcePoint" />
-        <mxPoint x="125" y="862" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="606" />
+          <mxPoint x="415" y="630" />
+        </Array>
+        <mxPoint x="355" y="606" as="sourcePoint" />
+        <mxPoint x="355" y="630" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="f_21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
-      <mxGeometry height="248" width="900" x="20" y="650" as="geometry" />
-    </mxCell>
-    <mxCell id="e_22" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="11: PA : total du mois ≤ prix_mensuel ; date non future">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="814" as="sourcePoint" />
-        <mxPoint x="920" y="814" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="660" />
+          <mxPoint x="415" y="684" />
+        </Array>
+        <mxPoint x="355" y="660" as="sourcePoint" />
+        <mxPoint x="355" y="684" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="note_23" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : A1, seul dateFin est modifiable ; un abonnement n'est jamais supprimé, on le termine en renseignant dateFin. Une réservation liée à un abonnement suit le même cycle de vie que les autres (en attente → confirmée → terminée)." vertex="1">
-      <mxGeometry height="80" width="860" x="40" y="922" as="geometry" />
+    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="12: create(debut_periode, montant, mode)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="714" as="sourcePoint" />
+        <mxPoint x="1045" y="714" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="13: premier paiement du mois : confirmer les lavages compris en attente">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="754" as="sourcePoint" />
+        <mxPoint x="1275" y="754" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="14: 201 paiement enregistré (réservations confirmées)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="794" as="sourcePoint" />
+        <mxPoint x="1505" y="794" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="15: POST /api/reservations/reservations/ (date, créneau, abonnement)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="125" y="834" as="sourcePoint" />
+        <mxPoint x="355" y="834" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="16: A3 : date dans la période ; même type de véhicule ; puis règles de P2">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="415" y="874" />
+          <mxPoint x="415" y="898" />
+        </Array>
+        <mxPoint x="355" y="874" as="sourcePoint" />
+        <mxPoint x="355" y="898" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="g_21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[il reste des lavages compris dans ce mois (M2)]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="932" as="geometry" />
+    </mxCell>
+    <mxCell id="e_22" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="17: create(montant = 0 ; confirmee si le mois est payé, sinon en_attente)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="976" as="sourcePoint" />
+        <mxPoint x="1275" y="976" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_23" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="18: 201 lavage compris dans l'abonnement">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1016" as="sourcePoint" />
+        <mxPoint x="125" y="1016" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="g_24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[quota du mois atteint]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="1046" as="geometry" />
+    </mxCell>
+    <mxCell id="e_25" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="19: create(montant = prix du type, en_attente)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1090" as="sourcePoint" />
+        <mxPoint x="1275" y="1090" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_26" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="20: 201 lavage facturé au prix normal">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1130" as="sourcePoint" />
+        <mxPoint x="125" y="1130" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f_27" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="248" width="1590" x="20" y="918" as="geometry" />
+    </mxCell>
+    <mxCell id="e_28" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="20" y="1042" as="sourcePoint" />
+        <mxPoint x="1610" y="1042" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_29" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="21: GET /api/reservations/abonnements/{id}/mois/?date=">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="125" y="1190" as="sourcePoint" />
+        <mxPoint x="355" y="1190" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_30" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="22: lavages compris, utilisés, restants ; prix mensuel, payé, reste à payer">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1230" as="sourcePoint" />
+        <mxPoint x="125" y="1230" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_31" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="23: PATCH /api/reservations/abonnements/{id}/ (dateFin plus tôt)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="125" y="1270" as="sourcePoint" />
+        <mxPoint x="355" y="1270" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="g_32" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[aucune réservation au-delà, ou accord explicite du client]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="1314" as="geometry" />
+    </mxCell>
+    <mxCell id="e_33" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="24: annuler les réservations au-delà de la nouvelle fin">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1358" as="sourcePoint" />
+        <mxPoint x="1275" y="1358" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_34" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="25: dateFin = nouvelle date">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1398" as="sourcePoint" />
+        <mxPoint x="815" y="1398" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_35" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="26: 200 abonnement raccourci">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1438" as="sourcePoint" />
+        <mxPoint x="125" y="1438" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="g_36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[réservations au-delà et pas d'accord]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="1468" as="geometry" />
+    </mxCell>
+    <mxCell id="e_37" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="27: 409 confirmation requise (liste des réservations concernées)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1512" as="sourcePoint" />
+        <mxPoint x="125" y="1512" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="f_38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="248" width="1590" x="20" y="1300" as="geometry" />
+    </mxCell>
+    <mxCell id="e_39" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="20" y="1464" as="sourcePoint" />
+        <mxPoint x="1610" y="1464" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="note_40" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v5, 26/12/2026&lt;/b&gt; : l'abonnement est un forfait mensuel ; ses valeurs sont figées à la souscription (un changement de formule ou de prix ne le touche pas). Les mois se comptent à partir de dateDébut. Dans le quota du mois, un lavage coûte 0 ; au-delà, prix normal du type. A1 : seul dateFin est modifiable ; un abonnement n'est jamais supprimé." vertex="1">
+      <mxGeometry height="95" width="1550" x="40" y="1572" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>

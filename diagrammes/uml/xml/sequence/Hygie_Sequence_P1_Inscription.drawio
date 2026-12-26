@@ -114,13 +114,13 @@
         <mxPoint x="125" y="526" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="9: POST /api/reservations/vehicules/ (immatriculation, type)">
+    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="9: POST /api/reservations/vehicules/ (immatriculation, type_vehicule)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="566" as="sourcePoint" />
         <mxPoint x="355" y="566" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="10: normaliser l'immatriculation, refuser un doublon chez ce client">
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="10: normaliser l'immatriculation, refuser un doublon ; type proposé (actif et tarifé, TV4)">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
           <mxPoint x="415" y="606" />
@@ -130,7 +130,7 @@
         <mxPoint x="355" y="630" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="11: create(client, immatriculation, type)">
+    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="11: create(client, immatriculation, type_vehicule)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="660" as="sourcePoint" />
         <mxPoint x="1045" y="660" as="targetPoint" />
@@ -142,7 +142,7 @@
         <mxPoint x="125" y="700" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="note_17" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : un compte = un Utilisateur (identifiants, e-mail unique sans tenir compte de la casse) + un profil Client, créés dans la même transaction. RG1 : pointEauDisponible est saisi à l'inscription et revérifié à chaque réservation (P2). Prévu avant le mobile : connexion par téléphone ou e-mail." vertex="1">
+    <mxCell id="note_17" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : un compte = un Utilisateur (identifiants, e-mail unique sans tenir compte de la casse) + un profil Client, créés dans la même transaction. RG1 : pointEauDisponible est saisi à l'inscription et revérifié à chaque réservation (P2). Le type du véhicule vient de la table TypeVehicule gérée dans le back-office (26/12/2026). Prévu avant le mobile : connexion par téléphone ou e-mail." vertex="1">
       <mxGeometry height="80" width="1090" x="40" y="740" as="geometry" />
     </mxCell>
   </root>
