@@ -1,201 +1,230 @@
-<mxGraphModel dx="1928" dy="1253" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="1300" math="0" shadow="0">
+<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1230" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="chef" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«acteur»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Agent [role=chef_equipe]&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="200" x="40" y="40" as="geometry" />
+    <mxCell id="chef" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Agent [chef_equipe]&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="40" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«contrôle»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;: Système&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="320" y="40" as="geometry" />
+    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«contrôle»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;: API Hygie (services)&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="270" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_tournee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Tournee&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="580" y="40" as="geometry" />
+    <mxCell id="tournee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Tournee&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="500" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_mission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Mission&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="820" y="40" as="geometry" />
+    <mxCell id="mission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Mission&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="730" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="laveur" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«acteur»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Agent [role=agent_laveur]&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="200" x="1060" y="40" as="geometry" />
+    <mxCell id="reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Reservation&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="960" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="msg_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: creerTournee(dateTournee)">
+    <mxCell id="notif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Notification&lt;/u&gt; (+ push FCM)" vertex="1">
+      <mxGeometry height="50" width="170" x="1190" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="laveur" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Agent [agent_laveur]&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="1420" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="vie_chef" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="140" y="130" as="sourcePoint" />
-        <mxPoint x="400" y="130" as="targetPoint" />
+        <mxPoint x="125" y="90" as="sourcePoint" />
+        <mxPoint x="125" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: create(dateTournee, idAgentCreateur)">
+    <mxCell id="vie_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="180" as="sourcePoint" />
-        <mxPoint x="660" y="180" as="targetPoint" />
+        <mxPoint x="355" y="90" as="sourcePoint" />
+        <mxPoint x="355" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_3" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: idTournee">
+    <mxCell id="vie_tournee" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="660" y="230" as="sourcePoint" />
-        <mxPoint x="400" y="230" as="targetPoint" />
+        <mxPoint x="585" y="90" as="sourcePoint" />
+        <mxPoint x="585" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_4" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: tournée créée">
+    <mxCell id="vie_mission" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="280" as="sourcePoint" />
-        <mxPoint x="140" y="280" as="targetPoint" />
+        <mxPoint x="815" y="90" as="sourcePoint" />
+        <mxPoint x="815" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_5" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: affecterAgent(tourneeId, agentId, missionIds[])  {sync ET : réservations groupées + payées}">
+    <mxCell id="vie_reservation" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="140" y="340" as="sourcePoint" />
-        <mxPoint x="400" y="340" as="targetPoint" />
+        <mxPoint x="1045" y="90" as="sourcePoint" />
+        <mxPoint x="1045" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_6" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: create(idReservation, idTournee)  — pour chaque réservation confirmée+payée">
+    <mxCell id="vie_notif" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="390" as="sourcePoint" />
-        <mxPoint x="900" y="390" as="targetPoint" />
+        <mxPoint x="1275" y="90" as="sourcePoint" />
+        <mxPoint x="1275" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_7" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: idMission">
+    <mxCell id="vie_laveur" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="440" as="sourcePoint" />
-        <mxPoint x="400" y="440" as="targetPoint" />
+        <mxPoint x="1505" y="90" as="sourcePoint" />
+        <mxPoint x="1505" y="1190" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_8" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: tournée planifiée">
+    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: POST /api/missions/tournees/ (dateTournée)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="490" as="sourcePoint" />
-        <mxPoint x="140" y="490" as="targetPoint" />
+        <mxPoint x="125" y="130" as="sourcePoint" />
+        <mxPoint x="355" y="130" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_9" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: consulterPlanning()">
+    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: M1 : un chef d'équipe, date ≥ aujourd'hui">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1160" y="550" as="sourcePoint" />
-        <mxPoint x="400" y="550" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="170" />
+          <mxPoint x="415" y="194" />
+        </Array>
+        <mxPoint x="355" y="170" as="sourcePoint" />
+        <mxPoint x="355" y="194" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_10" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: liste des missions du jour">
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: create(dateTournée, créateur = chef)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="600" as="sourcePoint" />
-        <mxPoint x="1160" y="600" as="targetPoint" />
+        <mxPoint x="355" y="224" as="sourcePoint" />
+        <mxPoint x="585" y="224" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: demarrerMission(missionId, photoAvant)">
+    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: GET réservations à planifier (confirmées, sans mission, même date)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1160" y="660" as="sourcePoint" />
-        <mxPoint x="400" y="660" as="targetPoint" />
+        <mxPoint x="125" y="264" as="sourcePoint" />
+        <mxPoint x="355" y="264" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: demarrer()">
+    <mxCell id="e_5" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: POST /api/missions/missions/ (tournée, réservation, agents[])">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="710" as="sourcePoint" />
-        <mxPoint x="900" y="710" as="targetPoint" />
+        <mxPoint x="125" y="304" as="sourcePoint" />
+        <mxPoint x="355" y="304" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="frame_13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;" value="alt" vertex="1">
-      <mxGeometry height="155" width="1240" x="20" y="745" as="geometry" />
+    <mxCell id="g_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[chef de la tournée (RG8), réservation confirmée de la même date, ≥ 1 agent libre sur ce créneau]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="348" as="geometry" />
     </mxCell>
-    <mxCell id="guard_14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[photoAvant fournie (RG2)]" vertex="1">
-      <mxGeometry height="16" width="1200" x="50" y="761" as="geometry" />
-    </mxCell>
-    <mxCell id="div_15" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: create(tournée, réservation) + affectations (REALISE)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="830" as="sourcePoint" />
-        <mxPoint x="1260" y="830" as="targetPoint" />
+        <mxPoint x="355" y="374" as="sourcePoint" />
+        <mxPoint x="815" y="374" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="guard_16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[photo avant manquante (RG2)]" vertex="1">
-      <mxGeometry height="16" width="1220" x="30" y="834" as="geometry" />
-    </mxCell>
-    <mxCell id="msg_17" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: demarreeLe = maintenant">
+    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: mission_planifiee → Client et agents affectés">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="770" as="sourcePoint" />
-        <mxPoint x="400" y="770" as="targetPoint" />
+        <mxPoint x="355" y="414" as="sourcePoint" />
+        <mxPoint x="1275" y="414" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: confirmation démarrage">
+    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: 201 mission planifiée">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="805" as="sourcePoint" />
-        <mxPoint x="1160" y="805" as="targetPoint" />
+        <mxPoint x="355" y="454" as="sourcePoint" />
+        <mxPoint x="125" y="454" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_19" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: rejet (photo avant obligatoire)">
+    <mxCell id="g_10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[règle non respectée]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="484" as="geometry" />
+    </mxCell>
+    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: refus : réservation déjà planifiée, agent occupé, aucun agent">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="860" as="sourcePoint" />
-        <mxPoint x="1160" y="860" as="targetPoint" />
+        <mxPoint x="355" y="510" as="sourcePoint" />
+        <mxPoint x="125" y="510" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="16: terminerMission(missionId, photoApres)">
+    <mxCell id="f_12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="212" width="1590" x="20" y="334" as="geometry" />
+    </mxCell>
+    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1160" y="950" as="sourcePoint" />
-        <mxPoint x="400" y="950" as="targetPoint" />
+        <mxPoint x="20" y="480" as="sourcePoint" />
+        <mxPoint x="1610" y="480" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_21" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="17: terminer()">
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: POST /api/missions/missions/{id}/demarrer/ (photoAvant)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="1000" as="sourcePoint" />
-        <mxPoint x="900" y="1000" as="targetPoint" />
+        <mxPoint x="1505" y="570" as="sourcePoint" />
+        <mxPoint x="355" y="570" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="frame_22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;" value="alt" vertex="1">
-      <mxGeometry height="155" width="1240" x="20" y="1035" as="geometry" />
+    <mxCell id="g_15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[agent affecté ou chef, photo fournie ≤ 10 Mo (RG2), à partir du jour de la réservation (RG7)]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="614" as="geometry" />
     </mxCell>
-    <mxCell id="guard_23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[demarreeLe ≠ null et photoApres fournie (RG2/RG7)]" vertex="1">
-      <mxGeometry height="16" width="1200" x="50" y="1051" as="geometry" />
-    </mxCell>
-    <mxCell id="div_24" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: réduire la photo (JPEG ≤ 1600 px) et la stocker">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="1120" as="sourcePoint" />
-        <mxPoint x="1260" y="1120" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="640" />
+          <mxPoint x="415" y="664" />
+        </Array>
+        <mxPoint x="355" y="640" as="sourcePoint" />
+        <mxPoint x="355" y="664" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="guard_25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[précondition non remplie (RG7)]" vertex="1">
-      <mxGeometry height="16" width="1220" x="30" y="1124" as="geometry" />
-    </mxCell>
-    <mxCell id="msg_26" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="18: termineeLe = maintenant">
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: demarreeLe = maintenant">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="1060" as="sourcePoint" />
-        <mxPoint x="400" y="1060" as="targetPoint" />
+        <mxPoint x="355" y="694" as="sourcePoint" />
+        <mxPoint x="815" y="694" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_27" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="19: confirmation fin de mission  → déclenche P6">
+    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: mission_demarree → Client">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="1095" as="sourcePoint" />
-        <mxPoint x="1160" y="1095" as="targetPoint" />
+        <mxPoint x="355" y="734" as="sourcePoint" />
+        <mxPoint x="1275" y="734" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_28" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="20: rejet (mission non démarrée ou photo manquante)">
+    <mxCell id="e_19" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: 200 mission démarrée">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="1150" as="sourcePoint" />
-        <mxPoint x="1160" y="1150" as="targetPoint" />
+        <mxPoint x="355" y="774" as="sourcePoint" />
+        <mxPoint x="1505" y="774" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_chef" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="g_20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[précondition non remplie]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="804" as="geometry" />
+    </mxCell>
+    <mxCell id="e_21" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: refus : photo manquante ou &gt; 10 Mo, trop tôt, déjà démarrée">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="140" y="90" as="sourcePoint" />
-        <mxPoint x="140" y="1240" as="targetPoint" />
+        <mxPoint x="355" y="830" as="sourcePoint" />
+        <mxPoint x="1505" y="830" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="f_22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="266" width="1590" x="20" y="600" as="geometry" />
+    </mxCell>
+    <mxCell id="e_23" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="400" y="90" as="sourcePoint" />
-        <mxPoint x="400" y="1240" as="targetPoint" />
+        <mxPoint x="20" y="800" as="sourcePoint" />
+        <mxPoint x="1610" y="800" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_tournee" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_24" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="16: POST /api/missions/missions/{id}/terminer/ (photoApres)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="660" y="90" as="sourcePoint" />
-        <mxPoint x="660" y="1240" as="targetPoint" />
+        <mxPoint x="1505" y="890" as="sourcePoint" />
+        <mxPoint x="355" y="890" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_mission" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_25" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="17: termineeLe = maintenant (photo réduite)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="90" as="sourcePoint" />
-        <mxPoint x="900" y="1240" as="targetPoint" />
+        <mxPoint x="355" y="930" as="sourcePoint" />
+        <mxPoint x="815" y="930" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_laveur" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_26" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="18: terminer() → statut = terminee">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1160" y="90" as="sourcePoint" />
-        <mxPoint x="1160" y="1240" as="targetPoint" />
+        <mxPoint x="355" y="970" as="sourcePoint" />
+        <mxPoint x="1045" y="970" as="targetPoint" />
       </mxGeometry>
+    </mxCell>
+    <mxCell id="e_27" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="19: mission_terminee → Client (peut noter, P6)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1010" as="sourcePoint" />
+        <mxPoint x="1275" y="1010" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_28" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="20: 200 mission terminée">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="1050" as="sourcePoint" />
+        <mxPoint x="1505" y="1050" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="note_29" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : le chef d'équipe peut changer les agents tant que la mission n'a pas démarré (seuls les nouveaux agents sont prévenus). Les notifications partent après validation de la transaction : un push qui échoue n'annule jamais l'action." vertex="1">
+      <mxGeometry height="70" width="1550" x="40" y="1090" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>

@@ -4,7 +4,7 @@ Plateforme numérique de gestion d'un service de lavage automobile mobile destin
 
 **Statut : développement actif du backend.** L'analyse et la modélisation (MERISE + UML) sont terminées. Le backend Django est actuellementc onstruit application par application.
 
-Dernière mise à jour du README : dimanche 18 octobre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
+Dernière mise à jour du README : vendredi 25 décembre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
 
 ---
 
@@ -281,6 +281,8 @@ diagrammes/
 
 Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P7).
 
+Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes). Les images PNG et SVG ci-dessous datent de la version précédente et seront réexportées depuis draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
+
 ### 8.1 Diagramme de cas d'utilisation
 
 ![Diagramme de cas d'utilisation](diagrammes/uml/svg/cas%20d'utilisation/Hygie%20Cas%20d'utilisation.drawio.svg)
@@ -521,6 +523,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-25 | Diagrammes conformes au code | MCD, MLD, MCT, classes, états, séquences P1 à P7, cas d'utilisation, activité, communication, composants, paquets et déploiement mis à jour ; MPD en SQL généré depuis les migrations |
 | 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
 | 2026-12-24 | Photos et e-mails | Photos réduites à l'envoi ; stockage au choix : disque ou compatible S3 (Supabase Storage) ; configuration Brevo documentée |
 | 2026-12-22 | Mot de passe oublié | Par e-mail (code à 6 chiffres, 15 minutes, 5 essais, limitation des appels) et par l'administrateur (mot de passe temporaire) ; réglages d'e-mail |

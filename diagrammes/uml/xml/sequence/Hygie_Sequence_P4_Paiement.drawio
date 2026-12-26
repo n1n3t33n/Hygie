@@ -1,130 +1,215 @@
-<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1080" pageHeight="930" math="0" shadow="0">
+<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1106" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«acteur»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Client&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="40" y="40" as="geometry" />
+    <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Administrateur&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="40" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«contrôle»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;: Système&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="300" y="40" as="geometry" />
+    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«contrôle»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;: API Hygie (services)&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="270" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Reservation&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="560" y="40" as="geometry" />
+    <mxCell id="reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Reservation&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="500" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Paiement&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="820" y="40" as="geometry" />
+    <mxCell id="paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Paiement&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="730" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="msg_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: payer(reservationId, montantAcompte, modePaiement)">
+    <mxCell id="remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Remboursement&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="960" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="notif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Notification&lt;/u&gt; (+ push FCM)" vertex="1">
+      <mxGeometry height="50" width="170" x="1190" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Client&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="1420" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="vie_admin" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="130" as="sourcePoint" />
-        <mxPoint x="380" y="130" as="targetPoint" />
+        <mxPoint x="125" y="90" as="sourcePoint" />
+        <mxPoint x="125" y="1066" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: vérifier modePaiement ∈ {wave, orange_money, mtn_money} (RG10)">
+    <mxCell id="vie_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="90" as="sourcePoint" />
+        <mxPoint x="355" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_reservation" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="585" y="90" as="sourcePoint" />
+        <mxPoint x="585" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_paiement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="815" y="90" as="sourcePoint" />
+        <mxPoint x="815" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_remboursement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1045" y="90" as="sourcePoint" />
+        <mxPoint x="1045" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_notif" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1275" y="90" as="sourcePoint" />
+        <mxPoint x="1275" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="vie_client" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1505" y="90" as="sourcePoint" />
+        <mxPoint x="1505" y="1066" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: GET /api/paiements/tarifs/ (tarifs actifs)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="1505" y="130" as="sourcePoint" />
+        <mxPoint x="355" y="130" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: montant à prévoir ; le client paie hors application (espèces, mobile money)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="170" as="sourcePoint" />
+        <mxPoint x="1505" y="170" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: POST /api/paiements/paiements/ (réservation, montant, mode, date?)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="125" y="210" as="sourcePoint" />
+        <mxPoint x="355" y="210" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: P1 montant &gt; 0, date non future ; verrouiller la réservation">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="450" y="180" />
-          <mxPoint x="450" y="204" />
+          <mxPoint x="415" y="250" />
+          <mxPoint x="415" y="274" />
         </Array>
-        <mxPoint x="380" y="180" as="sourcePoint" />
-        <mxPoint x="380" y="204" as="targetPoint" />
+        <mxPoint x="355" y="250" as="sourcePoint" />
+        <mxPoint x="355" y="274" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="frame_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;" value="alt" vertex="1">
-      <mxGeometry height="245" width="1040" x="20" y="230" as="geometry" />
+    <mxCell id="g_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[réservation en attente et confirmable jusqu'au jour du lavage]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="308" as="geometry" />
     </mxCell>
-    <mxCell id="guard_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[mode de paiement valide (RG10)]" vertex="1">
-      <mxGeometry height="16" width="1000" x="50" y="246" as="geometry" />
-    </mxCell>
-    <mxCell id="div_5" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+    <mxCell id="e_6" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: create(montant, mode, date)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="410" as="sourcePoint" />
-        <mxPoint x="1060" y="410" as="targetPoint" />
+        <mxPoint x="355" y="334" as="sourcePoint" />
+        <mxPoint x="815" y="334" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="guard_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[mode de paiement non supporté (RG10)]" vertex="1">
-      <mxGeometry height="16" width="1020" x="30" y="414" as="geometry" />
-    </mxCell>
-    <mxCell id="msg_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: create(montant=acompte, modePaiement, reservationId)">
+    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: confirmer() → statut = confirmee (P4)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="260" as="sourcePoint" />
-        <mxPoint x="900" y="260" as="targetPoint" />
+        <mxPoint x="355" y="374" as="sourcePoint" />
+        <mxPoint x="585" y="374" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_8" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: idPaiement">
+    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: reservation_confirmee → Client">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="300" as="sourcePoint" />
-        <mxPoint x="380" y="300" as="targetPoint" />
+        <mxPoint x="355" y="414" as="sourcePoint" />
+        <mxPoint x="1275" y="414" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_9" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: statut = confirmee">
+    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: 201 paiement enregistré, réservation confirmée">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="340" as="sourcePoint" />
-        <mxPoint x="640" y="340" as="targetPoint" />
+        <mxPoint x="355" y="454" as="sourcePoint" />
+        <mxPoint x="125" y="454" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_10" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: acompte reçu, réservation confirmée">
+    <mxCell id="g_10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[réservation confirmée ou terminée]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="484" as="geometry" />
+    </mxCell>
+    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: create(...) — paiements multiples : acompte puis solde (P2)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="380" as="sourcePoint" />
-        <mxPoint x="120" y="380" as="targetPoint" />
+        <mxPoint x="355" y="510" as="sourcePoint" />
+        <mxPoint x="815" y="510" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_11" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: rejet (mode de paiement non supporté)">
+    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: 201 paiement enregistré">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="440" as="sourcePoint" />
-        <mxPoint x="120" y="440" as="targetPoint" />
+        <mxPoint x="355" y="550" as="sourcePoint" />
+        <mxPoint x="125" y="550" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: payer(reservationId, montantSolde, modePaiement)  — après mission terminée">
+    <mxCell id="g_13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[réservation annulée, ou en attente après la date]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="580" as="geometry" />
+    </mxCell>
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: refus : aucun paiement sur une réservation annulée (P3)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="550" as="sourcePoint" />
-        <mxPoint x="380" y="550" as="targetPoint" />
+        <mxPoint x="355" y="606" as="sourcePoint" />
+        <mxPoint x="125" y="606" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: create(montant=solde, modePaiement, reservationId)  — 2e paiement">
+    <mxCell id="f_15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="348" width="1590" x="20" y="294" as="geometry" />
+    </mxCell>
+    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="600" as="sourcePoint" />
-        <mxPoint x="900" y="600" as="targetPoint" />
+        <mxPoint x="20" y="480" as="sourcePoint" />
+        <mxPoint x="1610" y="480" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_14" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: idPaiement">
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="650" as="sourcePoint" />
-        <mxPoint x="380" y="650" as="targetPoint" />
+        <mxPoint x="20" y="576" as="sourcePoint" />
+        <mxPoint x="1610" y="576" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_15" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: solde réglé">
+    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: POST /api/paiements/remboursements/ (paiement, montant, motif, date?)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="700" as="sourcePoint" />
-        <mxPoint x="120" y="700" as="targetPoint" />
+        <mxPoint x="125" y="666" as="sourcePoint" />
+        <mxPoint x="355" y="666" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="note_16" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="Multiplicité Reservation &quot;1&quot; — &quot;0..*&quot; Paiement (décision v2) : illustrée ici par les deux instances de Paiement (acompte + solde) pour une même réservation." vertex="1">
-      <mxGeometry height="80" width="560" x="40" y="770" as="geometry" />
-    </mxCell>
-    <mxCell id="lifeline_client" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: verrouiller le paiement ; motif obligatoire ; date non future">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="90" as="sourcePoint" />
-        <mxPoint x="120" y="870" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="706" />
+          <mxPoint x="415" y="730" />
+        </Array>
+        <mxPoint x="355" y="706" as="sourcePoint" />
+        <mxPoint x="355" y="730" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="g_20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[somme des remboursements ≤ montant du paiement (R1)]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="764" as="geometry" />
+    </mxCell>
+    <mxCell id="e_21" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: create(montant, motif, date)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="90" as="sourcePoint" />
-        <mxPoint x="380" y="870" as="targetPoint" />
+        <mxPoint x="355" y="790" as="sourcePoint" />
+        <mxPoint x="1045" y="790" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_reservation" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_22" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: 201 remboursement enregistré (statut de la réservation inchangé, R3)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="640" y="90" as="sourcePoint" />
-        <mxPoint x="640" y="870" as="targetPoint" />
+        <mxPoint x="355" y="830" as="sourcePoint" />
+        <mxPoint x="125" y="830" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_paiement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="g_23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[dépassement]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="860" as="geometry" />
+    </mxCell>
+    <mxCell id="e_24" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="16: refus : dépasse le montant remboursable restant (R1)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="900" y="90" as="sourcePoint" />
-        <mxPoint x="900" y="870" as="targetPoint" />
+        <mxPoint x="355" y="886" as="sourcePoint" />
+        <mxPoint x="125" y="886" as="targetPoint" />
       </mxGeometry>
+    </mxCell>
+    <mxCell id="f_25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="172" width="1590" x="20" y="750" as="geometry" />
+    </mxCell>
+    <mxCell id="e_26" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="20" y="856" as="sourcePoint" />
+        <mxPoint x="1610" y="856" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="note_27" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : aucun paiement en ligne. Hygie encaisse hors application et l'Administrateur habilité enregistre chaque paiement et chaque remboursement fait à la main. Un remboursement n'est ni modifiable ni supprimable (R4). Prévu : moyens de paiement réglables dans le back-office." vertex="1">
+      <mxGeometry height="90" width="1550" x="40" y="946" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>

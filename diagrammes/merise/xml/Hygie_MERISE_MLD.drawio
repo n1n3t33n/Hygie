@@ -1,330 +1,528 @@
-<mxGraphModel dx="3113" dy="2413" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1300" math="0" shadow="0">
+<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2300" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="t_zone" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="73" width="230" x="-60" y="-60" as="geometry" />
+    <mxCell id="t_utilisateur" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="191" width="230" x="450" y="450" as="geometry" />
     </mxCell>
-    <mxCell id="t_zone_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ZONE" vertex="1">
-      <mxGeometry height="22" width="230" x="-60" y="-60" as="geometry" />
+    <mxCell id="t_utilisateur_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="UTILISATEUR" vertex="1">
+      <mxGeometry height="22" width="230" x="450" y="450" as="geometry" />
     </mxCell>
-    <mxCell id="t_zone_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_zone (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="-38" as="geometry" />
+    <mxCell id="t_utilisateur_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="472" as="geometry" />
     </mxCell>
-    <mxCell id="t_zone_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom_zone" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="-23" as="geometry" />
+    <mxCell id="t_utilisateur_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="username (unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="487" as="geometry" />
     </mxCell>
-    <mxCell id="t_zone_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_zone" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="-8" as="geometry" />
+    <mxCell id="t_utilisateur_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="email (unique, casse ignorée)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="502" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="password (haché)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="517" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="first_name" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="532" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="last_name" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="547" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="is_active" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="562" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="is_staff" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="577" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row8" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="is_superuser" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="592" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row9" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_joined" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="607" as="geometry" />
+    </mxCell>
+    <mxCell id="t_utilisateur_row10" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="last_login" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="622" as="geometry" />
     </mxCell>
     <mxCell id="t_client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="148" width="230" x="-60" y="60" as="geometry" />
+      <mxGeometry height="131" width="230" x="0" y="450" as="geometry" />
     </mxCell>
     <mxCell id="t_client_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="CLIENT" vertex="1">
-      <mxGeometry height="22" width="230" x="-60" y="60" as="geometry" />
+      <mxGeometry height="22" width="230" x="0" y="450" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_client (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="82" as="geometry" />
+    <mxCell id="t_client_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 #utilisateur_id (PK, FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="472" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="97" as="geometry" />
+    <mxCell id="t_client_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="telephone" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="487" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="prénom" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="112" as="geometry" />
+    <mxCell id="t_client_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="point_eau_disponible" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="502" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="téléphone" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="127" as="geometry" />
+    <mxCell id="t_client_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="repere" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="517" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_inscription" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="142" as="geometry" />
+    <mxCell id="t_client_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="latitude" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="532" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_compte" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="157" as="geometry" />
+    <mxCell id="t_client_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="longitude" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="547" as="geometry" />
     </mxCell>
-    <mxCell id="t_client_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="point_eau_disponible" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="172" as="geometry" />
-    </mxCell>
-    <mxCell id="t_client_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_zone (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="187" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="118" width="230" x="280" y="60" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="VEHICULE" vertex="1">
-      <mxGeometry height="22" width="230" x="280" y="60" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_vehicule (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="82" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_vehicule" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="97" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="marque" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="112" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="modele" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="127" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="immatriculation" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="142" as="geometry" />
-    </mxCell>
-    <mxCell id="t_vehicule_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_client (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="157" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="118" width="230" x="-60" y="380" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ABONNEMENT" vertex="1">
-      <mxGeometry height="22" width="230" x="-60" y="380" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_abonnement (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="402" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_debut" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="417" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="frequence" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="432" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant_hebdo" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="447" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_abonnement" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="462" as="geometry" />
-    </mxCell>
-    <mxCell id="t_abonnement_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_client (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="477" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="148" width="230" x="280" y="300" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="RESERVATION" vertex="1">
-      <mxGeometry height="22" width="230" x="280" y="300" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_reservation (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="322" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_reservation" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="337" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="creneau_debut" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="352" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="creneau_fin" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="367" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_reservation" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="382" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_formule" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="397" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_vehicule (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="412" as="geometry" />
-    </mxCell>
-    <mxCell id="t_reservation_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_abonnement (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="427" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="118" width="230" x="620" y="300" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PAIEMENT" vertex="1">
-      <mxGeometry height="22" width="230" x="620" y="300" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_paiement (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="322" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="337" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_paiement" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="352" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode_paiement" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="367" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_paiement" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="382" as="geometry" />
-    </mxCell>
-    <mxCell id="t_paiement_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_reservation (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="397" as="geometry" />
+    <mxCell id="t_client_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#zone_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="562" as="geometry" />
     </mxCell>
     <mxCell id="t_agent" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="133" width="230" x="-60" y="700" as="geometry" />
+      <mxGeometry height="71" width="230" x="1800" y="900" as="geometry" />
     </mxCell>
     <mxCell id="t_agent_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="AGENT" vertex="1">
-      <mxGeometry height="22" width="230" x="-60" y="700" as="geometry" />
+      <mxGeometry height="22" width="230" x="1800" y="900" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_agent (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="722" as="geometry" />
+    <mxCell id="t_agent_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 #utilisateur_id (PK, FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="922" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="737" as="geometry" />
+    <mxCell id="t_agent_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="telephone" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="937" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="prénom" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="752" as="geometry" />
+    <mxCell id="t_agent_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="role" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="952" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="téléphone" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="767" as="geometry" />
+    <mxCell id="t_administrateur" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="41" width="230" x="1350" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="role" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="782" as="geometry" />
+    <mxCell id="t_administrateur_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ADMINISTRATEUR" vertex="1">
+      <mxGeometry height="22" width="230" x="1350" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_embauche" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="797" as="geometry" />
+    <mxCell id="t_administrateur_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 #utilisateur_id (PK, FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="22" as="geometry" />
     </mxCell>
-    <mxCell id="t_agent_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut" vertex="1">
-      <mxGeometry height="15" width="230" x="-60" y="812" as="geometry" />
+    <mxCell id="t_zone" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="71" width="230" x="-450" y="450" as="geometry" />
+    </mxCell>
+    <mxCell id="t_zone_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ZONE" vertex="1">
+      <mxGeometry height="22" width="230" x="-450" y="450" as="geometry" />
+    </mxCell>
+    <mxCell id="t_zone_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_zone (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="472" as="geometry" />
+    </mxCell>
+    <mxCell id="t_zone_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="487" as="geometry" />
+    </mxCell>
+    <mxCell id="t_zone_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_zone" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="502" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="101" width="230" x="-450" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="VEHICULE" vertex="1">
+      <mxGeometry height="22" width="230" x="-450" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_vehicule (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="922" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="immatriculation" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="937" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_vehicule" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="952" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#client_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="967" as="geometry" />
+    </mxCell>
+    <mxCell id="t_vehicule_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="unique (client_id, immatriculation)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="982" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="101" width="230" x="-450" y="1350" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ABONNEMENT" vertex="1">
+      <mxGeometry height="22" width="230" x="-450" y="1350" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_abonnement (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="1372" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="frequence" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="1387" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_debut" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="1402" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_fin" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="1417" as="geometry" />
+    </mxCell>
+    <mxCell id="t_abonnement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#client_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="-450" y="1432" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="206" width="230" x="450" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="RESERVATION" vertex="1">
+      <mxGeometry height="22" width="230" x="450" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_reservation (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="922" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_reservation" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="937" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="creneau" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="952" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="967" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="motif_annulation" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="982" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="repere" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="997" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="latitude" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1012" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="longitude" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1027" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row8" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#client_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1042" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row9" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#zone_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1057" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row10" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#vehicule_id (FK, null)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1072" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row11" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#abonnement_id (FK, null)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1087" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="101" width="230" x="1800" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="TARIF" vertex="1">
+      <mxGeometry height="22" width="230" x="1800" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_tarif (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="22" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="nom" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="37" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="description" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="52" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="prix" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="67" as="geometry" />
+    </mxCell>
+    <mxCell id="t_tarif_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="actif" vertex="1">
+      <mxGeometry height="15" width="230" x="1800" y="82" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="101" width="230" x="900" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="PAIEMENT" vertex="1">
+      <mxGeometry height="22" width="230" x="900" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_paiement (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="922" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="937" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode_paiement" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="952" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_paiement" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="967" as="geometry" />
+    </mxCell>
+    <mxCell id="t_paiement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#reservation_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="982" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="146" width="230" x="1350" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="REMBOURSEMENT" vertex="1">
+      <mxGeometry height="22" width="230" x="1350" y="900" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_remboursement (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="922" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="montant" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="937" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="mode" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="952" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_remboursement" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="967" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="motif" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="982" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="cree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="997" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#paiement_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1012" as="geometry" />
+    </mxCell>
+    <mxCell id="t_remboursement_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#enregistre_par_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1027" as="geometry" />
     </mxCell>
     <mxCell id="t_tournee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="103" width="230" x="280" y="700" as="geometry" />
+      <mxGeometry height="71" width="230" x="1350" y="1350" as="geometry" />
     </mxCell>
     <mxCell id="t_tournee_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="TOURNEE" vertex="1">
-      <mxGeometry height="22" width="230" x="280" y="700" as="geometry" />
+      <mxGeometry height="22" width="230" x="1350" y="1350" as="geometry" />
     </mxCell>
     <mxCell id="t_tournee_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_tournee (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="722" as="geometry" />
+      <mxGeometry height="15" width="230" x="1350" y="1372" as="geometry" />
     </mxCell>
     <mxCell id="t_tournee_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_tournee" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="737" as="geometry" />
+      <mxGeometry height="15" width="230" x="1350" y="1387" as="geometry" />
     </mxCell>
-    <mxCell id="t_tournee_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="zone_couverte" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="752" as="geometry" />
-    </mxCell>
-    <mxCell id="t_tournee_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_tournee" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="767" as="geometry" />
-    </mxCell>
-    <mxCell id="t_tournee_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_agent (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="782" as="geometry" />
+    <mxCell id="t_tournee_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#createur_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1402" as="geometry" />
     </mxCell>
     <mxCell id="t_mission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="163" width="230" x="620" y="620" as="geometry" />
+      <mxGeometry height="131" width="230" x="450" y="1350" as="geometry" />
     </mxCell>
     <mxCell id="t_mission_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MISSION" vertex="1">
-      <mxGeometry height="22" width="230" x="620" y="620" as="geometry" />
+      <mxGeometry height="22" width="230" x="450" y="1350" as="geometry" />
     </mxCell>
     <mxCell id="t_mission_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_mission (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="642" as="geometry" />
+      <mxGeometry height="15" width="230" x="450" y="1372" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_mission" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="657" as="geometry" />
+    <mxCell id="t_mission_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="demarree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1387" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="heure_debut_reelle" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="672" as="geometry" />
+    <mxCell id="t_mission_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="terminee_le" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1402" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="heure_fin_reelle" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="687" as="geometry" />
+    <mxCell id="t_mission_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="photo_avant" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1417" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_mission" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="702" as="geometry" />
+    <mxCell id="t_mission_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="photo_apres" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1432" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="photo_avant" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="717" as="geometry" />
+    <mxCell id="t_mission_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#reservation_id (FK, unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1447" as="geometry" />
     </mxCell>
-    <mxCell id="t_mission_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="photo_apres" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="732" as="geometry" />
-    </mxCell>
-    <mxCell id="t_mission_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_reservation (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="747" as="geometry" />
-    </mxCell>
-    <mxCell id="t_mission_row8" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_tournee (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="620" y="762" as="geometry" />
+    <mxCell id="t_mission_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#tournee_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1462" as="geometry" />
     </mxCell>
     <mxCell id="t_realise" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="58" width="230" x="280" y="900" as="geometry" />
+      <mxGeometry height="71" width="230" x="1350" y="1650" as="geometry" />
     </mxCell>
     <mxCell id="t_realise_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="REALISE (jonction)" vertex="1">
-      <mxGeometry height="22" width="230" x="280" y="900" as="geometry" />
+      <mxGeometry height="22" width="230" x="1350" y="1650" as="geometry" />
     </mxCell>
-    <mxCell id="t_realise_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_agent (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="922" as="geometry" />
+    <mxCell id="t_realise_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1672" as="geometry" />
     </mxCell>
-    <mxCell id="t_realise_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_mission (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="280" y="937" as="geometry" />
+    <mxCell id="t_realise_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#agent_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1687" as="geometry" />
+    </mxCell>
+    <mxCell id="t_realise_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mission_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="1350" y="1702" as="geometry" />
     </mxCell>
     <mxCell id="t_avis" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="103" width="230" x="900" y="620" as="geometry" />
+      <mxGeometry height="161" width="230" x="0" y="1800" as="geometry" />
     </mxCell>
     <mxCell id="t_avis_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="AVIS" vertex="1">
-      <mxGeometry height="22" width="230" x="900" y="620" as="geometry" />
+      <mxGeometry height="22" width="230" x="0" y="1800" as="geometry" />
     </mxCell>
     <mxCell id="t_avis_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_avis (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="642" as="geometry" />
+      <mxGeometry height="15" width="230" x="0" y="1822" as="geometry" />
     </mxCell>
     <mxCell id="t_avis_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="note" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="657" as="geometry" />
+      <mxGeometry height="15" width="230" x="0" y="1837" as="geometry" />
     </mxCell>
     <mxCell id="t_avis_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="commentaire" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="672" as="geometry" />
+      <mxGeometry height="15" width="230" x="0" y="1852" as="geometry" />
     </mxCell>
-    <mxCell id="t_avis_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_avis" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="687" as="geometry" />
+    <mxCell id="t_avis_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="cree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1867" as="geometry" />
     </mxCell>
-    <mxCell id="t_avis_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_mission (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="702" as="geometry" />
+    <mxCell id="t_avis_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="modifie_le" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1882" as="geometry" />
+    </mxCell>
+    <mxCell id="t_avis_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="masque" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1897" as="geometry" />
+    </mxCell>
+    <mxCell id="t_avis_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="masque_le" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1912" as="geometry" />
+    </mxCell>
+    <mxCell id="t_avis_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="motif_masquage" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1927" as="geometry" />
+    </mxCell>
+    <mxCell id="t_avis_row8" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mission_id (FK, unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="1942" as="geometry" />
     </mxCell>
     <mxCell id="t_signalement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="118" width="230" x="900" y="850" as="geometry" />
+      <mxGeometry height="86" width="230" x="900" y="1800" as="geometry" />
     </mxCell>
     <mxCell id="t_signalement_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="SIGNALEMENT" vertex="1">
-      <mxGeometry height="22" width="230" x="900" y="850" as="geometry" />
+      <mxGeometry height="22" width="230" x="900" y="1800" as="geometry" />
     </mxCell>
     <mxCell id="t_signalement_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id_signalement (PK)" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="872" as="geometry" />
+      <mxGeometry height="15" width="230" x="900" y="1822" as="geometry" />
     </mxCell>
     <mxCell id="t_signalement_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type_signalement" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="887" as="geometry" />
+      <mxGeometry height="15" width="230" x="900" y="1837" as="geometry" />
     </mxCell>
     <mxCell id="t_signalement_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="description" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="902" as="geometry" />
+      <mxGeometry height="15" width="230" x="900" y="1852" as="geometry" />
     </mxCell>
-    <mxCell id="t_signalement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="date_signalement" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="917" as="geometry" />
+    <mxCell id="t_signalement_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#mission_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="1867" as="geometry" />
     </mxCell>
-    <mxCell id="t_signalement_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="statut_traitement" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="932" as="geometry" />
+    <mxCell id="t_code" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="131" width="230" x="450" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="t_signalement_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#id_mission (FK)" vertex="1">
-      <mxGeometry height="15" width="230" x="900" y="947" as="geometry" />
+    <mxCell id="t_code_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="CODE_REINITIALISATION" vertex="1">
+      <mxGeometry height="22" width="230" x="450" y="0" as="geometry" />
     </mxCell>
-    <mxCell id="fk1" edge="1" parent="1" source="t_client" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_zone">
+    <mxCell id="t_code_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="22" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="code_hache" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="37" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="cree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="52" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="expire_le" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="67" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="tentatives" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="82" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="utilise_le" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="97" as="geometry" />
+    </mxCell>
+    <mxCell id="t_code_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#utilisateur_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="112" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="146" width="230" x="0" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="NOTIFICATION" vertex="1">
+      <mxGeometry height="22" width="230" x="0" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="22" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="type" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="37" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="titre" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="52" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="message" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="67" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="donnees (jsonb)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="82" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="cree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="97" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row6" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="lue_le" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="112" as="geometry" />
+    </mxCell>
+    <mxCell id="t_notification_row7" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#destinataire_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="0" y="127" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
+      <mxGeometry height="116" width="230" x="900" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="APPAREIL_NOTIFICATION" vertex="1">
+      <mxGeometry height="22" width="230" x="900" y="0" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row0" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="🔑 id (PK)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="22" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row1" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="jeton (unique)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="37" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row2" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="plateforme" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="52" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row3" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="cree_le" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="67" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row4" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="vu_le" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="82" as="geometry" />
+    </mxCell>
+    <mxCell id="t_appareil_row5" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#utilisateur_id (FK)" vertex="1">
+      <mxGeometry height="15" width="230" x="900" y="97" as="geometry" />
+    </mxCell>
+    <mxCell id="fk1" edge="1" parent="1" source="t_client" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk2" edge="1" parent="1" source="t_vehicule" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_client">
+    <mxCell id="fk2" edge="1" parent="1" source="t_agent" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk3" edge="1" parent="1" source="t_abonnement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_client">
+    <mxCell id="fk3" edge="1" parent="1" source="t_administrateur" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk4" edge="1" parent="1" source="t_reservation" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_vehicule">
+    <mxCell id="fk4" edge="1" parent="1" source="t_code" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk5" edge="1" parent="1" source="t_reservation" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_abonnement">
+    <mxCell id="fk5" edge="1" parent="1" source="t_notification" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk6" edge="1" parent="1" source="t_paiement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_reservation">
+    <mxCell id="fk6" edge="1" parent="1" source="t_appareil" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk7" edge="1" parent="1" source="t_tournee" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_agent">
+    <mxCell id="fk7" edge="1" parent="1" source="t_client" target="t_zone" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk8" edge="1" parent="1" source="t_mission" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_reservation">
+    <mxCell id="fk8" edge="1" parent="1" source="t_vehicule" target="t_client" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk9" edge="1" parent="1" source="t_mission" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_tournee">
+    <mxCell id="fk9" edge="1" parent="1" source="t_abonnement" target="t_client" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk10" edge="1" parent="1" source="t_realise" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_agent">
+    <mxCell id="fk10" edge="1" parent="1" source="t_reservation" target="t_client" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk11" edge="1" parent="1" source="t_realise" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_mission">
+    <mxCell id="fk11" edge="1" parent="1" source="t_reservation" target="t_zone" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk12" edge="1" parent="1" source="t_avis" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_mission">
+    <mxCell id="fk12" edge="1" parent="1" source="t_reservation" target="t_vehicule" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="fk13" edge="1" parent="1" source="t_signalement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" target="t_mission">
+    <mxCell id="fk13" edge="1" parent="1" source="t_reservation" target="t_abonnement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
       <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk14" edge="1" parent="1" source="t_paiement" target="t_reservation" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk15" edge="1" parent="1" source="t_remboursement" target="t_paiement" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk16" edge="1" parent="1" source="t_remboursement" target="t_utilisateur" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk17" edge="1" parent="1" source="t_mission" target="t_reservation" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk18" edge="1" parent="1" source="t_mission" target="t_tournee" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk19" edge="1" parent="1" source="t_tournee" target="t_agent" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk20" edge="1" parent="1" source="t_realise" target="t_agent" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk21" edge="1" parent="1" source="t_realise" target="t_mission" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk22" edge="1" parent="1" source="t_avis" target="t_mission" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="fk23" edge="1" parent="1" source="t_signalement" target="t_mission" style="endArrow=open;endFill=0;html=1;strokeColor=#6c8ebf;rounded=1;" value="">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="note_legende" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;MLD v4 (25/12/2026)&lt;/b&gt;, déduit du MCD v4 et identique aux migrations Django. Script SQL complet : diagrammes/merise/sql/Hygie_MPD.sql.&lt;br&gt;Flèche = clé étrangère (de la table qui la porte vers la table référencée).&lt;br&gt;Contraintes notables : une seule réservation non annulée par client, date et créneau ; motif_annulation seulement si annulée ; latitude et longitude ensemble ; photo_avant exigée si démarrée, photo_apres si terminée ; remboursement de montant positif.&lt;br&gt;Les tables techniques de Django (groupes, permissions, sessions, liste noire des jetons) ne sont pas représentées." vertex="1">
+      <mxGeometry height="220" width="600" x="1700" y="1800" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>

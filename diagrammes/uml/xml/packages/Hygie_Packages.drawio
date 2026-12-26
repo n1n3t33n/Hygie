@@ -1,75 +1,123 @@
-<mxGraphModel dx="1542" dy="1002" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="800" math="0" shadow="0">
+<mxGraphModel dx="3200" dy="2500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1200" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="mobile" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mobile (Flutter)" vertex="1">
-      <mxGeometry height="80" width="220" x="60" y="40" as="geometry" />
+    <mxCell id="mobile" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="mobile (Flutter : client, agent, commun) — prévu" vertex="1">
+      <mxGeometry height="80" width="240" x="40" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="grp_backend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fontStyle=1;fillColor=none;strokeColor=#666666;dashed=1;spacingLeft=8;spacingTop=6;" value="backend (projet Django)" vertex="1">
-      <mxGeometry height="380" width="1080" x="380" y="40" as="geometry" />
-    </mxCell>
-    <mxCell id="comptes" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="comptes (Client, Vehicule, Zone, Agent)" vertex="1">
-      <mxGeometry height="80" width="240" x="420" y="100" as="geometry" />
-    </mxCell>
-    <mxCell id="reservations" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="reservations (Reservation, Abonnement)" vertex="1">
-      <mxGeometry height="80" width="240" x="720" y="100" as="geometry" />
-    </mxCell>
-    <mxCell id="paiements" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="paiements (Paiement)" vertex="1">
-      <mxGeometry height="80" width="200" x="1020" y="100" as="geometry" />
-    </mxCell>
-    <mxCell id="missions" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="missions (Tournee, Mission)" vertex="1">
-      <mxGeometry height="80" width="240" x="570" y="260" as="geometry" />
+    <mxCell id="grp_backend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fontStyle=1;fillColor=none;strokeColor=#666666;dashed=1;spacingLeft=8;spacingTop=6;" value="backend (projet Django) : apps/" vertex="1">
+      <mxGeometry height="760" width="1270" x="360" y="40" as="geometry" />
     </mxCell>
     <mxCell id="evaluations" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="evaluations (Avis, Signalement)" vertex="1">
-      <mxGeometry height="80" width="240" x="870" y="260" as="geometry" />
+      <mxGeometry height="70" width="230" x="720" y="390" as="geometry" />
     </mxCell>
-    <mxCell id="dep_1" edge="1" parent="1" source="mobile" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="grp_backend" value="«use» API REST">
+    <mxCell id="paiements" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="paiements (Tarif, Paiement, Remboursement)" vertex="1">
+      <mxGeometry height="70" width="230" x="1360" y="540" as="geometry" />
+    </mxCell>
+    <mxCell id="missions" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="missions (Tournee, Mission, Realise)" vertex="1">
+      <mxGeometry height="70" width="230" x="1360" y="240" as="geometry" />
+    </mxCell>
+    <mxCell id="reservations" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="reservations (Vehicule, Abonnement, Reservation)" vertex="1">
+      <mxGeometry height="70" width="230" x="400" y="690" as="geometry" />
+    </mxCell>
+    <mxCell id="notifications" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="notifications (Notification, AppareilNotification)" vertex="1">
+      <mxGeometry height="70" width="230" x="400" y="240" as="geometry" />
+    </mxCell>
+    <mxCell id="comptes" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="comptes (Utilisateur, Client, Agent, Administrateur, Zone)" vertex="1">
+      <mxGeometry height="70" width="230" x="1360" y="390" as="geometry" />
+    </mxCell>
+    <mxCell id="pilotage" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="pilotage (statistiques, sans modèle)" vertex="1">
+      <mxGeometry height="70" width="230" x="720" y="90" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_mobile" edge="1" parent="1" source="mobile" target="grp_backend" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«use» API REST">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_2" edge="1" parent="1" source="reservations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="comptes" value="«import» (Vehicule, Client)">
+    <mxCell id="dep_1" edge="1" parent="1" source="reservations" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Client, Zone)">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_3" edge="1" parent="1" source="paiements" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="reservations" value="«import» (Reservation)">
+    <mxCell id="dep_2" edge="1" parent="1" source="reservations" target="notifications" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (notifier)">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_4" edge="1" parent="1" source="missions" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="comptes" value="«import» (Agent)">
+    <mxCell id="dep_3" edge="1" parent="1" source="paiements" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_5" edge="1" parent="1" source="missions" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="reservations" value="«import» (Reservation)">
+    <mxCell id="dep_4" edge="1" parent="1" source="paiements" target="reservations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Reservation, confirmer)">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_6" edge="1" parent="1" source="evaluations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="missions" value="«import» (Mission)">
+    <mxCell id="dep_5" edge="1" parent="1" source="missions" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Agent)">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="grp_zoom" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fontStyle=1;fillColor=none;strokeColor=#666666;dashed=1;spacingLeft=8;spacingTop=6;" value="Zoom sur reservations/ (structure interne — identique pour les 4 autres apps)" vertex="1">
-      <mxGeometry height="300" width="900" x="60" y="460" as="geometry" />
+    <mxCell id="dep_6" edge="1" parent="1" source="missions" target="notifications" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (notifier)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_7" edge="1" parent="1" source="missions" target="reservations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Reservation, terminer)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_8" edge="1" parent="1" source="evaluations" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_9" edge="1" parent="1" source="evaluations" target="missions" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Mission)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_10" edge="1" parent="1" source="evaluations" target="notifications" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (notifier)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_11" edge="1" parent="1" source="evaluations" target="reservations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_12" edge="1" parent="1" source="notifications" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (Utilisateur)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_13" edge="1" parent="1" source="pilotage" target="comptes" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_14" edge="1" parent="1" source="pilotage" target="evaluations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_15" edge="1" parent="1" source="pilotage" target="missions" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_16" edge="1" parent="1" source="pilotage" target="paiements" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="dep_17" edge="1" parent="1" source="pilotage" target="reservations" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import» (lecture seule)">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="grp_zoom" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=12;fontStyle=1;fillColor=none;strokeColor=#666666;dashed=1;spacingLeft=8;spacingTop=6;" value="Zoom sur reservations/ (structure interne, identique pour les autres apps métier)" vertex="1">
+      <mxGeometry height="300" width="900" x="40" y="840" as="geometry" />
     </mxCell>
     <mxCell id="resa_views" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="views/" vertex="1">
-      <mxGeometry height="60" width="180" x="100" y="520" as="geometry" />
+      <mxGeometry height="60" width="180" x="80" y="900" as="geometry" />
     </mxCell>
     <mxCell id="resa_serializers" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="serializers/" vertex="1">
-      <mxGeometry height="60" width="180" x="340" y="520" as="geometry" />
+      <mxGeometry height="60" width="180" x="320" y="900" as="geometry" />
     </mxCell>
     <mxCell id="resa_services" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="services/" vertex="1">
-      <mxGeometry height="60" width="180" x="100" y="630" as="geometry" />
+      <mxGeometry height="60" width="180" x="80" y="1010" as="geometry" />
     </mxCell>
     <mxCell id="resa_models" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="models/" vertex="1">
-      <mxGeometry height="60" width="180" x="340" y="630" as="geometry" />
+      <mxGeometry height="60" width="180" x="320" y="1010" as="geometry" />
     </mxCell>
-    <mxCell id="dep_7" edge="1" parent="1" source="resa_views" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="resa_serializers" value="«import»">
+    <mxCell id="resa_admin" parent="1" style="shape=folder;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontSize=12;fontStyle=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="admin/" vertex="1">
+      <mxGeometry height="60" width="180" x="600" y="1010" as="geometry" />
+    </mxCell>
+    <mxCell id="zoom_1" edge="1" parent="1" source="resa_views" target="resa_serializers" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_8" edge="1" parent="1" source="resa_views" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="resa_services" value="«import»">
+    <mxCell id="zoom_2" edge="1" parent="1" source="resa_views" target="resa_services" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_9" edge="1" parent="1" source="resa_services" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="resa_models" value="«import»">
+    <mxCell id="zoom_3" edge="1" parent="1" source="resa_services" target="resa_models" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="dep_10" edge="1" parent="1" source="resa_serializers" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" target="resa_models" value="«import»">
+    <mxCell id="zoom_4" edge="1" parent="1" source="resa_serializers" target="resa_models" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="note_11" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=10;fillColor=#f5f5f5;strokeColor=#666666;size=14;" value="&lt;b&gt;Règle (09 Backend Django)&lt;/b&gt; : aucune logique métier dans les views — elles orchestrent serializers/ (validation/sérialisation) et services/ (calcul métier), qui accèdent seuls aux models/ (ORM).&lt;br&gt;&lt;br&gt;&lt;b&gt;Portée&lt;/b&gt; : ce diagramme organise le code (dépendances d&#39;import), à ne pas confondre avec le diagramme de composants (unités déployables et interfaces runtime, déjà validé).&lt;br&gt;&lt;br&gt;Les dépendances entre apps (comptes/reservations/paiements/missions/evaluations) sont déduites des associations déjà validées dans le diagramme de classes v2 — aucune n&#39;est inventée." vertex="1">
-      <mxGeometry height="260" width="460" x="1020" y="460" as="geometry" />
+    <mxCell id="zoom_5" edge="1" parent="1" source="resa_admin" target="resa_models" style="html=1;endArrow=open;startArrow=none;dashed=1;strokeWidth=1;fontSize=9;fontColor=#333333;labelBackgroundColor=#FFFFFF;rounded=0;" value="«import»">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="note_11" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4 (25/12/2026), dépendances relevées dans le code&lt;/b&gt; (imports entre apps, hors tests et migrations).&lt;br&gt;&lt;br&gt;&lt;b&gt;Règle (09 Backend Django)&lt;/b&gt; : aucune logique métier dans les views ni dans admin/ ; les views passent par services/ ; dans paiements, missions et evaluations, admin/ réutilise aussi services/.&lt;br&gt;&lt;br&gt;comptes ne dépend d&#x27;aucune autre app ; notifications ne dépend que de comptes : toute app peut prévenir un utilisateur sans créer de dépendance circulaire. pilotage lit les autres apps sans rien modifier.&lt;br&gt;&lt;br&gt;&lt;b&gt;Portée&lt;/b&gt; : organisation du code, à ne pas confondre avec le diagramme de composants." vertex="1">
+      <mxGeometry height="300" width="650" x="980" y="840" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>
