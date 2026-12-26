@@ -45,7 +45,7 @@ class ProfilModificationSerializer(serializers.Serializer):
     email = serializers.EmailField(required=False)
     nom = serializers.CharField(required=False, max_length=150)
     prenom = serializers.CharField(required=False, max_length=150)
-    telephone = serializers.CharField(required=False, max_length=20, allow_blank=True)
+    telephone = serializers.CharField(required=False, max_length=30, allow_blank=True)
     zone = serializers.PrimaryKeyRelatedField(queryset=Zone.objects.all(), required=False)
     point_eau_disponible = serializers.BooleanField(required=False)
     repere = serializers.CharField(

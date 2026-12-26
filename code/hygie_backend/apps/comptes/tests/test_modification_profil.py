@@ -28,15 +28,19 @@ class ModificationProfilTests(APITestCase):
 
     def _client(self):
         utilisateur = self._utilisateur('cl')
+        utilisateur.telephone = '+2250700000001'
+        utilisateur.save(update_fields=['telephone'])
         Client.objects.create(
-            utilisateur=utilisateur, telephone='+2250700000001', zone=self.zone,
+            utilisateur=utilisateur, zone=self.zone,
             point_eau_disponible=False,
         )
         return utilisateur
 
     def _agent(self, role='agent_laveur'):
         utilisateur = self._utilisateur(f'ag_{role}')
-        Agent.objects.create(utilisateur=utilisateur, telephone='+2250700000002', role=role)
+        utilisateur.telephone = '+2250700000002'
+        utilisateur.save(update_fields=['telephone'])
+        Agent.objects.create(utilisateur=utilisateur, role=role)
         return utilisateur
 
     def _administrateur(self):
@@ -102,7 +106,7 @@ class ModificationProfilTests(APITestCase):
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)
         self.assertEqual(reponse.data['telephone'], '+2250100000000')
         self.assertEqual(reponse.data['role_agent'], 'agent_laveur')
-        self.assertEqual(Agent.objects.get(pk=utilisateur.pk).telephone, '+2250100000000')
+        self.assertEqual(Utilisateur.objects.get(pk=utilisateur.pk).telephone, '+2250100000000')
 
     def test_chef_equipe_modifie_son_nom(self):
         self.client.force_authenticate(user=self._agent('chef_equipe'))
@@ -175,7 +179,7 @@ class ModificationProfilTests(APITestCase):
             reponse = self.client.patch(self.url, {'telephone': valeur}, format='json')
             self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
             self.assertIn('telephone', reponse.data)
-        self.assertEqual(Client.objects.get().telephone, '+2250700000001')
+        self.assertEqual(Client.objects.get().utilisateur.telephone, '+2250700000001')
 
     def test_zone_inexistante_refusee(self):
         self.client.force_authenticate(user=self._client())
@@ -199,7 +203,7 @@ class LieuMemoriseProfilTests(APITestCase):
             username='cl_lieu', password=MOT_DE_PASSE, email='cl_lieu@test.ci',
         )
         self.profil = Client.objects.create(
-            utilisateur=utilisateur, telephone='+2250700000009', zone=zone,
+            utilisateur=utilisateur, zone=zone,
             point_eau_disponible=True, repere='Villa 3',
         )
         self.client.force_authenticate(user=utilisateur)
@@ -240,7 +244,7 @@ class LieuMemoriseProfilTests(APITestCase):
 
     def test_agent_ne_peut_pas_envoyer_de_lieu(self):
         utilisateur = Utilisateur.objects.create_user(username='ag_lieu', password=MOT_DE_PASSE)
-        Agent.objects.create(utilisateur=utilisateur, telephone='+2250700000010')
+        Agent.objects.create(utilisateur=utilisateur)
         self.client.force_authenticate(user=utilisateur)
         reponse = self.client.patch(self.url, {'repere': 'Ici'})
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)

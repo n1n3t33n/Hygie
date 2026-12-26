@@ -8,7 +8,8 @@ from django.test import TransactionTestCase
 
 from .test_migration_lieu import _dernier_etat, _migrer, _vider_les_reservations
 
-AVANT = [('reservations', '0010_reservation_zone_obligatoire')]
+# comptes 0010 : le téléphone était encore porté par le profil Client.
+AVANT = [('comptes', '0010_code_reinitialisation'), ('reservations', '0010_reservation_zone_obligatoire')]
 APRES = [('reservations', '0011_tarification_types_vehicule')]
 
 

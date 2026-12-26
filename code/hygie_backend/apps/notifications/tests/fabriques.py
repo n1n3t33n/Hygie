@@ -23,13 +23,13 @@ def _creer_utilisateur(prefixe):
 def creer_client():
     zone = Zone.objects.create(nom=f'Zone {next(_compteur)}', type_zone=TypeZone.QUARTIER_OUVERT)
     return Client.objects.create(
-        utilisateur=_creer_utilisateur('client'), telephone='0700000000', zone=zone,
+        utilisateur=_creer_utilisateur('client'), zone=zone,
     ).utilisateur
 
 
 def creer_agent():
     return Agent.objects.create(
-        utilisateur=_creer_utilisateur('agent'), telephone='0500000000',
+        utilisateur=_creer_utilisateur('agent'),
     ).utilisateur
 
 

@@ -1,3 +1,4 @@
+from django.core.cache import cache
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -13,6 +14,7 @@ class ChangementMotDePasseTests(APITestCase):
     """Changement de mot de passe de l'utilisateur connecté (Réf. 26)."""
 
     def setUp(self):
+        cache.clear()  # compteur d'échecs de connexion (règle C4)
         self.url = reverse('comptes:mot-de-passe')
         self.utilisateur = Utilisateur.objects.create_user(username='awa', password=ANCIEN)
 
@@ -22,7 +24,7 @@ class ChangementMotDePasseTests(APITestCase):
         })
 
     def _connexion(self, mot_de_passe):
-        return self.client.post(URL_LOGIN, {'username': 'awa', 'password': mot_de_passe})
+        return self.client.post(URL_LOGIN, {'identifiant': 'awa', 'password': mot_de_passe})
 
     def test_changement_reussi_remplace_le_mot_de_passe(self):
         self.client.force_authenticate(user=self.utilisateur)

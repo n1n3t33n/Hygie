@@ -52,10 +52,10 @@ class EmailUniqueApiTests(APITestCase):
         self.zone = Zone.objects.create(nom='Cocody', type_zone='quartier_ouvert')
         creer_utilisateur('existant', 'awa@mail.ci')
 
-    def _inscription(self, username, email):
+    def _inscription(self, username, email, telephone='+2250700000000'):
         return self.client.post(reverse('comptes:client-inscription'), {
             'username': username, 'password': MOT_DE_PASSE, 'email': email,
-            'nom': 'Kouassi', 'prenom': 'Awa', 'telephone': '+2250700000000',
+            'nom': 'Kouassi', 'prenom': 'Awa', 'telephone': telephone,
             'zone': self.zone.pk, 'point_eau_disponible': True,
         })
 
@@ -66,7 +66,11 @@ class EmailUniqueApiTests(APITestCase):
 
     def test_inscription_sans_email_toujours_possible(self):
         self.assertEqual(self._inscription('sans1', '').status_code, status.HTTP_201_CREATED)
-        self.assertEqual(self._inscription('sans2', '').status_code, status.HTTP_201_CREATED)
+        # Un numéro par compte (décision du 26/12/2026) : le second client a le sien.
+        self.assertEqual(
+            self._inscription('sans2', '', telephone='+2250700000001').status_code,
+            status.HTTP_201_CREATED,
+        )
 
     def test_creation_d_agent_par_l_admin_refusee_avec_une_adresse_prise(self):
         admin = creer_utilisateur('admin')
@@ -82,7 +86,7 @@ class EmailUniqueApiTests(APITestCase):
 
     def test_patch_me_refuse_l_adresse_d_un_autre_et_accepte_la_sienne(self):
         client = creer_utilisateur('cliente', 'cliente@mail.ci')
-        Client.objects.create(utilisateur=client, telephone='+2250700000001', zone=self.zone)
+        Client.objects.create(utilisateur=client, zone=self.zone)
         self.client.force_authenticate(user=client)
         url = reverse('comptes:profil-courant')
         reponse = self.client.patch(url, {'email': 'awa@MAIL.ci'})

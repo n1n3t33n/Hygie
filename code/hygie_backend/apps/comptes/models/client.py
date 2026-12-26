@@ -16,7 +16,8 @@ class Client(models.Model):
     BigInt), juste porté par la relation plutôt que par une colonne séparée.
 
     nom/prénom : portés par Utilisateur.last_name / Utilisateur.first_name (hérités
-    d'AbstractUser), volontairement pas dupliqués ici.
+    d'AbstractUser), volontairement pas dupliqués ici. Le téléphone aussi est porté par
+    l'Utilisateur depuis le 26/12/2026 (un numéro = un compte, connexion par téléphone).
     """
     utilisateur = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -24,7 +25,6 @@ class Client(models.Model):
         primary_key=True,
         related_name='client',
     )
-    telephone = models.CharField(max_length=20)
     # Cardinalité MCD : 1 Zone -- 0..* Client => chaque Client a exactement 1 Zone (FK obligatoire).
     zone = models.ForeignKey(
         Zone,

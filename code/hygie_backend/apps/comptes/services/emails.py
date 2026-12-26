@@ -13,6 +13,7 @@ from apps.comptes.models.utilisateur import Utilisateur
 from .exceptions import ErreurMetier
 
 MESSAGE_EMAIL_PRIS = "Cette adresse e-mail est déjà utilisée par un autre compte."
+CONTRAINTE_UNICITE = 'utilisateur_email_unique_insensible_casse'
 
 
 def normaliser_email(email):

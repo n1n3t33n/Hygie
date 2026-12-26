@@ -26,7 +26,7 @@ class ZoneTests(APITestCase):
     def _creer_client_avec_zone(self, zone, username='client_zone'):
         utilisateur = Utilisateur.objects.create_user(username=username, password=MOT_DE_PASSE)
         return Client.objects.create(
-            utilisateur=utilisateur, telephone='+2250700000009', zone=zone
+            utilisateur=utilisateur, zone=zone
         )
 
     def test_liste_accessible_sans_connexion_et_triee_par_nom(self):

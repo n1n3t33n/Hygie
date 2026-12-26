@@ -47,6 +47,7 @@ def _creer_utilisateur(prefixe):
     return Utilisateur.objects.create_user(
         username=f'{prefixe}{numero}', password=MOT_DE_PASSE,
         last_name=f'Nom{numero}', first_name=f'Prenom{numero}',
+        telephone=f'+22507{numero:08d}',  # un numéro par compte (décision du 26/12/2026)
     )
 
 
@@ -57,7 +58,6 @@ def creer_client(point_eau=True, zone=None, repere=REPERE_PAR_DEFAUT):
     """Client avec un dernier lieu mémorisé (repère), repris par défaut à la réservation."""
     return Client.objects.create(
         utilisateur=_creer_utilisateur('client'),
-        telephone='0700000000',
         zone=zone or creer_zone(),
         point_eau_disponible=point_eau,
         repere=repere,
@@ -65,7 +65,7 @@ def creer_client(point_eau=True, zone=None, repere=REPERE_PAR_DEFAUT):
 
 
 def creer_agent():
-    return Agent.objects.create(utilisateur=_creer_utilisateur('agent'), telephone='0500000000')
+    return Agent.objects.create(utilisateur=_creer_utilisateur('agent'))
 
 
 def creer_administrateur(*groupes):
