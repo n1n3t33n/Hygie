@@ -18,6 +18,7 @@ from decimal import Decimal
 from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.paiements.models import Paiement, Remboursement
 from apps.reservations.services.exceptions import ErreurMetier
@@ -52,18 +53,22 @@ def montant_deja_rembourse(paiement):
 def verifier_remboursement(*, paiement, montant, motif, date_remboursement=None):
     """Contrôles R1 et champs, sans rien enregistrer. Le paiement doit être verrouillé."""
     if montant is None or montant <= MONTANT_MINIMUM:
-        raise ErreurMetier("Le montant doit être strictement positif.", champ='montant')
+        raise ErreurMetier(gettext("Le montant doit être strictement positif."), champ='montant')
     if not (motif or '').strip():
-        raise ErreurMetier("Le motif du remboursement est obligatoire.", champ='motif')
+        raise ErreurMetier(gettext("Le motif du remboursement est obligatoire."), champ='motif')
     if date_remboursement is not None and date_remboursement > timezone.now():
         raise ErreurMetier(
-            "La date de remboursement ne peut pas être dans le futur.", champ='date_remboursement',
+            gettext(
+                "La date de remboursement ne peut pas être dans le futur."
+            ), champ='date_remboursement',
         )
     reste = paiement.montant - montant_deja_rembourse(paiement)
     if montant > reste:
         raise ErreurMetier(
-            f"Le remboursement dépasse le montant remboursable de ce paiement "
-            f"({reste:.2f} FCFA restants).",
+            gettext(
+                "Le remboursement dépasse le montant remboursable de ce paiement ({reste:.2f} "
+                "FCFA restants)."
+            ).format(reste=reste),
             champ='montant',
         )
 

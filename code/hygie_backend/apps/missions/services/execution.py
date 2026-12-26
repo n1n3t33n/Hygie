@@ -19,6 +19,7 @@ Les dates sont comparées en jour local (Africa/Abidjan).
 """
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.missions.models import Mission, StatutMission
 from apps.reservations.models import StatutReservation
@@ -43,10 +44,12 @@ def peut_executer(mission, utilisateur):
 def _verifier_photo(photo, champ):
     """RG2 : photo obligatoire, 10 Mo au plus (TAILLE_MAX_PHOTO)."""
     if not photo:
-        raise ErreurMetier("Une photo est obligatoire.", champ=champ)
+        raise ErreurMetier(gettext("Une photo est obligatoire."), champ=champ)
     if photo.size > TAILLE_MAX_PHOTO:
         raise ErreurMetier(
-            f"La photo dépasse la taille maximale de {TAILLE_MAX_PHOTO // (1024 * 1024)} Mo.",
+            gettext(
+                "La photo dépasse la taille maximale de {taille} Mo."
+            ).format(taille=TAILLE_MAX_PHOTO // (1024 * 1024)),
             champ=champ,
         )
 
@@ -55,7 +58,7 @@ def _relire_verrouillee(mission, utilisateur):
     """Relit la mission sous verrou après avoir contrôlé l'acteur."""
     if not peut_executer(mission, utilisateur):
         raise ActionNonAutorisee(
-            "Seuls les agents de la mission et le Chef de sa tournée peuvent l'exécuter."
+            gettext("Seuls les agents de la mission et le Chef de sa tournée peuvent l'exécuter.")
         )
     return Mission.objects.select_for_update().select_related('reservation', 'tournee').get(
         pk=mission.pk,
@@ -68,19 +71,24 @@ def demarrer_mission(mission, *, utilisateur, photo_avant):
         courante = _relire_verrouillee(mission, utilisateur)
         if courante.statut != StatutMission.PLANIFIEE:
             raise ErreurMetier(
-                "Seule une mission planifiée peut être démarrée "
-                f"(état actuel : {courante.statut.label.lower()})."
+                gettext(
+                    "Seule une mission planifiée peut être démarrée (état actuel : {etat})."
+                ).format(etat=courante.statut.label.lower())
             )
         reservation = courante.reservation
         if reservation.statut != StatutReservation.CONFIRMEE:
             raise ErreurMetier(
-                "La mission ne peut pas démarrer : sa réservation n'est plus confirmée "
-                f"(statut actuel : {reservation.get_statut_display().lower()})."
+                gettext(
+                    "La mission ne peut pas démarrer : sa réservation n'est plus confirmée "
+                    "(statut actuel : {statut})."
+                ).format(statut=reservation.get_statut_display().lower())
             )
         if timezone.localdate() < reservation.date_reservation:
             raise ErreurMetier(
-                "La mission ne peut pas démarrer avant le jour de la réservation "
-                f"({reservation.date_reservation.strftime('%d/%m/%Y')})."
+                gettext(
+                    "La mission ne peut pas démarrer avant le jour de la réservation "
+                    "({date_reservation})."
+                ).format(date_reservation=reservation.date_reservation.strftime('%d/%m/%Y'))
             )
         _verifier_photo(photo_avant, 'photo_avant')
         courante.photo_avant = preparer_photo(photo_avant, 'photo_avant')
@@ -96,8 +104,9 @@ def terminer_mission(mission, *, utilisateur, photo_apres):
         courante = _relire_verrouillee(mission, utilisateur)
         if courante.statut != StatutMission.EN_COURS:
             raise ErreurMetier(
-                "Seule une mission en cours peut être terminée "
-                f"(état actuel : {courante.statut.label.lower()})."
+                gettext(
+                    "Seule une mission en cours peut être terminée (état actuel : {etat})."
+                ).format(etat=courante.statut.label.lower())
             )
         _verifier_photo(photo_apres, 'photo_apres')
         photo_preparee = preparer_photo(photo_apres, 'photo_apres')

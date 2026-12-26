@@ -5,6 +5,12 @@ from django.db.models.functions import Lower
 from .agent import Role as AgentRole
 
 
+class Langue(models.TextChoices):
+    """Langues proposées (Réf. 77) ; mêmes codes que settings.LANGUAGES."""
+    FRANCAIS = 'fr', 'Français'
+    ANGLAIS = 'en', 'English'
+
+
 class Utilisateur(AbstractUser):
     """
     Modèle d'authentification unique (AUTH_USER_MODEL).
@@ -32,6 +38,8 @@ class Utilisateur(AbstractUser):
         max_length=20, blank=True, default='',
         help_text="Numéro au format +225 suivi des 10 chiffres ; sert aussi à se connecter.",
     )
+    # Langue des notifications et des push de ce compte (services/langues.py, L2).
+    langue = models.CharField(max_length=2, choices=Langue.choices, default=Langue.FRANCAIS)
 
     class Meta:
         db_table = 'utilisateur'

@@ -15,6 +15,8 @@ from datetime import timedelta
 
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy
 
 from apps.evaluations.models import Avis
 from apps.reservations.services.exceptions import ErreurMetier
@@ -26,15 +28,24 @@ LONGUEUR_MAX_MOTIF = 255
 NOTE_MIN = 1
 NOTE_MAX = 5
 
-MESSAGE_NOTE = f"La note doit être un entier compris entre {NOTE_MIN} et {NOTE_MAX}."
-MESSAGE_MISSION_INCONNUE = "Mission introuvable."
-MESSAGE_MISSION_NON_TERMINEE = "Vous ne pouvez donner votre avis qu'une fois la mission terminée."
-MESSAGE_DOUBLON = "Un avis a déjà été déposé pour cette mission."
-MESSAGE_AVIS_INCONNU = "Avis introuvable."
-MESSAGE_RIEN_A_MODIFIER = "Indiquez la note ou le commentaire à modifier."
-MESSAGE_DELAI_ECOULE = "Cet avis ne peut plus être modifié : le délai de 48 heures est écoulé."
-MESSAGE_AVIS_MASQUE = "Cet avis a été masqué : il ne peut plus être modifié."
-MESSAGE_MOTIF_LONG = f"Le motif ne doit pas dépasser {LONGUEUR_MAX_MOTIF} caractères."
+MESSAGE_NOTE = format_lazy(
+    gettext_lazy("La note doit être un entier compris entre {minimum} et {maximum}."),
+    minimum=NOTE_MIN, maximum=NOTE_MAX,
+)
+MESSAGE_MISSION_INCONNUE = gettext_lazy("Mission introuvable.")
+MESSAGE_MISSION_NON_TERMINEE = gettext_lazy(
+    "Vous ne pouvez donner votre avis qu'une fois la mission terminée."
+)
+MESSAGE_DOUBLON = gettext_lazy("Un avis a déjà été déposé pour cette mission.")
+MESSAGE_AVIS_INCONNU = gettext_lazy("Avis introuvable.")
+MESSAGE_RIEN_A_MODIFIER = gettext_lazy("Indiquez la note ou le commentaire à modifier.")
+MESSAGE_DELAI_ECOULE = gettext_lazy(
+    "Cet avis ne peut plus être modifié : le délai de 48 heures est écoulé."
+)
+MESSAGE_AVIS_MASQUE = gettext_lazy("Cet avis a été masqué : il ne peut plus être modifié.")
+MESSAGE_MOTIF_LONG = format_lazy(
+    gettext_lazy("Le motif ne doit pas dépasser {maximum} caractères."), maximum=LONGUEUR_MAX_MOTIF,
+)
 
 
 def avis_accessibles(utilisateur):

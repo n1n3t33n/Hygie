@@ -9,6 +9,7 @@ Décisions provisoires du 22/12/2026 :
   couche API) ; tout autre profil n'en voit aucune.
 """
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.comptes.models.agent import Role
 from apps.missions.models import Tournee
@@ -30,9 +31,9 @@ def tournees_accessibles(utilisateur):
 def creer_tournee(*, createur, date_tournee):
     """M1 : seul un Chef d'équipe crée une tournée, datée d'aujourd'hui ou plus tard."""
     if createur.role != Role.CHEF_EQUIPE:
-        raise ActionNonAutorisee("Seul un Chef d'équipe peut créer une tournée.")
+        raise ActionNonAutorisee(gettext("Seul un Chef d'équipe peut créer une tournée."))
     if date_tournee < timezone.localdate():
         raise ErreurMetier(
-            "La date de la tournée ne peut pas être dans le passé.", champ='date_tournee',
+            gettext("La date de la tournée ne peut pas être dans le passé."), champ='date_tournee',
         )
     return Tournee.objects.create(createur=createur, date_tournee=date_tournee)

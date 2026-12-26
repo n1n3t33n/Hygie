@@ -7,6 +7,8 @@ le pré-remplir.
 Ces règles vivent dans comptes, car comptes ne dépend d'aucune autre app et reservations
 dépend déjà de comptes.
 """
+from django.utils.translation import gettext
+
 from .exceptions import ErreurMetier
 
 REPERE_LONGUEUR_MAX = 500
@@ -21,14 +23,16 @@ def verifier_coordonnees(latitude, longitude):
     """
     if (latitude is None) != (longitude is None):
         raise ErreurMetier(
-            "La latitude et la longitude vont ensemble : indiquez les deux ou aucune.",
+            gettext("La latitude et la longitude vont ensemble : indiquez les deux ou aucune."),
             champ='longitude' if longitude is None else 'latitude',
         )
     if latitude is not None and not -LATITUDE_MAX <= latitude <= LATITUDE_MAX:
-        raise ErreurMetier("La latitude doit être comprise entre -90 et 90.", champ='latitude')
+        raise ErreurMetier(
+            gettext("La latitude doit être comprise entre -90 et 90."), champ='latitude',
+        )
     if longitude is not None and not -LONGITUDE_MAX <= longitude <= LONGITUDE_MAX:
         raise ErreurMetier(
-            "La longitude doit être comprise entre -180 et 180.", champ='longitude',
+            gettext("La longitude doit être comprise entre -180 et 180."), champ='longitude',
         )
 
 

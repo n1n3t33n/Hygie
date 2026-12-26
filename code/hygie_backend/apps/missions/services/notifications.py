@@ -7,9 +7,14 @@ le mobile ouvre le bon écran.
 Client et Agent ont pour clé primaire leur Utilisateur : reservation.client_id et agent.pk
 sont donc les identifiants des destinataires.
 """
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy, ngettext_lazy
+
 from apps.notifications.models import TypeNotification
 from apps.notifications.services.notifications import notifier
 from apps.reservations.services.notifications import decrire_creneau
+
+# Textes « paresseux » : rédigés dans la langue de chaque destinataire par notifier().
 
 
 def _donnees(mission):
@@ -18,7 +23,9 @@ def _donnees(mission):
 
 def _nombre_agents(agents):
     nombre = len(agents)
-    return f"{nombre} agent affecté" if nombre == 1 else f"{nombre} agents affectés"
+    return format_lazy(
+        ngettext_lazy("{nombre} agent affecté", "{nombre} agents affectés", nombre), nombre=nombre,
+    )
 
 
 def _notifier_client(mission, type_notification, titre, message):
@@ -28,9 +35,15 @@ def _notifier_client(mission, type_notification, titre, message):
 def _notifier_agents(mission, agents):
     """Agents nouvellement affectés à la mission."""
     notifier(
-        [agent.pk for agent in agents], TypeNotification.MISSION_AFFECTEE, "Nouvelle mission",
-        f"Nouvelle mission pour le lavage {decrire_creneau(mission.reservation)}. "
-        "Consultez-la pour le lieu et le véhicule.",
+        [agent.pk for agent in agents], TypeNotification.MISSION_AFFECTEE,
+        gettext_lazy("Nouvelle mission"),
+        format_lazy(
+            gettext_lazy(
+                "Nouvelle mission pour le lavage {quand}. Consultez-la pour le lieu et le "
+                "véhicule."
+            ),
+            quand=decrire_creneau(mission.reservation),
+        ),
         _donnees(mission),
     )
 
@@ -38,9 +51,11 @@ def _notifier_agents(mission, agents):
 def mission_planifiee(mission, agents):
     """Création : le Client apprend que son lavage est planifié ; les agents, leur affectation."""
     _notifier_client(
-        mission, TypeNotification.MISSION_PLANIFIEE, "Lavage planifié",
-        f"Votre lavage {decrire_creneau(mission.reservation)} est planifié : "
-        f"{_nombre_agents(agents)}.",
+        mission, TypeNotification.MISSION_PLANIFIEE, gettext_lazy("Lavage planifié"),
+        format_lazy(
+            gettext_lazy("Votre lavage {quand} est planifié : {agents}."),
+            quand=decrire_creneau(mission.reservation), agents=_nombre_agents(agents),
+        ),
     )
     _notifier_agents(mission, agents)
 
@@ -51,23 +66,34 @@ def agents_modifies(mission, anciens_ids, agents):
     if anciens == {agent.pk for agent in agents}:
         return
     _notifier_client(
-        mission, TypeNotification.MISSION_AGENTS_MODIFIES, "Équipe de lavage modifiée",
-        f"L'équipe de votre lavage {decrire_creneau(mission.reservation)} a changé : "
-        f"{_nombre_agents(agents)}.",
+        mission, TypeNotification.MISSION_AGENTS_MODIFIES,
+        gettext_lazy("Équipe de lavage modifiée"),
+        format_lazy(
+            gettext_lazy("L'équipe de votre lavage {quand} a changé : {agents}."),
+            quand=decrire_creneau(mission.reservation), agents=_nombre_agents(agents),
+        ),
     )
     _notifier_agents(mission, [agent for agent in agents if agent.pk not in anciens])
 
 
 def mission_demarree(mission):
     _notifier_client(
-        mission, TypeNotification.MISSION_DEMARREE, "Lavage démarré",
-        f"Nos agents ont commencé votre lavage {decrire_creneau(mission.reservation)}.",
+        mission, TypeNotification.MISSION_DEMARREE, gettext_lazy("Lavage démarré"),
+        format_lazy(
+            gettext_lazy("Nos agents ont commencé votre lavage {quand}."),
+            quand=decrire_creneau(mission.reservation),
+        ),
     )
 
 
 def mission_terminee(mission):
     _notifier_client(
-        mission, TypeNotification.MISSION_TERMINEE, "Lavage terminé",
-        f"Votre lavage {decrire_creneau(mission.reservation)} est terminé. Donnez-nous votre "
-        "avis en quelques secondes : il nous aide à progresser.",
+        mission, TypeNotification.MISSION_TERMINEE, gettext_lazy("Lavage terminé"),
+        format_lazy(
+            gettext_lazy(
+                "Votre lavage {quand} est terminé. Donnez-nous votre avis en quelques secondes : "
+                "il nous aide à progresser."
+            ),
+            quand=decrire_creneau(mission.reservation),
+        ),
     )

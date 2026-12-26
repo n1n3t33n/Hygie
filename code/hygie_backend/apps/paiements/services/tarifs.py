@@ -8,6 +8,8 @@ Décisions appliquées (22/12/2026, provisoires) :
   T3 — un tarif ne se supprime pas : on le désactive (actif = False), pour garder la trace
        des prix pratiqués.
 """
+from django.utils.translation import gettext
+
 from decimal import Decimal
 
 from apps.paiements.models import Tarif
@@ -27,5 +29,5 @@ def tarifs_visibles(utilisateur):
 def valider_prix(prix):
     """T2 : retourne le prix s'il est strictement positif, lève ErreurMetier sinon."""
     if prix <= PRIX_MINIMUM:
-        raise ErreurMetier("Le prix doit être strictement positif.", champ='prix')
+        raise ErreurMetier(gettext("Le prix doit être strictement positif."), champ='prix')
     return prix

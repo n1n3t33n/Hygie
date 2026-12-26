@@ -45,6 +45,7 @@ from django.db import IntegrityError, transaction
 from django.db.models import DecimalField, ExpressionWrapper, F, Sum, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy
 
 from apps.comptes.services import lieu as regles_lieu
 from apps.comptes.services.exceptions import ErreurMetier as ErreurMetierComptes
@@ -60,8 +61,10 @@ DELAI_MINIMUM_JOURS = 1            # R1 : réservation au plus tôt demain
 DELAI_ANNULATION_CLIENT_JOURS = 1  # RG4 : le Client annule au plus tard la veille
 
 MESSAGE_CRENEAU_PRIS = (
-    "Vous avez déjà une réservation à cette date sur ce créneau. "
-    "Annulez-la d'abord ou choisissez un autre créneau."
+    gettext_lazy(
+        "Vous avez déjà une réservation à cette date sur ce créneau. Annulez-la d'abord ou "
+        "choisissez un autre créneau."
+    )
 )
 
 
@@ -103,15 +106,14 @@ def _verifier_abonnement(client, abonnement, date_reservation):
     """A3, sur la version la plus récente de l'abonnement (relu sous verrou)."""
     abonnement.refresh_from_db()
     if abonnement.client_id != client.pk:
-        raise ErreurMetier("Cet abonnement ne vous appartient pas.", champ='abonnement')
+        raise ErreurMetier(gettext("Cet abonnement ne vous appartient pas."), champ='abonnement')
     fin = abonnement.date_fin
     if date_reservation < abonnement.date_debut or (fin is not None and date_reservation > fin):
-        periode = (
-            f"du {_formater(abonnement.date_debut)} au {_formater(fin)}"
-            if fin else f"à partir du {_formater(abonnement.date_debut)}"
-        )
+        periode = forfaits.decrire_periode(abonnement.date_debut, fin)
         raise ErreurMetier(
-            f"La date choisie est hors de la période de cet abonnement ({periode}).",
+            gettext(
+                "La date choisie est hors de la période de cet abonnement ({periode})."
+            ).format(periode=periode),
             champ='abonnement',
         )
 
@@ -133,7 +135,9 @@ def lieu_de_reservation(client, lieu_envoye):
     lieu = {**source, 'repere': regles_lieu.normaliser_repere(source['repere'])}
     if not lieu['repere']:
         raise ErreurMetier(
-            "Indiquez le lieu du lavage : un repère (rue, portail, bâtiment, point connu).",
+            gettext(
+                "Indiquez le lieu du lavage : un repère (rue, portail, bâtiment, point connu)."
+            ),
             champ='repere',
         )
     try:
@@ -149,7 +153,7 @@ def _verifier_point_eau(client, point_eau_disponible):
         point_eau_disponible = client.point_eau_disponible
     if not point_eau_disponible:
         raise ErreurMetier(
-            "Réservation impossible : aucun point d'eau n'est disponible à votre adresse."
+            gettext("Réservation impossible : aucun point d'eau n'est disponible à votre adresse.")
         )
 
 
@@ -168,11 +172,13 @@ def _verifier_date_et_vehicule(client, date_reservation, vehicule):
     premiere_date = timezone.localdate() + datetime.timedelta(days=DELAI_MINIMUM_JOURS)
     if date_reservation < premiere_date:
         raise ErreurMetier(
-            f"La date de réservation doit être au plus tôt le {_formater(premiere_date)}.",
+            gettext(
+                "La date de réservation doit être au plus tôt le {premiere_date}."
+            ).format(premiere_date=_formater(premiere_date)),
             champ='date_reservation',
         )
     if vehicule is not None and vehicule.client_id != client.pk:
-        raise ErreurMetier("Ce véhicule ne vous appartient pas.", champ='vehicule')
+        raise ErreurMetier(gettext("Ce véhicule ne vous appartient pas."), champ='vehicule')
 
 
 def _type_retenu(type_vehicule, vehicule):
@@ -180,13 +186,20 @@ def _type_retenu(type_vehicule, vehicule):
     if vehicule is not None:
         if type_vehicule is not None and type_vehicule.pk != vehicule.type_vehicule_id:
             raise ErreurMetier(
-                "Le type choisi ne correspond pas au véhicule "
-                f"{vehicule.immatriculation} ({vehicule.type_vehicule}).",
+                gettext(
+                    "Le type choisi ne correspond pas au véhicule {immatriculation} "
+                    "({type_vehicule})."
+                ).format(
+                    immatriculation=vehicule.immatriculation,
+                    type_vehicule=vehicule.type_vehicule,
+                ),
                 champ='type_vehicule',
             )
         type_vehicule = vehicule.type_vehicule
     if type_vehicule is None:
-        raise ErreurMetier("Choisissez le type de véhicule à laver.", champ='type_vehicule')
+        raise ErreurMetier(
+            gettext("Choisissez le type de véhicule à laver."), champ='type_vehicule',
+        )
     return regles_types.verifier_type_propose(type_vehicule)
 
 
@@ -196,9 +209,10 @@ def _montant(type_vehicule, abonnement, date_reservation):
         return type_vehicule.prix, False
     if abonnement.type_vehicule_id != type_vehicule.pk:
         raise ErreurMetier(
-            "Cet abonnement couvre les véhicules de type "
-            f"« {abonnement.type_vehicule} » : choisissez un véhicule de ce type ou réservez "
-            "sans l'abonnement.",
+            gettext(
+                "Cet abonnement couvre les véhicules de type « {type_vehicule} » : choisissez un "
+                "véhicule de ce type ou réservez sans l'abonnement."
+            ).format(type_vehicule=abonnement.type_vehicule),
             champ='abonnement',
         )
     debut, fin = forfaits.periode_contenant(abonnement, date_reservation)
@@ -271,17 +285,19 @@ def annuler_reservation(reservation, *, acteur_est_admin=False):
     with transaction.atomic():
         courante = _relire_verrouillee(reservation)
         if courante.statut == StatutReservation.ANNULEE:
-            raise ErreurMetier("Cette réservation est déjà annulée.")
+            raise ErreurMetier(gettext("Cette réservation est déjà annulée."))
         if courante.statut == StatutReservation.TERMINEE:
-            raise ErreurMetier("Une réservation terminée ne peut plus être annulée.")
+            raise ErreurMetier(gettext("Une réservation terminée ne peut plus être annulée."))
         if not acteur_est_admin:
             derniere_date = courante.date_reservation - datetime.timedelta(
                 days=DELAI_ANNULATION_CLIENT_JOURS
             )
             if timezone.localdate() > derniere_date:
                 raise ErreurMetier(
-                    "L'annulation n'est possible que jusqu'à la veille de la réservation "
-                    f"(au plus tard le {_formater(derniere_date)})."
+                    gettext(
+                        "L'annulation n'est possible que jusqu'à la veille de la réservation (au "
+                        "plus tard le {derniere_date})."
+                    ).format(derniere_date=_formater(derniere_date))
                 )
         courante.statut = StatutReservation.ANNULEE
         courante.motif_annulation = (
@@ -305,13 +321,17 @@ def confirmer_reservation(reservation):
         courante = _relire_verrouillee(reservation)
         if courante.statut != StatutReservation.EN_ATTENTE:
             raise ErreurMetier(
-                "Seule une réservation en attente peut être confirmée "
-                f"(statut actuel : {courante.get_statut_display().lower()})."
+                gettext(
+                    "Seule une réservation en attente peut être confirmée (statut actuel : "
+                    "{statut})."
+                ).format(statut=courante.get_statut_display().lower())
             )
         if timezone.localdate() > courante.date_reservation:
             raise ErreurMetier(
-                "Cette réservation ne peut plus être confirmée : sa date "
-                f"({_formater(courante.date_reservation)}) est dépassée."
+                gettext(
+                    "Cette réservation ne peut plus être confirmée : sa date ({date}) est "
+                    "dépassée."
+                ).format(date=_formater(courante.date_reservation))
             )
         courante.statut = StatutReservation.CONFIRMEE
         courante.save(update_fields=['statut'])
@@ -326,13 +346,16 @@ def terminer_reservation(reservation):
         courante = _relire_verrouillee(reservation)
         if courante.statut != StatutReservation.CONFIRMEE:
             raise ErreurMetier(
-                "Seule une réservation confirmée peut être terminée "
-                f"(statut actuel : {courante.get_statut_display().lower()})."
+                gettext(
+                    "Seule une réservation confirmée peut être terminée (statut actuel : "
+                    "{statut})."
+                ).format(statut=courante.get_statut_display().lower())
             )
         if timezone.localdate() < courante.date_reservation:
             raise ErreurMetier(
-                "Cette réservation ne peut pas être terminée avant le jour prévu "
-                f"({_formater(courante.date_reservation)})."
+                gettext(
+                    "Cette réservation ne peut pas être terminée avant le jour prévu ({date})."
+                ).format(date=_formater(courante.date_reservation))
             )
         courante.statut = StatutReservation.TERMINEE
         courante.save(update_fields=['statut'])

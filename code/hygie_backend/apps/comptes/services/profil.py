@@ -1,4 +1,5 @@
 from django.db import IntegrityError, transaction
+from django.utils.translation import gettext
 
 from . import emails as service_emails
 from . import lieu as regles_lieu
@@ -20,6 +21,7 @@ def donnees_profil(utilisateur):
         'nom': utilisateur.last_name,
         'prenom': utilisateur.first_name,
         'role': role,
+        'langue': utilisateur.langue,
     }
     if role == 'client':
         client = utilisateur.client
@@ -46,7 +48,7 @@ def _en_texte(decimal):
 
 # Décision du 22/12/2026 : champs que l'utilisateur modifie lui-même, par rôle. Le Client
 # peut aussi corriger son dernier lieu mémorisé (repere, latitude, longitude).
-CHAMPS_COMMUNS = frozenset({'email', 'nom', 'prenom'})
+CHAMPS_COMMUNS = frozenset({'email', 'nom', 'prenom', 'langue'})
 CHAMPS_AVEC_TELEPHONE = CHAMPS_COMMUNS | {'telephone'}
 CHAMPS_LIEU_CLIENT = ('zone', 'point_eau_disponible', 'repere', 'latitude', 'longitude')
 CHAMPS_CLIENT = CHAMPS_AVEC_TELEPHONE | set(CHAMPS_LIEU_CLIENT)
@@ -75,8 +77,9 @@ def verifier_champs_modifiables(utilisateur, champs_envoyes):
     autorises = champs_modifiables(utilisateur)
     for champ in sorted(set(champs_envoyes) - autorises):
         raise ErreurMetier(
-            f"Le champ « {champ} » n'est pas modifiable. Champs modifiables : "
-            f"{', '.join(sorted(autorises))}.",
+            gettext(
+                "Le champ « {champ} » n'est pas modifiable. Champs modifiables : {champs}."
+            ).format(champ=champ, champs=', '.join(sorted(autorises))),
             champ=champ,
         )
 
@@ -143,6 +146,7 @@ def modifier_profil(utilisateur, donnees):
         service_emails.verifier_email_disponible(donnees['email'], utilisateur)
     correspondance = {
         'email': 'email', 'nom': 'last_name', 'prenom': 'first_name', 'telephone': 'telephone',
+        'langue': 'langue',
     }
     modifies = [champ for champ in correspondance if champ in donnees]
     for champ in modifies:

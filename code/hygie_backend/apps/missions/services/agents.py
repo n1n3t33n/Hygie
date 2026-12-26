@@ -4,6 +4,8 @@ Liste des agents pour le Chef d'équipe (décision du 22/12/2026) : les agents A
 = pas déjà affecté à une mission de cette date et de ce créneau dont la réservation n'est pas
 annulée (règle M3, partagée avec services/missions.py). Sans pagination.
 """
+from django.utils.translation import gettext
+
 from apps.comptes.models import Agent
 from apps.reservations.models import Creneau
 from apps.reservations.services.exceptions import ErreurMetier
@@ -15,12 +17,14 @@ def valider_filtre_disponibilite(date, creneau):
     """Date et créneau vont ensemble : les deux ou aucun, sinon 400 ; créneau connu."""
     if (date is None) != (creneau is None):
         raise ErreurMetier(
-            "Les paramètres « date » et « creneau » doivent être fournis ensemble.",
+            gettext("Les paramètres « date » et « creneau » doivent être fournis ensemble."),
             champ='creneau' if creneau is None else 'date',
         )
     if creneau is not None and creneau not in Creneau.values:
         raise ErreurMetier(
-            f"Créneau inconnu : valeurs possibles {', '.join(Creneau.values)}.", champ='creneau',
+            gettext(
+                "Créneau inconnu : valeurs possibles {valeurs}."
+            ).format(valeurs=', '.join(Creneau.values)), champ='creneau',
         )
 
 

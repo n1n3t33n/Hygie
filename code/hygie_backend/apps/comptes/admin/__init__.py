@@ -57,7 +57,9 @@ class UtilisateurAdmin(UserAdmin):
     add_form = UtilisateurCreationForm
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
-        ('Informations personnelles', {'fields': ('first_name', 'last_name', 'email', 'telephone')}),
+        ('Informations personnelles', {
+            'fields': ('first_name', 'last_name', 'email', 'telephone', 'langue'),
+        }),
         ('Permissions', {'fields': (
             'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions',
         )}),

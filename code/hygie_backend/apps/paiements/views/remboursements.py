@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -14,7 +16,7 @@ class PaginationRemboursements(PageNumberPagination):
 
 def _identifiant(valeur, champ):
     if not valeur.isdigit():
-        raise ValidationError({champ: ["Identifiant invalide."]})
+        raise ValidationError({champ: [gettext("Identifiant invalide.")]})
     return int(valeur)
 
 

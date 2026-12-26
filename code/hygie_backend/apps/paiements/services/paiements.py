@@ -23,6 +23,7 @@ from django.db import transaction
 from django.db.models import Sum, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from apps.paiements.models import Paiement
 from apps.reservations.models import Reservation, StatutReservation
@@ -44,15 +45,22 @@ def _verifier_plafond(reservation, montant):
     """P2 : le paiement ne fait pas dépasser le montant de la réservation."""
     if reservation.montant == MONTANT_MINIMUM:
         raise ErreurMetier(
-            "Ce lavage est compris dans l'abonnement : il n'y a rien à payer sur la réservation.",
+            gettext(
+                "Ce lavage est compris dans l'abonnement : il n'y a rien à payer sur la "
+                "réservation."
+            ),
             champ='reservation',
         )
     reste = reservation.montant - montant_deja_paye(reservation)
     if reste <= MONTANT_MINIMUM:
-        raise ErreurMetier("Cette réservation est déjà entièrement payée.", champ='reservation')
+        raise ErreurMetier(
+            gettext("Cette réservation est déjà entièrement payée."), champ='reservation',
+        )
     if montant > reste:
         raise ErreurMetier(
-            f"Le montant dépasse le reste à payer ({formater_montant(reste)}).", champ='montant',
+            gettext(
+                "Le montant dépasse le reste à payer ({reste})."
+            ).format(reste=formater_montant(reste)), champ='montant',
         )
 
 
@@ -88,14 +96,14 @@ def reservation_verrouillee(reservation):
 def verifier_paiement(*, reservation, montant, date_paiement=None):
     """P1, P2 et P3, sans rien enregistrer (utilisé aussi par le formulaire de l'admin Django)."""
     if montant is None or montant <= MONTANT_MINIMUM:
-        raise ErreurMetier("Le montant doit être strictement positif.", champ='montant')
+        raise ErreurMetier(gettext("Le montant doit être strictement positif."), champ='montant')
     if date_paiement is not None and date_paiement > timezone.now():
         raise ErreurMetier(
-            "La date de paiement ne peut pas être dans le futur.", champ='date_paiement',
+            gettext("La date de paiement ne peut pas être dans le futur."), champ='date_paiement',
         )
     if reservation.statut == StatutReservation.ANNULEE:
         raise ErreurMetier(
-            "Cette réservation est annulée : elle ne peut plus recevoir de paiement.",
+            gettext("Cette réservation est annulée : elle ne peut plus recevoir de paiement."),
             champ='reservation',
         )
     _verifier_plafond(reservation, montant)
@@ -108,7 +116,10 @@ def _confirmer_si_en_attente(reservation):
     try:
         service_reservations.confirmer_reservation(reservation)
     except ErreurMetier as erreur:
-        raise ErreurMetier(f"Paiement refusé : {erreur.message}", champ='reservation')
+        raise ErreurMetier(
+            gettext("Paiement refusé : {message}").format(message=erreur.message),
+            champ='reservation',
+        )
 
 
 def enregistrer_paiement(*, reservation, montant, mode_paiement, date_paiement=None):

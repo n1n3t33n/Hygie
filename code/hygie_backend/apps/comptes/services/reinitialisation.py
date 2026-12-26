@@ -19,6 +19,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as ErreurValidationDjango
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models.code_reinitialisation import CodeReinitialisation
 from apps.comptes.models.utilisateur import Utilisateur
@@ -33,10 +34,12 @@ FENETRE_DEMANDES = timedelta(hours=1)
 NOMBRE_CHIFFRES = 6
 
 MESSAGE_DEMANDE = (
-    "Si un compte actif correspond à cette adresse, un code de réinitialisation "
-    "vient de lui être envoyé."
+    gettext_lazy(
+        "Si un compte actif correspond à cette adresse, un code de réinitialisation vient de lui "
+        "être envoyé."
+    )
 )
-MESSAGE_CODE_INVALIDE = "Code invalide ou expiré."
+MESSAGE_CODE_INVALIDE = gettext_lazy("Code invalide ou expiré.")
 
 
 def generer_code():

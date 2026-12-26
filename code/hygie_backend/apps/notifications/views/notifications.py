@@ -1,4 +1,5 @@
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, permissions, status
@@ -34,7 +35,7 @@ def _filtre_non_lues(parametres):
         return False
     if valeur.lower() in VALEURS_VRAI + VALEURS_FAUX:
         return valeur.lower() in VALEURS_VRAI
-    raise ValidationError({'non_lues': ["Valeur invalide : true ou false est attendu."]})
+    raise ValidationError({'non_lues': [gettext("Valeur invalide : true ou false est attendu.")]})
 
 
 class NotificationListView(generics.ListAPIView):

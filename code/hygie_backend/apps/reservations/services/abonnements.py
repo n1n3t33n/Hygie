@@ -21,6 +21,7 @@ Forfait mensuel (décision du 26/12/2026) :
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
+from django.utils.translation import gettext, ngettext
 
 from apps.reservations.models import Abonnement
 
@@ -66,8 +67,9 @@ def _verifier_non_chevauchement(client_pk, date_debut, date_fin, champ, exclure_
     if en_conflit is not None:
         fin = _formater(en_conflit.date_fin) if en_conflit.date_fin else 'sans fin'
         raise ErreurMetier(
-            "Cette période chevauche un autre abonnement de ce client "
-            f"(du {_formater(en_conflit.date_debut)} au {fin}).",
+            gettext(
+                "Cette période chevauche un autre abonnement de ce client (du {debut} au {fin})."
+            ).format(debut=_formater(en_conflit.date_debut), fin=fin),
             champ=champ,
         )
 
@@ -79,11 +81,15 @@ def verifier_souscription(*, client, formule, type_vehicule, date_debut, date_fi
     """
     if date_debut < timezone.localdate():
         raise ErreurMetier(
-            "La date de début ne peut pas être antérieure à aujourd'hui.", champ='date_debut',
+            gettext(
+                "La date de début ne peut pas être antérieure à aujourd'hui."
+            ), champ='date_debut',
         )
     if date_fin is not None and date_fin < date_debut:
         raise ErreurMetier(
-            "La date de fin ne peut pas être antérieure à la date de début.", champ='date_fin',
+            gettext(
+                "La date de fin ne peut pas être antérieure à la date de début."
+            ), champ='date_fin',
         )
     _verifier_non_chevauchement(client.pk, date_debut, date_fin, champ='date_debut')
     regles_formules.verifier_formule_active(formule)
@@ -128,19 +134,26 @@ def _traiter_reservations_hors_periode(abonnement, nouvelle_fin, annuler_reserva
     if not concernees:
         return
     nombre = len(concernees)
-    pluriel = 's' if nombre > 1 else ''
     if annuler_reservations is None:
         raise AnnulationAConfirmer(
-            f"{nombre} réservation{pluriel} de cet abonnement "
-            f"{'sont prévues' if nombre > 1 else 'est prévue'} après le "
-            f"{_formater(nouvelle_fin)}. Voulez-vous aussi {'les ' if nombre > 1 else 'l’'}annuler ?",
+            ngettext(
+                "{nombre} réservation de cet abonnement est prévue après le {date}. "
+                "Voulez-vous aussi l’annuler ?",
+                "{nombre} réservations de cet abonnement sont prévues après le {date}. "
+                "Voulez-vous aussi les annuler ?",
+                nombre,
+            ).format(nombre=nombre, date=_formater(nouvelle_fin)),
             concernees,
         )
     if annuler_reservations is False:
         raise ErreurMetier(
-            f"La date de fin n'a pas été modifiée : {nombre} réservation{pluriel} "
-            f"reste{'nt' if nombre > 1 else ''} prévue{pluriel} après le "
-            f"{_formater(nouvelle_fin)} et vous avez choisi de ne pas {'les ' if nombre > 1 else 'l’'}annuler.",
+            ngettext(
+                "La date de fin n'a pas été modifiée : {nombre} réservation reste prévue "
+                "après le {date} et vous avez choisi de ne pas l’annuler.",
+                "La date de fin n'a pas été modifiée : {nombre} réservations restent prévues "
+                "après le {date} et vous avez choisi de ne pas les annuler.",
+                nombre,
+            ).format(nombre=nombre, date=_formater(nouvelle_fin)),
             champ='date_fin',
         )
     for reservation in concernees:
@@ -148,9 +161,14 @@ def _traiter_reservations_hors_periode(abonnement, nouvelle_fin, annuler_reserva
             service_reservations.annuler_reservation(reservation, acteur_est_admin=acteur_est_admin)
         except ErreurMetier as erreur:
             raise ErreurMetier(
-                "La date de fin n'a pas été modifiée : la réservation du "
-                f"{_formater(reservation.date_reservation)} ({reservation.get_creneau_display()}) "
-                f"ne peut pas être annulée. {erreur.message}",
+                gettext(
+                    "La date de fin n'a pas été modifiée : la réservation du {date} "
+                    "({creneau}) ne peut pas être annulée. {message}"
+                ).format(
+                    date=_formater(reservation.date_reservation),
+                    creneau=reservation.get_creneau_display(),
+                    message=erreur.message,
+                ),
                 champ='date_fin',
             )
 
@@ -164,7 +182,9 @@ def modifier_date_fin(abonnement, date_fin, *, annuler_reservations=None, acteur
     """
     if date_fin is not None and date_fin < abonnement.date_debut:
         raise ErreurMetier(
-            "La date de fin ne peut pas être antérieure à la date de début.", champ='date_fin',
+            gettext(
+                "La date de fin ne peut pas être antérieure à la date de début."
+            ), champ='date_fin',
         )
     with transaction.atomic():
         verrouiller_client(abonnement.client_id)
@@ -194,7 +214,9 @@ def verifier_fin_par_administrateur(abonnement, date_fin):
     verrouiller_client(abonnement.client_id)
     if date_fin is not None and date_fin < abonnement.date_debut:
         raise ErreurMetier(
-            "La date de fin ne peut pas être antérieure à la date de début.", champ='date_fin',
+            gettext(
+                "La date de fin ne peut pas être antérieure à la date de début."
+            ), champ='date_fin',
         )
     _verifier_non_chevauchement(
         abonnement.client_id, abonnement.date_debut, date_fin,
@@ -204,8 +226,10 @@ def verifier_fin_par_administrateur(abonnement, date_fin):
         restantes = service_reservations.reservations_apres_fin_abonnement(abonnement, date_fin)
         if restantes:
             raise ErreurMetier(
-                f"{len(restantes)} réservation(s) de cet abonnement sont prévues après le "
-                f"{_formater(date_fin)} : annulez-les d'abord, ou mettez fin à l'abonnement "
-                "depuis l'application, qui propose de les annuler.",
+                gettext(
+                    "{nombre} réservation(s) de cet abonnement sont prévues après le {date} : "
+                    "annulez-les d'abord, ou mettez fin à l'abonnement depuis l'application, "
+                    "qui propose de les annuler."
+                ).format(nombre=len(restantes), date=_formater(date_fin)),
                 champ='date_fin',
             )

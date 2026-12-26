@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics, permissions
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -49,7 +51,9 @@ class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView
         if statut:
             if statut not in StatutReservation.values:
                 raise ValidationError({
-                    'statut': [f"Valeur invalide. Valeurs possibles : {', '.join(StatutReservation.values)}."]
+                    'statut': [gettext(
+                        "Valeur invalide. Valeurs possibles : {valeurs}."
+                    ).format(valeurs=', '.join(StatutReservation.values))]
                 })
             queryset = queryset.filter(statut=statut)
         return queryset.order_by('-date_reservation', 'creneau', 'id_reservation')

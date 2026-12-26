@@ -10,6 +10,8 @@ Règles de gestion de l'entité Signalement (Réf. 44, décisions provisoires du
        (voir services/notifications.py).
 """
 from django.db import transaction
+from django.utils.text import format_lazy
+from django.utils.translation import gettext_lazy
 
 from apps.evaluations.models import Signalement, TypeSignalement
 from apps.reservations.services.exceptions import ErreurMetier
@@ -19,13 +21,18 @@ from .acces import ROLES_AGENTS, evaluations_accessibles, missions_concernees
 
 LONGUEUR_MAX_DESCRIPTION = 2000
 
-MESSAGE_MISSION_INCONNUE = "Mission introuvable."
-MESSAGE_MISSION_NON_DEMARREE = "Un signalement n'est possible qu'à partir du démarrage de la mission."
-MESSAGE_DESCRIPTION_VIDE = "La description est obligatoire."
-MESSAGE_DESCRIPTION_LONGUE = (
-    f"La description ne doit pas dépasser {LONGUEUR_MAX_DESCRIPTION} caractères."
+MESSAGE_MISSION_INCONNUE = gettext_lazy("Mission introuvable.")
+MESSAGE_MISSION_NON_DEMARREE = gettext_lazy(
+    "Un signalement n'est possible qu'à partir du démarrage de la mission."
 )
-MESSAGE_AUTEUR_REFUSE = "Seuls les Clients et les Agents peuvent faire un signalement."
+MESSAGE_DESCRIPTION_VIDE = gettext_lazy("La description est obligatoire.")
+MESSAGE_DESCRIPTION_LONGUE = format_lazy(
+    gettext_lazy("La description ne doit pas dépasser {maximum} caractères."),
+    maximum=LONGUEUR_MAX_DESCRIPTION,
+)
+MESSAGE_AUTEUR_REFUSE = gettext_lazy(
+    "Seuls les Clients et les Agents peuvent faire un signalement."
+)
 
 
 def signalements_accessibles(utilisateur):

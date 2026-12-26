@@ -1,10 +1,11 @@
 from django.db.models import ProtectedError
+from django.utils.translation import gettext_lazy
 
 from apps.comptes.models.zone import Zone
 from apps.comptes.services.exceptions import ErreurMetier
 
 MESSAGE_ZONE_UTILISEE = (
-    "Cette zone ne peut pas être supprimée : des clients y sont encore rattachés."
+    gettext_lazy("Cette zone ne peut pas être supprimée : des clients y sont encore rattachés.")
 )
 
 

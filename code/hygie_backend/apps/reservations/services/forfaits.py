@@ -18,6 +18,7 @@ import datetime
 from decimal import Decimal
 
 from django.db.models import Sum
+from django.utils.translation import gettext
 
 from apps.reservations.models import StatutReservation
 
@@ -37,16 +38,22 @@ def ajouter_mois(jour, nombre):
     return datetime.date(annee, mois, min(jour.day, calendar.monthrange(annee, mois)[1]))
 
 
+def decrire_periode(debut, fin):
+    """« du 01/01/2027 au 31/03/2027 » ou « à partir du 01/01/2027 » (fin facultative)."""
+    if fin is None:
+        return gettext("à partir du {debut}").format(debut=_formater(debut))
+    return gettext("du {debut} au {fin}").format(debut=_formater(debut), fin=_formater(fin))
+
+
 def periode_contenant(abonnement, jour, *, champ='date_reservation'):
     """M1 : (premier jour, dernier jour) du mois d'abonnement qui contient `jour`."""
     debut_abonnement, fin_abonnement = abonnement.date_debut, abonnement.date_fin
     if jour < debut_abonnement or (fin_abonnement is not None and jour > fin_abonnement):
-        periode = (
-            f"du {_formater(debut_abonnement)} au {_formater(fin_abonnement)}"
-            if fin_abonnement else f"à partir du {_formater(debut_abonnement)}"
-        )
+        periode = decrire_periode(debut_abonnement, fin_abonnement)
         raise ErreurMetier(
-            f"La date du {_formater(jour)} est hors de la période de cet abonnement ({periode}).",
+            gettext(
+                "La date du {jour} est hors de la période de cet abonnement ({periode})."
+            ).format(jour=_formater(jour), periode=periode),
             champ=champ,
         )
     rang = (jour.year - debut_abonnement.year) * 12 + jour.month - debut_abonnement.month

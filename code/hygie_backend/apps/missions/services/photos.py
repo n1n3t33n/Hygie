@@ -10,6 +10,7 @@ from io import BytesIO
 from pathlib import Path
 
 from django.core.files.base import ContentFile
+from django.utils.translation import gettext_lazy
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from apps.reservations.services.exceptions import ErreurMetier
@@ -17,7 +18,7 @@ from apps.reservations.services.exceptions import ErreurMetier
 COTE_MAX_PX = 1600
 QUALITE_JPEG = 82
 FOND_TRANSPARENCE = (255, 255, 255)  # le JPEG n'a pas de transparence : fond blanc
-MESSAGE_IMAGE_INVALIDE = "Le fichier envoyé n'est pas une image valide."
+MESSAGE_IMAGE_INVALIDE = gettext_lazy("Le fichier envoyé n'est pas une image valide.")
 
 
 def _en_rvb(image):

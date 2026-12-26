@@ -1,3 +1,5 @@
+from django.utils.translation import gettext, gettext_lazy
+
 from rest_framework import serializers
 
 from apps.evaluations.models import Avis
@@ -11,8 +13,8 @@ class MissionConcerneeField(serializers.PrimaryKeyRelatedField):
     d'un autre donne la même erreur : l'existence des autres n'est pas révélée.
     """
     default_error_messages = {
-        'does_not_exist': 'Mission introuvable.',
-        'incorrect_type': 'Identifiant de mission invalide.',
+        'does_not_exist': gettext_lazy('Mission introuvable.'),
+        'incorrect_type': gettext_lazy('Identifiant de mission invalide.'),
     }
 
     def get_queryset(self):
@@ -65,7 +67,7 @@ class AvisModificationSerializer(serializers.Serializer):
         interdits = sorted(set(data) - set(self.fields))
         if interdits:
             raise serializers.ValidationError({
-                nom: ["Ce champ n'est pas modifiable."] for nom in interdits
+                nom: [gettext("Ce champ n'est pas modifiable.")] for nom in interdits
             })
         return super().to_internal_value(data)
 

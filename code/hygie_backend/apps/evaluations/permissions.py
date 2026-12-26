@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
@@ -33,14 +35,16 @@ class _PeutUtiliserEvaluations(BasePermission):
 
 class PeutGererAvis(_PeutUtiliserEvaluations):
     """Avis : déposé et modifié par le Client uniquement ; lecture avec evaluations.view_avis pour l'Administrateur."""
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les avis."
+    message = gettext_lazy("Vous n'avez pas le droit d'effectuer cette action sur les avis.")
     permission_lecture = 'evaluations.view_avis'
     roles_ecriture = ('client',)
 
 
 class PeutGererSignalements(_PeutUtiliserEvaluations):
     """Signalement : fait par un Client, un Agent ou un Chef d'équipe ; lecture admin avec evaluations.view_signalement."""
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les signalements."
+    message = gettext_lazy(
+        "Vous n'avez pas le droit d'effectuer cette action sur les signalements."
+    )
     permission_lecture = 'evaluations.view_signalement'
     roles_ecriture = ('client', 'agent', 'chef_equipe')
 
@@ -50,7 +54,7 @@ class PeutModererAvis(BasePermission):
     Masquer ou réafficher un avis : Administrateur ayant `evaluations.change_avis` (groupe
     « Administrateur - Modérer les avis », décision du 22/12/2026). Le superuser l'a d'office.
     """
-    message = "Vous n'avez pas le droit de modérer les avis."
+    message = gettext_lazy("Vous n'avez pas le droit de modérer les avis.")
 
     def has_permission(self, request, view):
         utilisateur = request.user

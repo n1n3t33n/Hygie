@@ -221,7 +221,8 @@ class BlocageApresEchecsTests(_Base):
             self.assertEqual(self._connexion(ecriture, 'faux').status_code, 401)
         reponse = self._connexion('+2250707123456', 'faux')
         self.assertEqual(reponse.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
-        self.assertTrue(str(reponse.data['detail']).startswith(connexion.MESSAGE_TROP_D_ECHECS))
+        message = str(connexion.MESSAGE_TROP_D_ECHECS)
+        self.assertTrue(str(reponse.data['detail']).startswith(message))
         self.assertEqual(reponse['Retry-After'], str(15 * 60))
         bloque = self._connexion('07.07.12.34.56')
         self.assertEqual(bloque.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
@@ -256,7 +257,7 @@ class FormulairesBackOfficeTests(_Base):
     def _donnees(self, compte, **valeurs):
         donnees = {
             'username': compte.username, 'email': compte.email, 'telephone': compte.telephone,
-            'first_name': '', 'last_name': '', 'is_active': True,
+            'first_name': '', 'last_name': '', 'langue': 'fr', 'is_active': True,
             'date_joined': '2026-12-26 10:00:00',
         }
         donnees.update(valeurs)

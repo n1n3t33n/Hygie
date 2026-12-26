@@ -4,6 +4,7 @@ import string
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as ErreurValidationDjango
 from django.db import transaction
+from django.utils.translation import gettext
 
 from apps.comptes.services import sessions as service_sessions
 from apps.comptes.services.exceptions import ErreurMetier
@@ -20,14 +21,14 @@ CHIFFRES = '23456789'
 def verifier_ancien_mot_de_passe(utilisateur, ancien):
     """L'ancien mot de passe doit être exact."""
     if not utilisateur.check_password(ancien):
-        raise ErreurMetier("Ancien mot de passe incorrect.", champ='ancien_mot_de_passe')
+        raise ErreurMetier(gettext("Ancien mot de passe incorrect."), champ='ancien_mot_de_passe')
 
 
 def verifier_nouveau_mot_de_passe(utilisateur, ancien, nouveau):
     """Le nouveau mot de passe doit différer de l'ancien et respecter la politique Django."""
     if nouveau == ancien:
         raise ErreurMetier(
-            "Le nouveau mot de passe doit être différent de l'ancien.",
+            gettext("Le nouveau mot de passe doit être différent de l'ancien."),
             champ='nouveau_mot_de_passe',
         )
     try:
@@ -65,7 +66,7 @@ def generer_mot_de_passe_temporaire(utilisateur):
         except ErreurValidationDjango:
             continue
         return candidat
-    raise ErreurMetier("Impossible de générer un mot de passe temporaire valide.")
+    raise ErreurMetier(gettext("Impossible de générer un mot de passe temporaire valide."))
 
 
 def reinitialiser_par_administrateur(administrateur, utilisateur_cible):
@@ -78,8 +79,10 @@ def reinitialiser_par_administrateur(administrateur, utilisateur_cible):
     """
     if administrateur.pk == utilisateur_cible.pk:
         raise ErreurMetier(
-            "Vous ne pouvez pas réinitialiser votre propre mot de passe ici : "
-            "utilisez le changement de mot de passe."
+            gettext(
+                "Vous ne pouvez pas réinitialiser votre propre mot de passe ici : utilisez le "
+                "changement de mot de passe."
+            )
         )
     temporaire = generer_mot_de_passe_temporaire(utilisateur_cible)
     with transaction.atomic():

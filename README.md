@@ -252,6 +252,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
 | RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
 | RG4 | Le Client annule jusqu'à la veille ; l'Administrateur à tout moment avant la fin |
+| Langue | Messages de l'API dans la langue de la requête (`Accept-Language`, français par défaut, anglais proposé) ; notifications et push dans la langue du compte (`langue`), choisie à l'inscription et modifiable dans le profil |
 | Rappel | La veille du lavage, le Client d'une réservation confirmée reçoit un rappel (liste et push) ; un seul rappel par réservation, même si la commande repasse |
 | RG5 | Le véhicule est optionnel sur une réservation |
 | RG6 | Un client n'a qu'une réservation par date et créneau |
@@ -398,6 +399,11 @@ cp .env.example .env
 # 6. Appliquer les migrations
 python manage.py migrate
 
+# 6 bis. (Après avoir modifié un message) régénérer et compiler la traduction anglaise :
+#    GNU gettext requis (Windows : winget install mlocati.GetText ; Linux : apt install gettext)
+python manage.py makemessages -l en --ignore=venv --ignore="*/tests/*" --ignore="*/migrations/*" --no-location
+python manage.py compilemessages --ignore=venv
+
 # 7. Lancer le serveur de développement
 python manage.py runserver
 
@@ -502,7 +508,8 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 - [x] Connexion par téléphone, e-mail ou nom d'utilisateur (un numéro = un compte)
 - [x] Rappel la veille du lavage
 - [x] Moyens de paiement configurables dans le back-office
-- [ ] Messages en français et en anglais, back-office (admin Django, thème Unfold), version `v1.1.0-backend`
+- [x] Messages de l'API, notifications et push en français et en anglais (`Accept-Language`, langue du compte)
+- [ ] Back-office (admin Django, thème Unfold), version `v1.1.0-backend`
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -542,6 +549,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Messages en français et en anglais | Réponses de l'API selon `Accept-Language` (français par défaut) ; langue préférée du compte (`langue`, inscription et profil) pour les notifications et les push ; 175 messages traduits (`locale/en`) ; le back-office reste en français |
 | 2026-12-26 | Moyens de paiement configurables | Table `MoyenPaiement` gérée dans le back-office (nom, instructions, ordre, activation ; code stable) ; liste publique `GET /api/paiements/moyens-paiement/` pour le mobile ; un nouveau paiement ou remboursement n'accepte qu'un moyen actif ; reprise de Wave, Orange Money et MTN Money par migration |
 | 2026-12-26 | Rappel la veille du lavage | Notification `rappel_veille` (liste et push) pour chaque réservation confirmée du lendemain ; commande `envoyer_rappels_veille` sans doublon (date d'envoi gardée sur la réservation) ; diagrammes MCD, MLD, classes et MPD |
 | 2026-12-26 | Connexion par téléphone ou e-mail | Téléphone porté par le compte (un numéro = un compte, format +225 normalisé, contrainte en base) ; un seul champ `identifiant` (téléphone, e-mail ou nom d'utilisateur) pour l'API et le back-office ; migration qui s'arrête sur un numéro illisible ou partagé |
