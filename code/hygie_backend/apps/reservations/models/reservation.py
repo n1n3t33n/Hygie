@@ -103,6 +103,9 @@ class Reservation(models.Model):
     repere = models.CharField(max_length=500, blank=True, default='')
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    # Rappel la veille (décision du 25/12/2026) : renseigné à l'envoi, un seul rappel par
+    # réservation (services/rappels.py).
+    rappel_envoye_le = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         db_table = 'reservation'

@@ -251,6 +251,7 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 | RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
 | RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
 | RG4 | Le Client annule jusqu'à la veille ; l'Administrateur à tout moment avant la fin |
+| Rappel | La veille du lavage, le Client d'une réservation confirmée reçoit un rappel (liste et push) ; un seul rappel par réservation, même si la commande repasse |
 | RG5 | Le véhicule est optionnel sur une réservation |
 | RG6 | Un client n'a qu'une réservation par date et créneau |
 | RG7 | Une mission ne se termine qu'après avoir été démarrée |
@@ -405,7 +406,10 @@ python manage.py test apps
 
 Les mêmes vérifications (`check`, `makemigrations --check`, `test apps`) tournent automatiquement sur GitHub Actions, avec PostgreSQL 16, à chaque push sur `main` ou `develop` et sur chaque Pull Request.
 
-Tâche quotidienne à planifier une fois l'hébergeur choisi : `python manage.py expirer_reservations` (`--dry-run` pour simuler).
+Tâches quotidiennes à planifier une fois l'hébergeur choisi (`--dry-run` pour simuler) :
+
+- `python manage.py expirer_reservations`, après minuit (heure d'Abidjan) ;
+- `python manage.py envoyer_rappels_veille`, en fin d'après-midi (par exemple 18h), éventuellement plusieurs fois : un rappel ne part jamais deux fois.
 
 Le fichier `manage.py` utilise par défaut les réglages `hygie_backend.settings.development` (PostgreSQL local via `DATABASE_URL`, `DEBUG=True`).
 
@@ -491,14 +495,19 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular -
 - [ ] Contrôle visuel de `/api/docs/` dans un navigateur
 - [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
 - [ ] Paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
-- [x] App `notifications` : liste dans l'application et push Firebase Cloud Messaging (réservation confirmée, annulée ou expirée, mission planifiée, agents modifiés, mission démarrée ou terminée, signalement)
+- [x] App `notifications` : liste dans l'application et push Firebase Cloud Messaging (réservation confirmée, annulée ou expirée, rappel la veille du lavage, mission planifiée, agents modifiés, mission démarrée ou terminée, signalement)
 - [ ] Projet Firebase et fichier du compte de service à créer au déploiement (`FCM_FICHIER_IDENTIFIANTS`)
+- [x] Prix selon le type de véhicule et abonnement en forfait mensuel
+- [x] Connexion par téléphone, e-mail ou nom d'utilisateur (un numéro = un compte)
+- [x] Rappel la veille du lavage
+- [ ] Moyens de paiement configurables, messages en français et en anglais, back-office (admin Django, thème Unfold), version `v1.1.0-backend`
 
 ### Phase 3. Interfaces (non commencée)
 
-- [ ] Back-office web (Next.js)
-- [ ] Application mobile (Flutter)
-- [ ] Site vitrine public
+- [ ] Modélisation mobile : parcours, charte graphique, maquettes
+- [ ] Application Hygie Client (Flutter, Android d'abord)
+- [ ] Application Hygie Agent (Flutter : Agent laveur et Chef d'équipe)
+- [ ] Site vitrine public (Next.js)
 
 ### Phase 4. Évolutions ultérieures
 
@@ -519,7 +528,7 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular -
 | Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur retenu le 24/12/2026 : Brevo (300 e-mails par jour gratuits, SMTP) ; au déploiement, créer le compte, valider l'adresse d'expédition et renseigner `EMAIL_URL` et `DEFAULT_FROM_EMAIL` (exemple dans `.env.example`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
 | Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
 | Photos des missions | Réduites à l'envoi (JPEG, 1600 px de côté au plus). Disque en développement ; Supabase Storage (compatible S3, bucket privé, liens signés valables 1 h) retenu le 24/12/2026 pour les tests en ligne puis la production : créer le bucket et renseigner `STOCKAGE_FICHIERS=s3` et les variables `S3_*` |
-| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes, tâche quotidienne d'expiration et taille maximale des envois (10 Mo pour les photos) à configurer |
+| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes, tâches quotidiennes (expiration, rappel la veille) et taille maximale des envois (10 Mo pour les photos) à configurer |
 | Numéro de téléphone non vérifié | En v1 le numéro n'est pas confirmé par SMS : quelqu'un peut s'inscrire avec le numéro d'un autre, qui devra passer par l'Administrateur. Avant toute réinitialisation par SMS (v2), ajouter la vérification du numéro et ne l'utiliser qu'une fois vérifié |
 | Licence | À définir |
 
@@ -531,6 +540,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Rappel la veille du lavage | Notification `rappel_veille` (liste et push) pour chaque réservation confirmée du lendemain ; commande `envoyer_rappels_veille` sans doublon (date d'envoi gardée sur la réservation) ; diagrammes MCD, MLD, classes et MPD |
 | 2026-12-26 | Connexion par téléphone ou e-mail | Téléphone porté par le compte (un numéro = un compte, format +225 normalisé, contrainte en base) ; un seul champ `identifiant` (téléphone, e-mail ou nom d'utilisateur) pour l'API et le back-office ; migration qui s'arrête sur un numéro illisible ou partagé |
 | 2026-12-26 | Diagrammes de la tarification | MCD, MLD, classes, séquences P1 à P4 et MPD mis à jour (types de véhicule, formules et paiements d'abonnement, montant figé) ; PNG et SVG réexportés |
 | 2026-12-26 | Prix selon le type de véhicule | Types de véhicule et formules d'abonnement gérés dans le back-office (rien en dur) ; montant figé sur la réservation, paiements plafonnés avec reste à payer ; abonnement en forfait mensuel (quota de lavages compris, paiement du mois qui les confirme) |

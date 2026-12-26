@@ -40,6 +40,16 @@ def reservation_annulee_par_administrateur(reservation):
     )
 
 
+def rappels_veille(reservations):
+    """Rappel la veille du lavage (services/rappels.py) : une notification par réservation."""
+    for reservation in reservations:
+        _notifier_client(
+            reservation, TypeNotification.RAPPEL_VEILLE, "Rappel : lavage demain",
+            f"Votre lavage est prévu demain, {reservation.get_creneau_display()}. "
+            "Pensez à rendre le véhicule accessible et le point d'eau disponible.",
+        )
+
+
 def reservations_expirees(reservations):
     """Une notification par réservation expirée (chacune a sa date et son créneau)."""
     for reservation in reservations:

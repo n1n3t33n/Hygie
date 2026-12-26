@@ -13,6 +13,7 @@ class TypeNotification(models.TextChoices):
     RESERVATION_CONFIRMEE = 'reservation_confirmee', 'Réservation confirmée'
     RESERVATION_ANNULEE = 'reservation_annulee', 'Réservation annulée'
     RESERVATION_EXPIREE = 'reservation_expiree', 'Réservation expirée'
+    RAPPEL_VEILLE = 'rappel_veille', 'Rappel : lavage demain'
     MISSION_PLANIFIEE = 'mission_planifiee', 'Lavage planifié'
     MISSION_AGENTS_MODIFIES = 'mission_agents_modifies', 'Équipe du lavage modifiée'
     MISSION_AFFECTEE = 'mission_affectee', 'Nouvelle mission affectée'

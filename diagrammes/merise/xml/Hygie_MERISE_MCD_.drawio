@@ -32,8 +32,8 @@
     <mxCell id="e_paiement_abo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;PAIEMENT_ABONNEMENT&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_paiement_abonnement (id)&lt;br&gt;début_période&lt;br&gt;montant&lt;br&gt;mode_paiement&lt;br&gt;date_paiement" vertex="1">
       <mxGeometry height="114" width="230" x="-450" y="1800" as="geometry" />
     </mxCell>
-    <mxCell id="e_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;RESERVATION&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_reservation (id)&lt;br&gt;date_reservation&lt;br&gt;créneau&lt;br&gt;statut&lt;br&gt;motif_annulation&lt;br&gt;montant (figé)&lt;br&gt;repère&lt;br&gt;latitude&lt;br&gt;longitude" vertex="1">
-      <mxGeometry height="178" width="230" x="450" y="900" as="geometry" />
+    <mxCell id="e_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;RESERVATION&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_reservation (id)&lt;br&gt;date_reservation&lt;br&gt;créneau&lt;br&gt;statut&lt;br&gt;motif_annulation&lt;br&gt;montant (figé)&lt;br&gt;repère&lt;br&gt;latitude&lt;br&gt;longitude&lt;br&gt;rappel_envoyé_le" vertex="1">
+      <mxGeometry height="194" width="230" x="450" y="900" as="geometry" />
     </mxCell>
     <mxCell id="e_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="&lt;b&gt;TARIF&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;id_tarif (id)&lt;br&gt;nom&lt;br&gt;description&lt;br&gt;prix&lt;br&gt;actif" vertex="1">
       <mxGeometry height="114" width="230" x="1800" y="0" as="geometry" />
@@ -93,19 +93,19 @@
       <mxGeometry height="55" width="160" x="-145" y="843" as="geometry" />
     </mxCell>
     <mxCell id="a_effectue" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="EFFECTUE" vertex="1">
-      <mxGeometry height="55" width="160" x="260" y="720" as="geometry" />
+      <mxGeometry height="55" width="160" x="260" y="724" as="geometry" />
     </mxCell>
     <mxCell id="a_se_situe" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="SE SITUE" vertex="1">
-      <mxGeometry height="55" width="160" x="35" y="712" as="geometry" />
+      <mxGeometry height="55" width="160" x="35" y="716" as="geometry" />
     </mxCell>
     <mxCell id="a_concerne" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="CONCERNE" vertex="1">
-      <mxGeometry height="55" width="160" x="143" y="940" as="geometry" />
+      <mxGeometry height="55" width="160" x="143" y="945" as="geometry" />
     </mxCell>
     <mxCell id="a_genere" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="GÉNÈRE" vertex="1">
-      <mxGeometry height="55" width="160" x="35" y="1174" as="geometry" />
+      <mxGeometry height="55" width="160" x="35" y="1178" as="geometry" />
     </mxCell>
     <mxCell id="a_regle" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="RÈGLE" vertex="1">
-      <mxGeometry height="55" width="160" x="710" y="942" as="geometry" />
+      <mxGeometry height="55" width="160" x="710" y="946" as="geometry" />
     </mxCell>
     <mxCell id="a_rembourse" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="REMBOURSE" vertex="1">
       <mxGeometry height="55" width="160" x="1160" y="930" as="geometry" />
@@ -114,7 +114,7 @@
       <mxGeometry height="55" width="160" x="935" y="724" as="geometry" />
     </mxCell>
     <mxCell id="a_donne_lieu" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="DONNE LIEU" vertex="1">
-      <mxGeometry height="55" width="160" x="485" y="1170" as="geometry" />
+      <mxGeometry height="55" width="160" x="485" y="1174" as="geometry" />
     </mxCell>
     <mxCell id="a_regroupe" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="REGROUPE" vertex="1">
       <mxGeometry height="55" width="160" x="935" y="1368" as="geometry" />
@@ -135,7 +135,7 @@
       <mxGeometry height="55" width="160" x="-190" y="1138" as="geometry" />
     </mxCell>
     <mxCell id="a_lave" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="LAVE UN" vertex="1">
-      <mxGeometry height="55" width="160" x="260" y="1166" as="geometry" />
+      <mxGeometry height="55" width="160" x="260" y="1170" as="geometry" />
     </mxCell>
     <mxCell id="a_couvre" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1;" value="COUVRE" vertex="1">
       <mxGeometry height="55" width="160" x="-190" y="1380" as="geometry" />

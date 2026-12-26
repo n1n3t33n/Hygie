@@ -84,6 +84,7 @@ Format d'une notification : `id`, `type`, `titre`, `message`, `donnees` (objet),
 | `reservation_confirmee` | Client | `reservation_id` | Détail de la réservation |
 | `reservation_annulee` | Client (annulation par un administrateur) | `reservation_id` | Détail de la réservation |
 | `reservation_expiree` | Client (réservation restée en attente après sa date) | `reservation_id` | Détail de la réservation |
+| `rappel_veille` | Client (réservation confirmée, la veille du lavage ; un seul par réservation) | `reservation_id` | Détail de la réservation |
 | `mission_planifiee` | Client | `mission_id`, `reservation_id` | Suivi du lavage |
 | `mission_agents_modifies` | Client | `mission_id`, `reservation_id` | Suivi du lavage |
 | `mission_affectee` | Agent ou Chef d'équipe nouvellement affecté | `mission_id`, `reservation_id` | Détail de la mission |

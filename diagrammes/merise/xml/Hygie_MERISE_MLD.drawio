@@ -225,7 +225,7 @@
       <mxGeometry height="15" width="230" x="-450" y="1897" as="geometry" />
     </mxCell>
     <mxCell id="t_reservation" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
-      <mxGeometry height="236" width="230" x="450" y="900" as="geometry" />
+      <mxGeometry height="251" width="230" x="450" y="900" as="geometry" />
     </mxCell>
     <mxCell id="t_reservation_hdr" parent="1" style="text;html=1;fontStyle=1;fontSize=11;align=center;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="RESERVATION" vertex="1">
       <mxGeometry height="22" width="230" x="450" y="900" as="geometry" />
@@ -257,20 +257,23 @@
     <mxCell id="t_reservation_row8" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="longitude" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1042" as="geometry" />
     </mxCell>
-    <mxCell id="t_reservation_row9" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#client_id (FK)" vertex="1">
+    <mxCell id="t_reservation_row9" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="rappel_envoye_le (null)" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1057" as="geometry" />
     </mxCell>
-    <mxCell id="t_reservation_row10" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#zone_id (FK)" vertex="1">
+    <mxCell id="t_reservation_row10" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#client_id (FK)" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1072" as="geometry" />
     </mxCell>
-    <mxCell id="t_reservation_row11" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#type_vehicule_id (FK)" vertex="1">
+    <mxCell id="t_reservation_row11" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#zone_id (FK)" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1087" as="geometry" />
     </mxCell>
-    <mxCell id="t_reservation_row12" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#vehicule_id (FK, null)" vertex="1">
+    <mxCell id="t_reservation_row12" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#type_vehicule_id (FK)" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1102" as="geometry" />
     </mxCell>
-    <mxCell id="t_reservation_row13" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#abonnement_id (FK, null)" vertex="1">
+    <mxCell id="t_reservation_row13" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#vehicule_id (FK, null)" vertex="1">
       <mxGeometry height="15" width="230" x="450" y="1117" as="geometry" />
+    </mxCell>
+    <mxCell id="t_reservation_row14" parent="1" style="text;html=1;fontSize=9.5;align=left;spacingLeft=6;" value="#abonnement_id (FK, null)" vertex="1">
+      <mxGeometry height="15" width="230" x="450" y="1132" as="geometry" />
     </mxCell>
     <mxCell id="t_tarif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=#ffffff;strokeColor=#333333;fontSize=10.5;" value="" vertex="1">
       <mxGeometry height="101" width="230" x="1800" y="0" as="geometry" />
