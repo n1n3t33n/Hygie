@@ -281,7 +281,7 @@ diagrammes/
 
 Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P7).
 
-Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes). Les images PNG et SVG ci-dessous datent de la version précédente et seront réexportées depuis draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
+Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes). Les images PNG et SVG ci-dessous sont exportées depuis ces sources avec draw.io ; les SVG contiennent aussi le diagramme, ils s'ouvrent donc directement dans draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
 
 ### 8.1 Diagramme de cas d'utilisation
 

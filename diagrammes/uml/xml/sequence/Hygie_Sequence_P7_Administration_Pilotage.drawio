@@ -56,103 +56,103 @@
         <mxPoint x="1275" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: POST / PATCH /api/comptes/zones/ (nom, type)">
+    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="1: POST / PATCH /api/comptes/zones/ (nom, type)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="130" as="sourcePoint" />
         <mxPoint x="355" y="130" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: create / update (suppression refusée si la zone est utilisée)">
+    <mxCell id="e_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="2: create / update (suppression refusée si la zone est utilisée)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="170" as="sourcePoint" />
         <mxPoint x="585" y="170" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: zone enregistrée">
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="3: zone enregistrée">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="210" as="sourcePoint" />
         <mxPoint x="125" y="210" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: POST / PATCH /api/paiements/tarifs/ (nom, description, prix, actif)">
+    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="4: POST / PATCH /api/paiements/tarifs/ (nom, description, prix, actif)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="250" as="sourcePoint" />
         <mxPoint x="355" y="250" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_5" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: create / update (T2 : prix &gt; 0)">
+    <mxCell id="e_5" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="5: create / update (T2 : prix &gt; 0)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="290" as="sourcePoint" />
         <mxPoint x="815" y="290" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_6" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: tarif enregistré">
+    <mxCell id="e_6" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="6: tarif enregistré">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="330" as="sourcePoint" />
         <mxPoint x="125" y="330" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: POST /api/comptes/gestion-utilisateurs/agents/ (identifiants, rôle)">
+    <mxCell id="e_7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="7: POST /api/comptes/gestion-utilisateurs/agents/ (identifiants, rôle)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="370" as="sourcePoint" />
         <mxPoint x="355" y="370" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: create(utilisateur + profil Agent)">
+    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="8: create(utilisateur + profil Agent)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="410" as="sourcePoint" />
         <mxPoint x="1045" y="410" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: POST …/{id}/desactiver/">
+    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="9: POST …/{id}/desactiver/">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="450" as="sourcePoint" />
         <mxPoint x="355" y="450" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_10" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: is_active = faux, jetons révoqués">
+    <mxCell id="e_10" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="10: is_active = faux, jetons révoqués">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="490" as="sourcePoint" />
         <mxPoint x="1045" y="490" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: POST …/{id}/reinitialiser-mot-de-passe/">
+    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="11: POST …/{id}/reinitialiser-mot-de-passe/">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="530" as="sourcePoint" />
         <mxPoint x="355" y="530" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: mot de passe temporaire, jetons révoqués">
+    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="12: mot de passe temporaire, jetons révoqués">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="570" as="sourcePoint" />
         <mxPoint x="1045" y="570" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: mot de passe temporaire affiché une seule fois">
+    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="13: mot de passe temporaire affiché une seule fois">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="610" as="sourcePoint" />
         <mxPoint x="125" y="610" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: (tout utilisateur, sans être connecté) POST /api/comptes/mot-de-passe-oublie/ (e-mail)">
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="14: (tout utilisateur, sans être connecté) POST /api/comptes/mot-de-passe-oublie/ (e-mail)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="650" as="sourcePoint" />
         <mxPoint x="355" y="650" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: envoyer le code à 6 chiffres (durée limitée)">
+    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="15: envoyer le code à 6 chiffres (durée limitée)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="690" as="sourcePoint" />
         <mxPoint x="1275" y="690" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="16: GET /api/pilotage/statistiques/ (période)">
+    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="16: GET /api/pilotage/statistiques/ (période)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="730" as="sourcePoint" />
         <mxPoint x="355" y="730" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="17: agréger réservations, missions, paiements, remboursements, avis, signalements">
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=middle;align=left;spacingLeft=6;" value="17: agréger réservations, missions, paiements, remboursements, avis, signalements">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
           <mxPoint x="415" y="770" />
@@ -162,7 +162,7 @@
         <mxPoint x="355" y="794" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="18: tableau de bord (lecture seule)">
+    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="18: tableau de bord (lecture seule)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="355" y="824" as="sourcePoint" />
         <mxPoint x="125" y="824" as="targetPoint" />
