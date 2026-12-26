@@ -1,168 +1,191 @@
-<mxGraphModel dx="1542" dy="1002" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1060" math="0" shadow="0">
+<mxGraphModel dx="1285" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1004" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
-    <mxCell id="client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«acteur»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Client&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="40" y="40" as="geometry" />
+    <mxCell id="client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Client&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="40" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«contrôle»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;: Système&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="300" y="40" as="geometry" />
+    <mxCell id="systeme" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«contrôle»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;: API Hygie (services)&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="270" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_mission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Mission&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="560" y="40" as="geometry" />
+    <mxCell id="mission" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Mission&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="500" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_avis" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Avis&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="800" y="40" as="geometry" />
+    <mxCell id="avis" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Avis&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="730" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="obj_signalement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Signalement&lt;/u&gt;" vertex="1">
-      <mxGeometry height="50" width="160" x="1040" y="40" as="geometry" />
+    <mxCell id="signalement" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Signalement&lt;/u&gt;" vertex="1">
+      <mxGeometry height="50" width="170" x="960" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="laveur" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;font-style:italic;font-size:10px;&quot;&gt;«acteur»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Agent [role=agent_laveur]&lt;/div&gt;" vertex="1">
-      <mxGeometry height="50" width="200" x="1300" y="40" as="geometry" />
+    <mxCell id="notif" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;u&gt;: Notification&lt;/u&gt; (+ push FCM)" vertex="1">
+      <mxGeometry height="50" width="170" x="1190" y="40" as="geometry" />
     </mxCell>
-    <mxCell id="msg_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: noterPrestation(missionId, note, commentaire)">
+    <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value='&lt;div style="font-style:italic;font-size:10px;"&gt;«acteur»&lt;/div&gt;&lt;div style="font-weight:bold;"&gt;Administrateur&lt;/div&gt;' vertex="1">
+      <mxGeometry height="50" width="170" x="1420" y="40" as="geometry" />
+    </mxCell>
+    <mxCell id="vie_client" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="130" as="sourcePoint" />
-        <mxPoint x="380" y="130" as="targetPoint" />
+        <mxPoint x="125" y="90" as="sourcePoint" />
+        <mxPoint x="125" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_2" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: vérifier termineeLe">
+    <mxCell id="vie_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="180" as="sourcePoint" />
-        <mxPoint x="640" y="180" as="targetPoint" />
+        <mxPoint x="355" y="90" as="sourcePoint" />
+        <mxPoint x="355" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="frame_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;" value="alt" vertex="1">
-      <mxGeometry height="225" width="1480" x="20" y="215" as="geometry" />
-    </mxCell>
-    <mxCell id="guard_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[termineeLe ≠ null (RG9)]" vertex="1">
-      <mxGeometry height="16" width="1440" x="50" y="231" as="geometry" />
-    </mxCell>
-    <mxCell id="div_5" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
+    <mxCell id="vie_mission" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="20" y="375" as="sourcePoint" />
-        <mxPoint x="1500" y="375" as="targetPoint" />
+        <mxPoint x="585" y="90" as="sourcePoint" />
+        <mxPoint x="585" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="guard_6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[mission non terminée (RG9)]" vertex="1">
-      <mxGeometry height="16" width="1460" x="30" y="379" as="geometry" />
-    </mxCell>
-    <mxCell id="msg_7" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: termineeLe confirmé">
+    <mxCell id="vie_avis" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="640" y="245" as="sourcePoint" />
-        <mxPoint x="380" y="245" as="targetPoint" />
+        <mxPoint x="815" y="90" as="sourcePoint" />
+        <mxPoint x="815" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_8" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: create(note, commentaire, idMission)">
+    <mxCell id="vie_signalement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="280" as="sourcePoint" />
-        <mxPoint x="880" y="280" as="targetPoint" />
+        <mxPoint x="1045" y="90" as="sourcePoint" />
+        <mxPoint x="1045" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_9" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: idAvis">
+    <mxCell id="vie_notif" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="880" y="315" as="sourcePoint" />
-        <mxPoint x="380" y="315" as="targetPoint" />
+        <mxPoint x="1275" y="90" as="sourcePoint" />
+        <mxPoint x="1275" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_10" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: avis enregistré">
+    <mxCell id="vie_admin" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="350" as="sourcePoint" />
-        <mxPoint x="120" y="350" as="targetPoint" />
+        <mxPoint x="1505" y="90" as="sourcePoint" />
+        <mxPoint x="1505" y="964" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_11" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: rejet (mission non terminée)">
+    <mxCell id="e_1" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="1: POST /api/evaluations/avis/ (mission, note 1 à 5, commentaire?)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="405" as="sourcePoint" />
-        <mxPoint x="120" y="405" as="targetPoint" />
+        <mxPoint x="125" y="130" as="sourcePoint" />
+        <mxPoint x="355" y="130" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_12" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: signalerProbleme(missionId, description)">
+    <mxCell id="g_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[mission du client, terminée (RG9), sans avis]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="174" as="geometry" />
+    </mxCell>
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="2: create(note, commentaire)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="480" as="sourcePoint" />
-        <mxPoint x="380" y="480" as="targetPoint" />
+        <mxPoint x="355" y="200" as="sourcePoint" />
+        <mxPoint x="815" y="200" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: create(typeSignalement=client, description, idMission)">
+    <mxCell id="e_4" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="3: 201 avis déposé">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="530" as="sourcePoint" />
-        <mxPoint x="1120" y="530" as="targetPoint" />
+        <mxPoint x="355" y="240" as="sourcePoint" />
+        <mxPoint x="125" y="240" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_14" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: idSignalement">
+    <mxCell id="g_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontSize=10;fontStyle=2;" value="[règle non respectée]" vertex="1">
+      <mxGeometry height="16" width="1540" x="50" y="270" as="geometry" />
+    </mxCell>
+    <mxCell id="e_6" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="4: refus : mission non terminée, note invalide ou avis déjà déposé">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1120" y="580" as="sourcePoint" />
-        <mxPoint x="380" y="580" as="targetPoint" />
+        <mxPoint x="355" y="296" as="sourcePoint" />
+        <mxPoint x="125" y="296" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_15" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: signalement enregistré">
+    <mxCell id="f_7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fillColor=none;strokeColor=#666666;dashed=1;fontSize=10;spacingLeft=6;spacingTop=4;fontStyle=1;" value="alt" vertex="1">
+      <mxGeometry height="172" width="1590" x="20" y="160" as="geometry" />
+    </mxCell>
+    <mxCell id="e_8" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#666666;" value="">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="630" as="sourcePoint" />
-        <mxPoint x="120" y="630" as="targetPoint" />
+        <mxPoint x="20" y="266" as="sourcePoint" />
+        <mxPoint x="1610" y="266" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: signalerAnomalie(missionId, description)">
+    <mxCell id="e_9" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="5: PATCH /api/evaluations/avis/{id}/ (note?, commentaire?)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1400" y="690" as="sourcePoint" />
-        <mxPoint x="380" y="690" as="targetPoint" />
+        <mxPoint x="125" y="356" as="sourcePoint" />
+        <mxPoint x="355" y="356" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: create(typeSignalement=agent, description, idMission)  — 2e instance">
+    <mxCell id="e_10" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="6: E6 : auteur, avis non masqué, moins de 48 h après le dépôt">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="740" as="sourcePoint" />
-        <mxPoint x="1120" y="740" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="396" />
+          <mxPoint x="415" y="420" />
+        </Array>
+        <mxPoint x="355" y="396" as="sourcePoint" />
+        <mxPoint x="355" y="420" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_18" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: idSignalement">
+    <mxCell id="e_11" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="7: mettre à jour, modifieLe = maintenant">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1120" y="790" as="sourcePoint" />
-        <mxPoint x="380" y="790" as="targetPoint" />
+        <mxPoint x="355" y="450" as="sourcePoint" />
+        <mxPoint x="815" y="450" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="msg_19" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: signalement enregistré">
+    <mxCell id="e_12" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="8: 200 avis modifié (sinon refus : délai écoulé)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="840" as="sourcePoint" />
-        <mxPoint x="1400" y="840" as="targetPoint" />
+        <mxPoint x="355" y="490" as="sourcePoint" />
+        <mxPoint x="125" y="490" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="note_20" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="typeSignalement {client, agent} unifie les deux origines dans une classe unique Signalement (cohérent avec 06 MERISE / diagramme de classes v2)." vertex="1">
-      <mxGeometry height="70" width="700" x="40" y="910" as="geometry" />
-    </mxCell>
-    <mxCell id="lifeline_client" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_13" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="9: POST /api/evaluations/signalements/ (mission, description)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="120" y="90" as="sourcePoint" />
-        <mxPoint x="120" y="1000" as="targetPoint" />
+        <mxPoint x="125" y="530" as="sourcePoint" />
+        <mxPoint x="355" y="530" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_systeme" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_14" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="10: E3 : type déduit de l'auteur (client ou agent affecté) ; mission démarrée">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="380" y="90" as="sourcePoint" />
-        <mxPoint x="380" y="1000" as="targetPoint" />
+        <Array as="points">
+          <mxPoint x="415" y="570" />
+          <mxPoint x="415" y="594" />
+        </Array>
+        <mxPoint x="355" y="570" as="sourcePoint" />
+        <mxPoint x="355" y="594" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_mission" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="11: create(type, description)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="640" y="90" as="sourcePoint" />
-        <mxPoint x="640" y="1000" as="targetPoint" />
+        <mxPoint x="355" y="624" as="sourcePoint" />
+        <mxPoint x="1045" y="624" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_avis" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_16" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="12: signalement_cree → Administrateurs habilités (sans la description)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="880" y="90" as="sourcePoint" />
-        <mxPoint x="880" y="1000" as="targetPoint" />
+        <mxPoint x="355" y="664" as="sourcePoint" />
+        <mxPoint x="1275" y="664" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_obj_signalement" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="13: 201 signalement enregistré">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1120" y="90" as="sourcePoint" />
-        <mxPoint x="1120" y="1000" as="targetPoint" />
+        <mxPoint x="355" y="704" as="sourcePoint" />
+        <mxPoint x="125" y="704" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="lifeline_laveur" edge="1" parent="1" style="html=1;endArrow=none;startArrow=none;dashed=1;strokeColor=#999999;" value="">
+    <mxCell id="e_18" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="14: POST /api/evaluations/avis/{id}/masquer/ (motif?)">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1400" y="90" as="sourcePoint" />
-        <mxPoint x="1400" y="1000" as="targetPoint" />
+        <mxPoint x="1505" y="744" as="sourcePoint" />
+        <mxPoint x="355" y="744" as="targetPoint" />
       </mxGeometry>
+    </mxCell>
+    <mxCell id="e_19" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="15: masque = vrai (réversible par /afficher/)">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="784" as="sourcePoint" />
+        <mxPoint x="815" y="784" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="e_20" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=#FFFFFF;" value="16: 200 avis masqué">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="355" y="824" as="sourcePoint" />
+        <mxPoint x="1505" y="824" as="targetPoint" />
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="note_21" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;size=16;" value="&lt;b&gt;v4, 25/12/2026&lt;/b&gt; : un agent affecté à la mission signale un problème par le même appel (type = agent). Un avis masqué n'est plus visible des autres utilisateurs et n'est plus modifiable par son auteur." vertex="1">
+      <mxGeometry height="70" width="1550" x="40" y="864" as="geometry" />
     </mxCell>
   </root>
 </mxGraphModel>

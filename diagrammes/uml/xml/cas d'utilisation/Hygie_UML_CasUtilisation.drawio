@@ -1,90 +1,90 @@
-<mxGraphModel dx="3168" dy="2153" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="900" math="0" shadow="0">
+<mxGraphModel dx="3168" dy="2153" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1900" math="0" shadow="0">
   <root>
     <mxCell id="0" />
     <mxCell id="1" parent="0" />
     <mxCell id="sysboundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=center;fontStyle=1;fontSize=14;fillColor=none;strokeColor=#666666;" value="Système Hygie" vertex="1">
-      <mxGeometry height="1350" width="920" x="135" y="-330" as="geometry" />
+      <mxGeometry height="1350.0" width="920" x="135" y="30" as="geometry" />
     </mxCell>
     <mxCell id="actor_client" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Client" vertex="1">
-      <mxGeometry height="60" width="30" x="-30" y="-50" as="geometry" />
+      <mxGeometry height="60" width="30" x="-30" y="310" as="geometry" />
     </mxCell>
     <mxCell id="actor_agent" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Agent laveur" vertex="1">
-      <mxGeometry height="60" width="30" x="-30" y="410" as="geometry" />
+      <mxGeometry height="60" width="30" x="-30" y="770" as="geometry" />
     </mxCell>
-    <mxCell id="actor_chef" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Chef d&#39;équipe" vertex="1">
-      <mxGeometry height="60" width="30" x="-30" y="730" as="geometry" />
+    <mxCell id="actor_chef" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Chef d'équipe" vertex="1">
+      <mxGeometry height="60" width="30" x="-30" y="1090" as="geometry" />
     </mxCell>
     <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Administrateur" vertex="1">
-      <mxGeometry height="60" width="30" x="1170" y="170" as="geometry" />
+      <mxGeometry height="60" width="30" x="1170" y="530" as="geometry" />
     </mxCell>
     <mxCell id="actor_partner" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;dashed=1;" value="Futur partenaire" vertex="1">
-      <mxGeometry height="60" width="30" x="1160" y="500" as="geometry" />
+      <mxGeometry height="60" width="30" x="1160" y="860" as="geometry" />
     </mxCell>
-    <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="S&#39;inscrire" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="-270" as="geometry" />
-    </mxCell>
-    <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Ajouter un véhicule" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="-200" as="geometry" />
-    </mxCell>
-    <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Réserver un lavage" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="-130" as="geometry" />
-    </mxCell>
-    <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Choisir un créneau" vertex="1">
-      <mxGeometry height="50" width="190" x="500" y="-100" as="geometry" />
-    </mxCell>
-    <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Payer" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="-60" as="geometry" />
-    </mxCell>
-    <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Noter la prestation" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="10" as="geometry" />
-    </mxCell>
-    <mxCell id="uc7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Signaler un problème" vertex="1">
+    <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="S'inscrire" vertex="1">
       <mxGeometry height="50" width="190" x="200" y="90" as="geometry" />
     </mxCell>
-    <mxCell id="uc9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter le planning" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="453" as="geometry" />
+    <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Ajouter un véhicule" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="160" as="geometry" />
+    </mxCell>
+    <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Réserver un lavage" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="230" as="geometry" />
+    </mxCell>
+    <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Choisir un créneau" vertex="1">
+      <mxGeometry height="50" width="190" x="500" y="260" as="geometry" />
+    </mxCell>
+    <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter ses paiements et remboursements" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="300" as="geometry" />
+    </mxCell>
+    <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Noter la prestation (modifiable 48 h)" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="370" as="geometry" />
+    </mxCell>
+    <mxCell id="uc7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Signaler un problème" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="450" as="geometry" />
+    </mxCell>
+    <mxCell id="uc9" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter ses missions" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="813" as="geometry" />
     </mxCell>
     <mxCell id="uc10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Démarrer une mission" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="310" as="geometry" />
+      <mxGeometry height="50" width="190" x="200" y="670" as="geometry" />
     </mxCell>
     <mxCell id="uc11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Terminer une mission" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="375" as="geometry" />
+      <mxGeometry height="50" width="190" x="200" y="735" as="geometry" />
     </mxCell>
     <mxCell id="uc12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Prendre une photo" vertex="1">
-      <mxGeometry height="50" width="190" x="520" y="340" as="geometry" />
+      <mxGeometry height="50" width="190" x="520" y="700" as="geometry" />
     </mxCell>
-    <mxCell id="uc13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Signaler une anomalie" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="530" as="geometry" />
+    <mxCell id="uc13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Signaler un problème" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="890" as="geometry" />
     </mxCell>
     <mxCell id="uc14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Créer une tournée" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="610" as="geometry" />
+      <mxGeometry height="50" width="190" x="200" y="970" as="geometry" />
     </mxCell>
-    <mxCell id="uc15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Affecter un agent" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="690" as="geometry" />
+    <mxCell id="uc15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Affecter ou changer les agents" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="1050" as="geometry" />
     </mxCell>
     <mxCell id="uc16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Contrôler la qualité" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="770" as="geometry" />
+      <mxGeometry height="50" width="190" x="200" y="1130" as="geometry" />
     </mxCell>
     <mxCell id="uc17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Suivre les revenus" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="850" as="geometry" />
+      <mxGeometry height="50" width="190" x="200" y="1210" as="geometry" />
     </mxCell>
     <mxCell id="uc18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Gérer les utilisateurs" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="50" as="geometry" />
+      <mxGeometry height="50" width="200" x="800" y="410" as="geometry" />
     </mxCell>
     <mxCell id="uc19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Gérer les zones desservies" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="130" as="geometry" />
+      <mxGeometry height="50" width="200" x="800" y="490" as="geometry" />
     </mxCell>
-    <mxCell id="uc20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter les statistiques globales" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="210" as="geometry" />
+    <mxCell id="uc20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter les statistiques" vertex="1">
+      <mxGeometry height="50" width="200" x="800" y="570" as="geometry" />
     </mxCell>
     <mxCell id="uc21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Gérer les tarifs" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="290" as="geometry" />
+      <mxGeometry height="50" width="200" x="800" y="650" as="geometry" />
     </mxCell>
     <mxCell id="uc22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;" value="Recevoir des clients redirigés" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="440" as="geometry" />
+      <mxGeometry height="50" width="200" x="800" y="800" as="geometry" />
     </mxCell>
     <mxCell id="uc23" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#999999;dashed=1;" value="Consulter sa commission" vertex="1">
-      <mxGeometry height="50" width="200" x="800" y="550" as="geometry" />
+      <mxGeometry height="50" width="200" x="800" y="910" as="geometry" />
     </mxCell>
     <mxCell id="assoc0" edge="1" parent="1" source="actor_client" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uc1">
       <mxGeometry relative="1" as="geometry" />
@@ -142,12 +142,12 @@
     </mxCell>
     <mxCell id="assoc19" edge="1" parent="1" source="actor_partner" style="endArrow=none;html=1;rounded=0;entryX=1;entryY=0.5;dashed=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="uc22">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1150" y="520" as="sourcePoint" />
+        <mxPoint x="1150" y="880" as="sourcePoint" />
       </mxGeometry>
     </mxCell>
     <mxCell id="assoc20" edge="1" parent="1" source="actor_partner" style="endArrow=none;html=1;rounded=0;entryX=1;entryY=0.5;dashed=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="uc23">
       <mxGeometry relative="1" as="geometry">
-        <mxPoint x="1150" y="530" as="sourcePoint" />
+        <mxPoint x="1150" y="890" as="sourcePoint" />
       </mxGeometry>
     </mxCell>
     <mxCell id="incl0" edge="1" parent="1" source="uc3" style="endArrow=open;endFill=0;dashed=1;html=1;fontSize=10;" target="uc4" value="&lt;&lt;include&gt;&gt;">
@@ -162,17 +162,17 @@
     <mxCell id="gen0" edge="1" parent="1" source="actor_chef" style="endArrow=block;endFill=0;endSize=16;html=1;rounded=1;curved=0;" target="actor_agent">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter l&#39;historique" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="170" as="geometry" />
+    <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Suivre ses lavages (photos avant / après)" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="530" as="geometry" />
     </mxCell>
     <mxCell id="assoc9" edge="1" parent="1" source="actor_agent" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uc11">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-    <mxCell id="uc24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="S&#39;abonner" vertex="1">
-      <mxGeometry height="50" width="190" x="200" y="240" as="geometry" />
+    <mxCell id="uc24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="S'abonner" vertex="1">
+      <mxGeometry height="50" width="190" x="200" y="600" as="geometry" />
     </mxCell>
     <mxCell id="assoc21" edge="1" parent="1" source="actor_client" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uc24">
       <mxGeometry relative="1" as="geometry" />
     </mxCell>
-  </root>
+  <mxCell id="uc25" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Réinitialiser son mot de passe (code par e-mail)" vertex="1"><mxGeometry height="50" width="210" x="480" y="60" as="geometry" /></mxCell><mxCell id="uc26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Consulter ses notifications" vertex="1"><mxGeometry height="50" width="210" x="480" y="130" as="geometry" /></mxCell><mxCell id="assoc22" edge="1" parent="1" source="actor_client" target="uc25" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="-15" y="0" /><mxPoint x="585" y="0" /></Array></mxGeometry></mxCell><mxCell id="assoc23" edge="1" parent="1" source="actor_client" target="uc26" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value=""><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="-15" y="0" /><mxPoint x="455" y="0" /><mxPoint x="455" y="155" /></Array></mxGeometry></mxCell><mxCell id="uc27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Réinitialiser le mot de passe d'un compte" vertex="1"><mxGeometry height="50" width="200" x="800" y="90" as="geometry" /></mxCell><mxCell id="assoc24" edge="1" parent="1" source="actor_admin" target="uc27" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="uc28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Enregistrer un paiement (confirme la réservation)" vertex="1"><mxGeometry height="50" width="200" x="800" y="160" as="geometry" /></mxCell><mxCell id="assoc25" edge="1" parent="1" source="actor_admin" target="uc28" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="uc29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Enregistrer un remboursement" vertex="1"><mxGeometry height="50" width="200" x="800" y="230" as="geometry" /></mxCell><mxCell id="assoc26" edge="1" parent="1" source="actor_admin" target="uc29" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="uc30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Confirmer ou annuler une réservation" vertex="1"><mxGeometry height="50" width="200" x="800" y="300" as="geometry" /></mxCell><mxCell id="assoc27" edge="1" parent="1" source="actor_admin" target="uc30" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="uc31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Modérer les avis (masquer)" vertex="1"><mxGeometry height="50" width="200" x="800" y="725" as="geometry" /></mxCell><mxCell id="assoc28" edge="1" parent="1" source="actor_admin" target="uc31" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value=""><mxGeometry relative="1" as="geometry" /></mxCell><mxCell id="note_acces" parent="1" vertex="1" style="shape=note;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;spacingRight=8;fontSize=10;fillColor=#f5f5f5;strokeColor=#666666;size=14;" value="&lt;b&gt;v4 (25/12/2026)&lt;/b&gt; : l'Agent laveur et le Chef d'équipe ont aussi accès à « Réinitialiser son mot de passe » et « Consulter ses notifications » (liens non dessinés pour la lisibilité). Le paiement se fait hors application : le Client le consulte, l'Administrateur l'enregistre. Les notifications partent automatiquement aux étapes clés (réservation confirmée, annulée ou expirée ; mission planifiée, démarrée, terminée ; signalement)."><mxGeometry height="90" width="920" x="135" y="1410" as="geometry" /></mxCell></root>
 </mxGraphModel>
