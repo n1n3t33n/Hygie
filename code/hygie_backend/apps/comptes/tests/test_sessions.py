@@ -1,4 +1,5 @@
 """Changer de mot de passe ou désactiver un compte ferme ses sessions ouvertes (22/12/2026)."""
+from django.core.cache import cache
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -14,14 +15,15 @@ NOUVEAU_MOT_DE_PASSE = 'AutreMotDePasse#2027Solide'
 class FermetureDesSessionsTests(APITestCase):
 
     def setUp(self):
+        cache.clear()  # compteur d'échecs de connexion (règle C4)
         zone = Zone.objects.create(nom='Cocody', type_zone='quartier_ouvert')
         self.utilisateur = Utilisateur.objects.create_user(username='awa', password=MOT_DE_PASSE)
-        self.profil = Client.objects.create(utilisateur=self.utilisateur, telephone='0700000000', zone=zone)
+        self.profil = Client.objects.create(utilisateur=self.utilisateur, zone=zone)
         self.url_refresh = reverse('token_refresh')
 
     def _se_connecter(self, mot_de_passe=MOT_DE_PASSE):
         reponse = self.client.post(
-            reverse('token_obtain_pair'), {'username': 'awa', 'password': mot_de_passe},
+            reverse('token_obtain_pair'), {'identifiant': 'awa', 'password': mot_de_passe},
         )
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)
         return reponse.data['refresh']

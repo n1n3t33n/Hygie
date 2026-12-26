@@ -7,12 +7,13 @@
 | Sujet | Contrat |
 |---|---|
 | Base | `https://<hôte>/api/` ; JSON en entrée et en sortie, sauf les photos (multipart) |
-| Connexion | `POST /api/auth/login/` (`username`, `password`) renvoie `access` et `refresh` |
+| Connexion | `POST /api/auth/login/` (`identifiant`, `password`) renvoie `access` et `refresh` ; `identifiant` = téléphone (toute forme : `07 07 12 34 56`, `0707123456`, `+225…`), e-mail (majuscules ignorées) ou nom d'utilisateur ; échec : 401 ; après 5 mots de passe faux pour le même identifiant : 429 (`Retry-After` en secondes, connexion refusée 15 minutes même avec le bon mot de passe) |
+| Téléphone | numéro ivoirien à 10 chiffres, saisi librement (espaces, points, tirets, `+225` ou `00225` acceptés), renvoyé au format `+2250707123456` ; un numéro n'appartient qu'à un compte (déjà pris : 400 sur `telephone`) ; numéros étrangers refusés en v1 |
 | Appels authentifiés | en-tête `Authorization: Bearer <access>` |
 | Jeton expiré | `POST /api/auth/refresh/` (`refresh`) renvoie un nouveau couple ; l'ancien `refresh` est mis en liste noire (rotation) |
 | Durées | développement : accès 60 min, rafraîchissement 30 jours ; production : 15 min et 7 jours (réglables) |
 | Rôle | lu dans le jeton d'accès, claim `role` : `client`, `agent`, `chef_equipe` ou `administrateur` |
-| Identifiant | claim `user_id` ; c'est aussi l'identifiant du profil Client ou Agent |
+| Identifiant | claim `user_id` ; c'est aussi l'identifiant du profil Client ou Agent. Le jeton porte aussi `username`, `email` et `telephone` |
 | Erreurs | 400 : `{"<champ>": ["message"]}` ; 401 : non connecté ; 403 : rôle non autorisé ; 404 : objet inexistant ou non visible ; 405 : méthode non proposée ; 409 : `{"detail": "message"}`, action refusée par l'état de l'objet |
 | Listes | réservations, paiements, paiements d'abonnement, tournées, missions, avis, signalements, notifications : paginées par 20 (`count`, `next`, `previous`, `results`) ; zones, types de véhicule, formules d'abonnement, tarifs, véhicules, abonnements et réservations à planifier : liste simple |
 | Montants | chaînes décimales en FCFA (`"5000.00"`) ; aucun prix n'est écrit dans l'application : ils viennent tous de l'API |
@@ -25,11 +26,12 @@ Attention au nom du rôle Agent : à la création d'un compte (par l'Administrat
 
 | Écran | Route | État |
 |---|---|---|
-| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` ; `email` facultatif mais unique, sans tenir compte des majuscules (adresse déjà prise : 400 sur `email`) | Disponible |
-| Connexion | `POST /api/auth/login/` | Disponible |
+| Inscription | `GET /api/comptes/zones/` (public) puis `POST /api/comptes/inscription/` ; `telephone` obligatoire et unique ; `email` facultatif mais unique, sans tenir compte des majuscules (adresse déjà prise : 400 sur `email`) ; `username` ne peut être ni un numéro ni une adresse e-mail | Disponible |
+| Connexion | `POST /api/auth/login/` : un seul champ « téléphone, e-mail ou nom d'utilisateur » | Disponible |
 | Mon profil | `GET /api/comptes/me/` ; modifier : `PATCH /api/comptes/me/` (`email`, `nom`, `prenom`, `telephone`, `zone`, `point_eau_disponible`, et le dernier lieu mémorisé `repere`, `latitude`, `longitude` ; tout autre champ est refusé en 400) | Disponible |
 | Changer de mot de passe | `POST /api/comptes/mot-de-passe/` (ferme les autres sessions) | Disponible |
 | Mot de passe oublié (étape 1) | `POST /api/comptes/mot-de-passe-oublie/` (`email`, sans connexion) : toujours 202 avec le même message, que l'adresse existe ou non ; un code à 6 chiffres, valable 15 minutes, est envoyé par e-mail (3 codes par heure et par compte au plus) | Disponible |
+| Mot de passe oublié sans e-mail | compte sans adresse : l'application affiche « contactez Hygie » ; l'Administrateur réinitialise le mot de passe (mot de passe temporaire, `POST …/gestion-utilisateurs/{clients|agents}/{id}/reinitialiser-mot-de-passe/`) ; le SMS viendra plus tard (décision du 26/12/2026) | Disponible (par l'Administrateur) |
 | Mot de passe oublié (étape 2) | `POST /api/comptes/mot-de-passe-oublie/confirmer/` (`email`, `code`, `nouveau_mot_de_passe`) : 200 et toutes les sessions sont fermées ; 400 « Code invalide ou expiré. » pour toute cause d'échec (5 essais par code) ; 400 sur `nouveau_mot_de_passe` si la politique n'est pas respectée ; 429 au-delà de 5 appels par minute | Disponible |
 | Types de véhicule et prix | `GET /api/reservations/types-vehicule/` (public) : types proposés (actifs et tarifés), `nom` et `prix` d'un lavage ; gérés par l'Administrateur dans le back-office | Disponible |
 | Mes véhicules | `/api/reservations/vehicules/` (liste, ajout, modification, suppression) ; `type_vehicule` = identifiant d'un type proposé, la réponse donne aussi `type_vehicule_nom` (affiché même si le type a été désactivé depuis) | Disponible |

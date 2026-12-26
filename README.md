@@ -157,7 +157,7 @@ Les apps sont migrées. Les groupes de capacités de l'Administrateur sont cré�
 
 Quatre rôles fonctionnels : `client`, `agent`, `chef_equipe`, `administrateur`.
 
-- `Utilisateur` étend `AbstractUser` sans champ supplémentaire (`AUTH_USER_MODEL = comptes.Utilisateur`).
+- `Utilisateur` étend `AbstractUser` (`AUTH_USER_MODEL = comptes.Utilisateur`) et porte le téléphone (décision du 26/12/2026) : un numéro n'appartient qu'à un compte, tous rôles confondus (contrainte en base), au format `+225` suivi des 10 chiffres ; numéros étrangers prévus en v2.
 - `Client`, `Agent` et `Administrateur` sont des profils reliés à `Utilisateur` par une relation un-à-un.
 - Le chef d'équipe n'est pas un profil séparé : c'est une variante de `Agent` (choix `agent_laveur` / `chef_equipe`).
 - `get_role()` applique la priorité `administrateur > agent > client` et renvoie `None` pour un utilisateur sans profil.
@@ -167,13 +167,15 @@ Quatre rôles fonctionnels : `client`, `agent`, `chef_equipe`, `administrateur`.
 
 | Profil | Création |
 |---|---|
-| Client | Inscription publique (nom, prénom, téléphone, zone, point d'eau disponible) |
-| Agent | Par un administrateur habilité |
+| Client | Inscription publique (nom, prénom, téléphone obligatoire, zone, point d'eau disponible) |
+| Agent | Par un administrateur habilité (téléphone obligatoire) |
 | Administrateur | Par un administrateur disposant de la permission dédiée |
 
 L'ajout d'un véhicule est une étape distincte, après l'inscription.
 
 ### Authentification JWT
+
+Connexion avec un seul champ `identifiant` : téléphone (saisi sous n'importe quelle forme : `07 07 12 34 56`, `+225…`), e-mail (sans tenir compte des majuscules) ou nom d'utilisateur, pour l'API comme pour le back-office (`apps/comptes/backends.py`). Un nouveau nom d'utilisateur ne peut être ni un numéro ni une adresse e-mail (API et back-office). Après 5 mots de passe faux pour un même identifiant (quelle que soit l'écriture du numéro), la connexion est refusée 15 minutes, même avec le bon mot de passe (`CONNEXION_ECHECS_MAX`, `CONNEXION_BLOCAGE_MINUTES`) ; l'API répond alors 429.
 
 | Paramètre | Développement | Production |
 |---|---|---|
@@ -184,7 +186,7 @@ L'ajout d'un véhicule est une étape distincte, après l'inscription.
 | Mise à jour de `last_login` | Oui | Oui |
 | Limitation des requêtes | Non | 30/min anonyme, 600/h connecté |
 
-Claims personnalisées : `username`, `email`, `is_staff`, `is_superuser` et `role` (`client`, `agent`, `chef_equipe`, `administrateur`), calculée par `get_role()` à la génération du jeton (`apps/comptes/serializers/auth.py`). Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
+Claims personnalisées : `username`, `email`, `telephone`, `is_staff`, `is_superuser` et `role` (`client`, `agent`, `chef_equipe`, `administrateur`), calculée par `get_role()` à la génération du jeton (`apps/comptes/serializers/auth.py`). Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
 
 Changer de mot de passe ou désactiver un compte ferme toutes ses sessions : les jetons de rafraîchissement déjà émis sont mis en liste noire.
 
@@ -518,6 +520,7 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 65 routes ; `spectacular -
 | Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
 | Photos des missions | Réduites à l'envoi (JPEG, 1600 px de côté au plus). Disque en développement ; Supabase Storage (compatible S3, bucket privé, liens signés valables 1 h) retenu le 24/12/2026 pour les tests en ligne puis la production : créer le bucket et renseigner `STOCKAGE_FICHIERS=s3` et les variables `S3_*` |
 | Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes, tâche quotidienne d'expiration et taille maximale des envois (10 Mo pour les photos) à configurer |
+| Numéro de téléphone non vérifié | En v1 le numéro n'est pas confirmé par SMS : quelqu'un peut s'inscrire avec le numéro d'un autre, qui devra passer par l'Administrateur. Avant toute réinitialisation par SMS (v2), ajouter la vérification du numéro et ne l'utiliser qu'une fois vérifié |
 | Licence | À définir |
 
 ---
@@ -528,6 +531,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-26 | Connexion par téléphone ou e-mail | Téléphone porté par le compte (un numéro = un compte, format +225 normalisé, contrainte en base) ; un seul champ `identifiant` (téléphone, e-mail ou nom d'utilisateur) pour l'API et le back-office ; migration qui s'arrête sur un numéro illisible ou partagé |
 | 2026-12-26 | Diagrammes de la tarification | MCD, MLD, classes, séquences P1 à P4 et MPD mis à jour (types de véhicule, formules et paiements d'abonnement, montant figé) ; PNG et SVG réexportés |
 | 2026-12-26 | Prix selon le type de véhicule | Types de véhicule et formules d'abonnement gérés dans le back-office (rien en dur) ; montant figé sur la réservation, paiements plafonnés avec reste à payer ; abonnement en forfait mensuel (quota de lavages compris, paiement du mois qui les confirme) |
 | 2026-12-25 | Diagrammes conformes au code | MCD, MLD, MCT, classes, états, séquences P1 à P7, cas d'utilisation, activité, communication, composants, paquets et déploiement mis à jour ; MPD en SQL généré depuis les migrations |

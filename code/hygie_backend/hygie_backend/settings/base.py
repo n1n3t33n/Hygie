@@ -133,6 +133,14 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Hygie Sanitaire <no-repl
 # Vide (défaut) : push désactivé, les notifications restent visibles dans l'application.
 FCM_FICHIER_IDENTIFIANTS = env('FCM_FICHIER_IDENTIFIANTS', default='')
 
+# Décision du 26/12/2026 : connexion par téléphone, e-mail ou nom d'utilisateur (API et
+# back-office). Les permissions restent celles de ModelBackend, dont il hérite.
+AUTHENTICATION_BACKENDS = ['apps.comptes.backends.IdentifiantBackend']
+# Règle C4 (apps/comptes/services/connexion.py) : mots de passe faux tolérés par identifiant,
+# puis durée du blocage.
+CONNEXION_ECHECS_MAX = env.int('CONNEXION_ECHECS_MAX', default=5)
+CONNEXION_BLOCAGE_MINUTES = env.int('CONNEXION_BLOCAGE_MINUTES', default=15)
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=30),

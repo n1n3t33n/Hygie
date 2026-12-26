@@ -54,7 +54,7 @@ class DetailReservationTests(APITestCase):
         self.assertEqual(detail['statut'], StatutReservation.CONFIRMEE)
         self.assertEqual(detail['client'], {
             'id': self.client_hygie.pk, 'nom': utilisateur.last_name,
-            'prenom': utilisateur.first_name, 'telephone': '0700000000',
+            'prenom': utilisateur.first_name, 'telephone': utilisateur.telephone,
         })
         self.assertEqual(detail['lieu'], {
             'zone': {

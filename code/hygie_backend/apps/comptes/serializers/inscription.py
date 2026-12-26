@@ -3,10 +3,10 @@ from django.db import transaction
 from rest_framework import serializers
 
 from apps.comptes.models.client import Client
-from apps.comptes.serializers.base import CompteMixin
+from apps.comptes.serializers.base import CompteMixin, TelephoneObligatoireMixin
 
 
-class ClientInscriptionSerializer(CompteMixin, serializers.ModelSerializer):
+class ClientInscriptionSerializer(TelephoneObligatoireMixin, CompteMixin, serializers.ModelSerializer):
     """
     Inscription publique d'un Client (cas d'utilisation "S'inscrire", 07 UML).
     Champs alignés sur le message 1 du diagramme de séquence P1 validé :

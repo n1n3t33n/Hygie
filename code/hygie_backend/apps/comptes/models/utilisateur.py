@@ -23,7 +23,16 @@ class Utilisateur(AbstractUser):
     Le rôle métier ("client" / "agent" / "chef_equipe" / "administrateur") est
     calculé dynamiquement via get_role() et exposé comme claim JWT "role"
     (voir UtilisateurTokenObtainPairSerializer).
+
+    telephone : porté par le compte, pas par le profil (décision du 26/12/2026) : un numéro
+    n'appartient qu'à un seul compte, tous rôles confondus, et sert d'identifiant de
+    connexion. Format et règles : services/telephones.py ; vide = pas de numéro.
     """
+    telephone = models.CharField(
+        max_length=20, blank=True, default='',
+        help_text="Numéro au format +225 suivi des 10 chiffres ; sert aussi à se connecter.",
+    )
+
     class Meta:
         db_table = 'utilisateur'
         verbose_name = 'Utilisateur'
@@ -37,6 +46,18 @@ class Utilisateur(AbstractUser):
                 Lower('email'),
                 condition=~models.Q(email=''),
                 name='utilisateur_email_unique_insensible_casse',
+            ),
+            # Décision du 26/12/2026 : un numéro renseigné n'appartient qu'à un compte.
+            models.UniqueConstraint(
+                fields=['telephone'],
+                condition=~models.Q(telephone=''),
+                name='utilisateur_telephone_unique',
+            ),
+            # Format international générique (+ et 8 à 15 chiffres) : les règles ivoiriennes
+            # de la v1 sont dans services/telephones.py, la v2 n'aura pas à migrer.
+            models.CheckConstraint(
+                condition=models.Q(telephone='') | models.Q(telephone__regex=r'^\+[0-9]{8,15}$'),
+                name='utilisateur_telephone_format',
             ),
         ]
 

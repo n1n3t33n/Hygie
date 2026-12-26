@@ -37,7 +37,7 @@ def format_client_contact(client):
         'id': client.pk,
         'nom': utilisateur.last_name,
         'prenom': utilisateur.first_name,
-        'telephone': client.telephone,
+        'telephone': utilisateur.telephone,
     }
 
 

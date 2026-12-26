@@ -123,7 +123,7 @@ class DemandeCodeTests(BaseMotDePasseOublieTests):
 class ConfirmationCodeTests(BaseMotDePasseOublieTests):
 
     def _connexion(self, mot_de_passe):
-        return self.client.post('/api/auth/login/', {'username': 'awa', 'password': mot_de_passe})
+        return self.client.post('/api/auth/login/', {'identifiant': 'awa', 'password': mot_de_passe})
 
     def test_bon_code_change_le_mot_de_passe(self):
         self._demander()
@@ -209,7 +209,7 @@ class ConfirmationCodeTests(BaseMotDePasseOublieTests):
 
     def test_sessions_ouvertes_fermees(self):
         refresh = self.client.post(
-            '/api/auth/login/', {'username': 'awa', 'password': MOT_DE_PASSE},
+            '/api/auth/login/', {'identifiant': 'awa', 'password': MOT_DE_PASSE},
         ).data['refresh']
         self._demander()
         self.assertEqual(self._confirmer(self._code_recu()).status_code, status.HTTP_200_OK)

@@ -2,6 +2,7 @@
 import secrets
 
 from django.contrib.auth.password_validation import validate_password
+from django.core.cache import cache
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
@@ -20,16 +21,17 @@ MOT_DE_PASSE = f'Ancien-{secrets.token_hex(8)}-A1'
 class ReinitialisationAdminTests(APITestCase):
 
     def setUp(self):
+        cache.clear()  # compteur d'échecs de connexion (règle C4)
         zone = Zone.objects.create(nom='Cocody', type_zone='quartier_ouvert')
         self.superuser = Utilisateur.objects.create_superuser(username='patron', password=MOT_DE_PASSE)
         self.profil_patron = Administrateur.objects.get(utilisateur=self.superuser)  # créé par signal
         self.agent = Agent.objects.create(
             utilisateur=Utilisateur.objects.create_user(username='kofi', password=MOT_DE_PASSE),
-            telephone='+2250700000001', role='agent_laveur',
+            role='agent_laveur',
         )
         self.client_profil = Client.objects.create(
             utilisateur=Utilisateur.objects.create_user(username='awa', password=MOT_DE_PASSE),
-            telephone='+2250700000002', zone=zone,
+            zone=zone,
         )
         self.autre_admin = Administrateur.objects.create(
             utilisateur=Utilisateur.objects.create_user(username='fatou', password=MOT_DE_PASSE),
@@ -42,7 +44,7 @@ class ReinitialisationAdminTests(APITestCase):
         return [('agent', self.agent), ('client', self.client_profil), ('administrateur', self.autre_admin)]
 
     def _connexion(self, username, mot_de_passe):
-        return self.client.post('/api/auth/login/', {'username': username, 'password': mot_de_passe})
+        return self.client.post('/api/auth/login/', {'identifiant': username, 'password': mot_de_passe})
 
     def test_reinitialisation_de_chaque_type_de_compte(self):
         self.client.force_authenticate(user=self.superuser)

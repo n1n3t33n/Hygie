@@ -6,10 +6,12 @@ from rest_framework import serializers
 from apps.comptes.models.administrateur import Administrateur
 from apps.comptes.models.agent import Agent
 from apps.comptes.models.client import Client
-from apps.comptes.serializers.base import CompteMixin, ProfilDetailMixin
+from apps.comptes.serializers.base import (
+    CompteMixin, ProfilDetailMixin, TelephoneModifiableMixin, TelephoneObligatoireMixin,
+)
 
 
-class AgentCreationSerializer(CompteMixin, serializers.ModelSerializer):
+class AgentCreationSerializer(TelephoneObligatoireMixin, CompteMixin, serializers.ModelSerializer):
     """Création d'un compte Agent — pas d'auto-inscription (07 UML)."""
 
     class Meta:
@@ -22,7 +24,7 @@ class AgentCreationSerializer(CompteMixin, serializers.ModelSerializer):
         return Agent.objects.create(utilisateur=utilisateur, **validated_data)
 
 
-class AgentDetailSerializer(ProfilDetailMixin, serializers.ModelSerializer):
+class AgentDetailSerializer(TelephoneModifiableMixin, ProfilDetailMixin, serializers.ModelSerializer):
     """Liste, consultation et modification d'un Agent existant."""
 
     class Meta:
@@ -31,7 +33,7 @@ class AgentDetailSerializer(ProfilDetailMixin, serializers.ModelSerializer):
         read_only_fields = ['username', 'email', 'nom', 'prenom', 'is_active']
 
 
-class ClientDetailSerializer(ProfilDetailMixin, serializers.ModelSerializer):
+class ClientDetailSerializer(TelephoneModifiableMixin, ProfilDetailMixin, serializers.ModelSerializer):
     """
     Liste, consultation et modification d'un Client existant. Pas de
     serializer de création côté gestion : le Client s'inscrit lui-même
