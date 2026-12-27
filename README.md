@@ -49,8 +49,8 @@ Les comptes Administrateur peuvent recevoir des droits restreints. Cette concept
 | Surface | Technologie | Utilisateurs | État |
 |---|---|---|---|
 | Application mobile (iOS et Android) | Flutter | Clients et Agents | Non commencée |
-| Back-office web | Next.js | Chefs d'équipe et Administrateurs | Non commencé |
-| Site vitrine public | Next.js (projet partagé avec le back-office) | Public | Non commencé |
+| Back-office web | Admin Django, thème Unfold (`/admin/`) | Chefs d'équipe et Administrateurs | Disponible (charte provisoire) |
+| Site vitrine public | Next.js | Public | Non commencé |
 
 Les trois surfaces s'appuient sur la même API, fournie par le backend Django.
 
@@ -77,12 +77,15 @@ Reporté à une phase ultérieure :
 | CORS | django-cors-headers 4.9.0 |
 | Images | Pillow 12.3.0 |
 | Notifications push | firebase-admin 7.7.0 (Firebase Cloud Messaging, Android et iPhone) |
+| Back-office | django-unfold 0.113.0 (thème de l'admin Django) |
 
 Réglages Django : langue `fr`, fuseau horaire `Africa/Abidjan`, clés primaires `BigAutoField`.
 
 ### Web (back-office et site vitrine)
 
-Next.js 16, Tailwind CSS v4, shadcn/ui, Motion, TanStack Query, Recharts. Les jetons JWT seront stockés dans des cookies `httpOnly`.
+Back-office (décision du 25/12/2026) : l'admin Django avec le thème Unfold, servi par le backend sur `/admin/` (app `apps/back_office`). Thème clair ou sombre selon l'appareil ; couleurs et logo réglés dans `hygie_backend/settings/back_office.py`. La couleur principale y est provisoire, en attendant la charte du mobile.
+
+Site vitrine : Next.js 16, Tailwind CSS v4, shadcn/ui, Motion.
 
 ### Mobile
 
@@ -106,6 +109,7 @@ Hygie/
 │       ├── requirements.txt
 │       ├── .env.example
 │       ├── apps/
+│       │   ├── back_office/            # Accès, connexion, langue et habillage du back-office
 │       │   ├── comptes/
 │       │   ├── reservations/
 │       │   ├── paiements/
@@ -113,11 +117,12 @@ Hygie/
 │       │   ├── evaluations/
 │       │   ├── pilotage/
 │       │   └── notifications/
+│       ├── locale/                 # Traduction anglaise des messages de l'API
 │       └── hygie_backend/          # Paquet de configuration
 │           ├── urls.py
 │           ├── asgi.py
 │           ├── wsgi.py
-│           └── settings/           # base.py, development.py, production.py
+│           └── settings/           # base.py, development.py, production.py, back_office.py, stockage.py
 └── diagrammes/                     # Sources draw.io (.drawio) et exports (.svg, .png)
 ```
 
@@ -216,6 +221,18 @@ Groupes d'administrateur, créés par migration :
 | « Administrateur - Modérer les avis » | `evaluations` (masquer / réafficher un avis) |
 
 L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients (seule exception : la modération des avis, qui permet de les masquer sans les modifier).
+
+### Back-office
+
+Règles B1 à B3 (`apps/back_office/services/acces.py`) :
+
+| Règle | Contenu |
+|---|---|
+| B1 | Entrent : les comptes actifs du personnel (`is_staff`, Administrateurs) et les Chefs d'équipe (le rôle suffit). Un Client ou un agent laveur reçoit le même refus qu'un mot de passe faux. Connexion par téléphone, e-mail ou nom d'utilisateur, avec le blocage après 5 essais |
+| B2 | L'Administrateur voit ce que ses groupes lui ouvrent. Le Chef d'équipe ne voit que le module Missions : il y crée ses tournées, planifie les réservations confirmées sans mission et choisit les agents, avec les règles M1 à M4 (les mêmes que l'API) ; il ne voit pas les tournées des autres Chefs |
+| B3 | Le back-office reste en français, quelle que soit la langue du navigateur (l'API, elle, suit `Accept-Language`) |
+
+Les formulaires du back-office ne contiennent aucune règle : ils appellent les services, qui vérifient sans rien écrire, puis enregistrent (sous verrou) et préviennent le Client et les agents.
 
 ---
 
@@ -358,6 +375,7 @@ Les sources `.drawio` sont la référence. Elles ont été remises en conformit�
 | Clé étrangère `Client` directe sur `Reservation` | Écart assumé par rapport au MCD v3, où le lien passait indirectement par Véhicule ou Abonnement, tous deux optionnels |
 | Exclusivité des profils par validation dans les serializers | Choisie plutôt qu'une contrainte multi-tables complexe en base |
 | Logique métier dans `services/` | Voir [architecture du backend](#5-architecture-du-backend) |
+| Back-office = admin Django + Unfold, pas Next.js (25/12/2026) | Le back-office réutilise les fiches, permissions et règles déjà écrites, et il est prêt pour la sortie des applications ; Next.js reste pour le site vitrine |
 | Notifications : liste dans l'application + push FCM (24/12/2026) | Un WebSocket seul n'atteint pas un téléphone dont l'application est fermée ; le push part après la validation de la transaction et son échec ne bloque jamais l'action. WebSocket (Django Channels) prévu plus tard seulement |
 
 ---
@@ -413,6 +431,8 @@ python manage.py test apps
 
 Les mêmes vérifications (`check`, `makemigrations --check`, `test apps`) tournent automatiquement sur GitHub Actions, avec PostgreSQL 16, à chaque push sur `main` ou `develop` et sur chaque Pull Request.
 
+Au déploiement, `python manage.py collectstatic` rassemble les fichiers du back-office (thème Unfold) dans `staticfiles/`, que l'hébergeur doit servir sous `/static/`.
+
 Tâches quotidiennes à planifier une fois l'hébergeur choisi (`--dry-run` pour simuler) :
 
 - `python manage.py expirer_reservations`, après minuit (heure d'Abidjan) ;
@@ -438,7 +458,7 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 | `DEBUG` | Mode debug (`True` en local) |
 | `DATABASE_URL` | Connexion à PostgreSQL (utilisateur, mot de passe, hôte, port, base) |
 | `ALLOWED_HOSTS` | Hôtes autorisés, séparés par des virgules |
-| `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur back-office Next.js en local) |
+| `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur site vitrine Next.js en local) |
 
 Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS), l'envoi d'e-mails (Brevo), le stockage des photos (disque ou Supabase Storage) et `FCM_FICHIER_IDENTIFIANTS` (chemin du fichier JSON du compte de service Firebase ; vide = push désactivé, les notifications restent dans l'application) sont documentées dans `.env.example`. Ce fichier JSON est un secret : il reste hors du dépôt (motifs `*firebase-adminsdk*.json` et `*compte-service*.json` dans `.gitignore`).
 
@@ -452,7 +472,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 
 | Route | Rôle |
 |---|---|
-| `/admin/` | Interface d'administration Django |
+| `/admin/` | Back-office (admin Django, thème Unfold) : Administrateurs et Chefs d'équipe |
 | `/api/auth/login/` | Obtention d'une paire de jetons (accès + rafraîchissement) |
 | `/api/auth/refresh/` | Rafraîchissement du jeton d'accès (avec rotation) |
 | `/api/auth/verify/` | Vérification d'un jeton |
@@ -509,7 +529,8 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 - [x] Rappel la veille du lavage
 - [x] Moyens de paiement configurables dans le back-office
 - [x] Messages de l'API, notifications et push en français et en anglais (`Accept-Language`, langue du compte)
-- [ ] Back-office (admin Django, thème Unfold), version `v1.1.0-backend`
+- [x] Back-office : admin Django avec le thème Unfold, planification par le Chef d'équipe
+- [ ] Version `v1.1.0-backend`
 
 ### Phase 3. Interfaces (non commencée)
 
@@ -549,6 +570,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-27 | Back-office Unfold | Thème Unfold sur toutes les fiches (charte provisoire, réglée dans `settings/back_office.py`) ; entrée des Administrateurs et des Chefs d'équipe (B1) ; le Chef d'équipe crée ses tournées et planifie ses missions avec les règles de l'API (B2) ; back-office toujours en français (B3) |
 | 2026-12-26 | Messages en français et en anglais | Réponses de l'API selon `Accept-Language` (français par défaut) ; langue préférée du compte (`langue`, inscription et profil) pour les notifications et les push ; 175 messages traduits (`locale/en`) ; le back-office reste en français |
 | 2026-12-26 | Moyens de paiement configurables | Table `MoyenPaiement` gérée dans le back-office (nom, instructions, ordre, activation ; code stable) ; liste publique `GET /api/paiements/moyens-paiement/` pour le mobile ; un nouveau paiement ou remboursement n'accepte qu'un moyen actif ; reprise de Wave, Orange Money et MTN Money par migration |
 | 2026-12-26 | Rappel la veille du lavage | Notification `rappel_veille` (liste et push) pour chaque réservation confirmée du lendemain ; commande `envoyer_rappels_veille` sans doublon (date d'envoi gardée sur la réservation) ; diagrammes MCD, MLD, classes et MPD |

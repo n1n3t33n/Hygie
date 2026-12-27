@@ -1,10 +1,11 @@
 from django.contrib import admin
+from unfold.admin import ModelAdmin
 
 from apps.evaluations.models import Avis, Signalement
 from apps.evaluations.services import avis as service_avis
 
 
-class _LectureSeule(admin.ModelAdmin):
+class _LectureSeule(ModelAdmin):
     """
     Back-office en lecture seule : un signalement ne se crée, ne se modifie et ne se
     supprime pas (E3 à E5) ; passer par l'admin contournerait les règles des services.
@@ -21,7 +22,7 @@ class _LectureSeule(admin.ModelAdmin):
 
 
 @admin.register(Avis)
-class AvisAdmin(admin.ModelAdmin):
+class AvisAdmin(ModelAdmin):
     """
     Avis en lecture seule, sauf les champs de masquage pour l'utilisateur qui a la permission
     `evaluations.change_avis` (décision du 22/12/2026). Le masquage passe par les services

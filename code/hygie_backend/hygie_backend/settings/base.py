@@ -6,6 +6,7 @@ sont dans development.py / production.py, jamais ici.
 from pathlib import Path
 import environ
 
+from .back_office import UNFOLD  # noqa: F401 (réglages du thème Unfold)
 from .stockage import configurer_stockages
 
 # __file__ = .../hygie_backend/hygie_backend/settings/base.py
@@ -22,7 +23,10 @@ SECRET_KEY = env('DJANGO_SECRET_KEY')
 
 # --- Apps Django natives ---
 DJANGO_APPS = [
-    'django.contrib.admin',
+    # Thème Unfold du back-office : avant l'admin ; BasicAppConfig laisse le site à
+    # back_office (BackOfficeAdminConfig remplace django.contrib.admin, même admin).
+    'unfold.apps.BasicAppConfig',
+    'apps.back_office.configuration_admin.BackOfficeAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -34,12 +38,13 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     'rest_framework',          # Django REST Framework
     'drf_spectacular',         # Génération Swagger/Redoc
-    'corsheaders',             # Autorise les appels cross-origin (Flutter, futur back-office Next.js)
+    'corsheaders',             # Autorise les appels cross-origin (Flutter, futur site vitrine)
     'rest_framework_simplejwt.token_blacklist',
 ]
 
-# --- Nos 5 apps métier, regroupées dans le dossier apps/ ---
+# --- Nos apps, regroupées dans le dossier apps/ ---
 LOCAL_APPS = [
+    'apps.back_office',
     'apps.comptes',
     'apps.reservations',
     'apps.paiements',
@@ -58,6 +63,7 @@ MIDDLEWARE = [
     # Langue de chaque réponse selon Accept-Language (fr par défaut) : après les sessions,
     # avant CommonMiddleware (documentation Django).
     'django.middleware.locale.LocaleMiddleware',
+    'apps.back_office.middleware.BackOfficeEnFrancais',  # back-office toujours en français (B3)
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
