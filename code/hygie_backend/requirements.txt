@@ -16,6 +16,7 @@ django-unfold==0.113.0
 djangorestframework==3.18.0
 djangorestframework_simplejwt==5.5.1
 drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1
 firebase_admin==7.7.0
 google-api-core==2.46.2
 google-auth==2.63.7

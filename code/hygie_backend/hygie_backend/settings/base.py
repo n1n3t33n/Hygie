@@ -38,6 +38,7 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     'rest_framework',          # Django REST Framework
     'drf_spectacular',         # Génération Swagger/Redoc
+    'drf_spectacular_sidecar', # Fichiers de Swagger UI et Redoc servis par le backend (sans CDN)
     'corsheaders',             # Autorise les appels cross-origin (Flutter, futur site vitrine)
     'rest_framework_simplejwt.token_blacklist',
 ]
@@ -167,11 +168,17 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Hygie Sanitaire API',
     'DESCRIPTION': "API du service de lavage automobile à domicile Hygie Sanitaire",
-    'VERSION': '1.0.0',
+    'VERSION': '1.1.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    # Swagger UI et Redoc dans une version figée, servis comme fichiers statiques du backend
+    # (drf-spectacular-sidecar) au lieu du CDN jsdelivr en @latest : la documentation ne change
+    # pas toute seule et reste lisible sans accès au CDN.
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
 }
 
-# --- CORS (Flutter mobile + futur back-office Next.js) ---
+# --- CORS (Flutter mobile + futur site vitrine Next.js) ---
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[])
 
 MEDIA_URL = 'media/'

@@ -71,7 +71,7 @@ Reporté à une phase ultérieure :
 | Django | 5.2 LTS (5.2.17 dans `requirements.txt`) |
 | Django REST Framework | 3.18.0 |
 | Authentification | djangorestframework-simplejwt 5.5.1 (contrainte `>=5.5.1` volontaire : elle corrige la faille PYSEC-2026-1305, liée à la désactivation des comptes agents) |
-| Documentation d'API | drf-spectacular 0.30.0 |
+| Documentation d'API | drf-spectacular 0.30.0 ; Swagger UI et Redoc servis par le backend (drf-spectacular-sidecar 2026.10.1, version figée, sans CDN) |
 | Configuration | django-environ 0.14.0 |
 | Base de données | PostgreSQL 16, pilote psycopg 3.3.5 (`psycopg[binary]`) |
 | CORS | django-cors-headers 4.9.0 |
@@ -519,7 +519,7 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 - [x] App `pilotage` : statistiques de l'Administrateur
 - [x] Tests automatiques sur PostgreSQL 16 et intégration continue GitHub Actions
 - [x] Recette de bout en bout par l'API (34 étapes, du compte client à l'avis)
-- [ ] Contrôle visuel de `/api/docs/` dans un navigateur
+- [x] Swagger UI et Redoc servis par le backend, version figée (`/api/docs/`, `/api/redoc/`)
 - [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
 - [ ] Paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
 - [x] App `notifications` : liste dans l'application et push Firebase Cloud Messaging (réservation confirmée, annulée ou expirée, rappel la veille du lavage, mission planifiée, agents modifiés, mission démarrée ou terminée, signalement)
@@ -553,7 +553,7 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 | Point | Détail |
 |---|---|
 | Décisions du 22/12/2026 | Validées : paiement non exigé avant le lavage, remboursements faits hors application et enregistrés par l'Administrateur, lieu figé sur la réservation, règles des missions et des évaluations. Reste à valider : la liste des statistiques |
-| Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
+| Swagger `/api/docs/` | Swagger UI et Redoc sont servis par le backend dans une version figée (plus de CDN en `@latest`) ; les pages, le schéma et chaque fichier chargé répondent (200), schéma valide. Reste à regarder les pages dans un navigateur : sur le poste de développement, le navigateur automatisé n'a pas pu démarrer (mémoire insuffisante) |
 | Manques pour le mobile | Paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
 | Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur retenu le 24/12/2026 : Brevo (300 e-mails par jour gratuits, SMTP) ; au déploiement, créer le compte, valider l'adresse d'expédition et renseigner `EMAIL_URL` et `DEFAULT_FROM_EMAIL` (exemple dans `.env.example`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
 | Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
@@ -570,6 +570,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-27 | Documentation de l'API hors CDN | Swagger UI et Redoc servis comme fichiers statiques du backend (drf-spectacular-sidecar, version figée) ; version du schéma 1.1.0 |
 | 2026-12-27 | Routes sans répétition | La ressource principale d'une app est servie à sa racine : `/api/reservations/`, `/api/paiements/`, `/api/missions/` (au lieu de `/api/reservations/reservations/`…), comme `/api/notifications/` ; noms de routes inchangés |
 | 2026-12-27 | Back-office Unfold | Thème Unfold sur toutes les fiches (charte provisoire, réglée dans `settings/back_office.py`) ; entrée des Administrateurs et des Chefs d'équipe (B1) ; le Chef d'équipe crée ses tournées et planifie ses missions avec les règles de l'API (B2) ; back-office toujours en français (B3) |
 | 2026-12-26 | Messages en français et en anglais | Réponses de l'API selon `Accept-Language` (français par défaut) ; langue préférée du compte (`langue`, inscription et profil) pour les notifications et les push ; 175 messages traduits (`locale/en`) ; le back-office reste en français |
