@@ -33,9 +33,9 @@ class _ReservationBaseView:
 
 class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView):
     """
-    GET  /api/reservations/reservations/ — mes réservations (Client) ou toutes (Administrateur
+    GET  /api/reservations/ — mes réservations (Client) ou toutes (Administrateur
                                            habilité), 20 par page, filtre facultatif ?statut=
-    POST /api/reservations/reservations/ — réserver (Client uniquement), toujours « en attente »
+    POST /api/reservations/ — réserver (Client uniquement), toujours « en attente »
     """
     pagination_class = PaginationReservations
 
@@ -65,7 +65,7 @@ class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView
 
 class ReservationDetailView(_ReservationBaseView, generics.RetrieveAPIView):
     """
-    GET /api/reservations/reservations/<pk>/
+    GET /api/reservations/<pk>/
     Une réservation d'un autre client répond 404 (son existence n'est pas révélée).
     """
     action_reservation = 'consulter'
@@ -88,7 +88,7 @@ class _ReservationActionView(_ReservationBaseView, generics.GenericAPIView):
 
 
 class ReservationAnnulerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/annuler/ — Client (jusqu'à la veille) ou Administrateur."""
+    """POST /api/reservations/<pk>/annuler/ — Client (jusqu'à la veille) ou Administrateur."""
     action_reservation = 'annuler'
 
     def executer(self, reservation):
@@ -98,7 +98,7 @@ class ReservationAnnulerView(_ReservationActionView):
 
 
 class ReservationConfirmerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/confirmer/ — Administrateur habilité."""
+    """POST /api/reservations/<pk>/confirmer/ — Administrateur habilité."""
     action_reservation = 'administrer'
 
     def executer(self, reservation):
@@ -106,7 +106,7 @@ class ReservationConfirmerView(_ReservationActionView):
 
 
 class ReservationTerminerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/terminer/ — Administrateur habilité, dès le jour prévu."""
+    """POST /api/reservations/<pk>/terminer/ — Administrateur habilité, dès le jour prévu."""
     action_reservation = 'administrer'
 
     def executer(self, reservation):

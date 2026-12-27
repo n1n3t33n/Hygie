@@ -59,7 +59,7 @@
         <mxPoint x="125" y="170" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="3: POST /api/reservations/reservations/ (date, créneau, type_vehicule ou véhicule, abonnement?, lieu?, pointEau)">
+    <mxCell id="e_3" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="3: POST /api/reservations/ (date, créneau, type_vehicule ou véhicule, abonnement?, lieu?, pointEau)">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="210" as="sourcePoint" />
         <mxPoint x="355" y="210" as="targetPoint" />
@@ -146,7 +146,7 @@
         <mxPoint x="1150" y="646" as="targetPoint" />
       </mxGeometry>
     </mxCell>
-    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="13: POST /api/reservations/reservations/{id}/annuler/">
+    <mxCell id="e_17" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;startArrow=none;strokeWidth=1;fontSize=10;fontColor=#333333;labelBackgroundColor=none;verticalAlign=bottom;spacingBottom=2;" value="13: POST /api/reservations/{id}/annuler/">
       <mxGeometry relative="1" as="geometry">
         <mxPoint x="125" y="754" as="sourcePoint" />
         <mxPoint x="355" y="754" as="targetPoint" />

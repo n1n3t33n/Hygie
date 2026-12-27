@@ -36,8 +36,8 @@ class _MissionBaseView:
 
 class MissionListCreateView(_MissionBaseView, generics.ListCreateAPIView):
     """
-    GET  /api/missions/missions/ — les missions visibles de l'appelant, 20 par page
-    POST /api/missions/missions/ — créer une mission et affecter ses agents (Chef de la
+    GET  /api/missions/ — les missions visibles de l'appelant, 20 par page
+    POST /api/missions/ — créer une mission et affecter ses agents (Chef de la
                                    tournée uniquement)
     """
     pagination_class = PaginationMissions
@@ -56,8 +56,8 @@ class MissionListCreateView(_MissionBaseView, generics.ListCreateAPIView):
 
 class MissionDetailView(_MissionBaseView, generics.RetrieveUpdateAPIView):
     """
-    GET   /api/missions/missions/<pk>/ — une mission non visible répond 404
-    PATCH /api/missions/missions/<pk>/ — remplace les agents (Chef de la tournée, mission
+    GET   /api/missions/<pk>/ — une mission non visible répond 404
+    PATCH /api/missions/<pk>/ — remplace les agents (Chef de la tournée, mission
                                          planifiée uniquement)
     """
     http_method_names = ['get', 'patch', 'head', 'options']
@@ -101,7 +101,7 @@ class _MissionExecutionView(_MissionBaseView, generics.GenericAPIView):
 
 
 class MissionDemarrerView(_MissionExecutionView):
-    """POST /api/missions/missions/<pk>/demarrer/ — champ photo_avant (agent affecté ou chef)."""
+    """POST /api/missions/<pk>/demarrer/ — champ photo_avant (agent affecté ou chef)."""
     serializer_class = DemarrerMissionSerializer
 
     def executer(self, mission, donnees):
@@ -111,7 +111,7 @@ class MissionDemarrerView(_MissionExecutionView):
 
 
 class MissionTerminerView(_MissionExecutionView):
-    """POST /api/missions/missions/<pk>/terminer/ — champ photo_apres (agent affecté ou chef)."""
+    """POST /api/missions/<pk>/terminer/ — champ photo_apres (agent affecté ou chef)."""
     serializer_class = TerminerMissionSerializer
 
     def executer(self, mission, donnees):
