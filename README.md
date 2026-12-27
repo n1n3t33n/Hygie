@@ -496,7 +496,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | `evaluations` | `avis/`, `signalements/` |
 | `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
-Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md). Les écrans à modéliser, les décisions de conception et l'ordre de travail sont dans [docs/prompt-passage-mobile.md](docs/prompt-passage-mobile.md).
 
 ---
 
