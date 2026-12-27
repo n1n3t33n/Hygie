@@ -1,8 +1,10 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 
-from apps.comptes.models import Client
+from apps.comptes.models import Client, Zone
 
 from .abonnement import Abonnement
+from .type_vehicule import TypeVehicule
 from .vehicule import Vehicule
 
 
@@ -10,18 +12,18 @@ class Creneau(models.TextChoices):
     """
     Créneaux horaires proposés (RG3 : sécurité des agents en horaire de nuit).
     """
-    MATIN = 'matin', 'Matin (4h–6h30)'
-    SOIR = 'soir', 'Soir (20h–00h)'
+    MATIN = 'matin', gettext_lazy('Matin (4h–6h30)')
+    SOIR = 'soir', gettext_lazy('Soir (20h–00h)')
 
 
 class StatutReservation(models.TextChoices):
     """
     Statut de la réservation (07 UML, diagramme de classes v2 ; diagramme d'états-transitions).
     """
-    EN_ATTENTE = 'en_attente', 'En attente'
-    CONFIRMEE = 'confirmee', 'Confirmée'
-    ANNULEE = 'annulee', 'Annulée'
-    TERMINEE = 'terminee', 'Terminée'
+    EN_ATTENTE = 'en_attente', gettext_lazy('En attente')
+    CONFIRMEE = 'confirmee', gettext_lazy('Confirmée')
+    ANNULEE = 'annulee', gettext_lazy('Annulée')
+    TERMINEE = 'terminee', gettext_lazy('Terminée')
 
 
 class MotifAnnulation(models.TextChoices):
@@ -74,6 +76,15 @@ class Reservation(models.Model):
         blank=True,
         related_name='reservations',
     )
+    # Prix (décision du 26/12/2026) : le type de véhicule est obligatoire, même sans véhicule
+    # enregistré (RG5) ; le montant est calculé à la création à partir du prix du type puis
+    # figé. 0 = lavage compris dans le forfait d'un abonnement.
+    type_vehicule = models.ForeignKey(
+        TypeVehicule,
+        on_delete=models.PROTECT,
+        related_name='reservations',
+    )
+    montant = models.DecimalField(max_digits=10, decimal_places=2)
     # Lien optionnel Abonnement↔Réservation (07 UML, diagramme de classes v2)
     abonnement = models.ForeignKey(
         Abonnement,
@@ -82,6 +93,20 @@ class Reservation(models.Model):
         blank=True,
         related_name='reservations',
     )
+    # Lieu du lavage, figé à la création (décision du 22/12/2026) : changer son profil ne
+    # déplace pas une réservation existante. Repère vide seulement pour les réservations
+    # antérieures à cette décision ; le service l'exige pour toute nouvelle réservation.
+    zone = models.ForeignKey(
+        Zone,
+        on_delete=models.PROTECT,
+        related_name='reservations',
+    )
+    repere = models.CharField(max_length=500, blank=True, default='')
+    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    # Rappel la veille (décision du 25/12/2026) : renseigné à l'envoi, un seul rappel par
+    # réservation (services/rappels.py).
+    rappel_envoye_le = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         db_table = 'reservation'
@@ -101,7 +126,27 @@ class Reservation(models.Model):
                 condition=models.Q(statut='annulee') | models.Q(motif_annulation__isnull=True),
                 name='motif_annulation_seulement_si_annulee',
             ),
+            models.CheckConstraint(
+                condition=models.Q(montant__gte=0), name='reservation_montant_positif',
+            ),
+            # Position GPS : les deux coordonnées ou aucune, dans les bornes terrestres.
+            models.CheckConstraint(
+                condition=(
+                    models.Q(latitude__isnull=True, longitude__isnull=True)
+                    | models.Q(
+                        latitude__gte=-90, latitude__lte=90,
+                        longitude__gte=-180, longitude__lte=180,
+                    )
+                ),
+                name='reservation_coordonnees_coherentes',
+            ),
         ]
+
+    def save(self, *args, **kwargs):
+        # Sans zone explicite, la réservation prend la zone du client à sa création.
+        if self.zone_id is None and self.client_id is not None:
+            self.zone_id = self.client.zone_id
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"Réservation #{self.id_reservation} — {self.client} ({self.get_statut_display()})"

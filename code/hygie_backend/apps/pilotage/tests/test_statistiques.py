@@ -8,8 +8,9 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from apps.comptes.models import Client
+from apps.evaluations.services import avis as service_avis
 from apps.evaluations.tests.fabriques import creer_avis, creer_mission, creer_signalement
-from apps.paiements.models import Paiement
+from apps.paiements.models import Paiement, Remboursement
 from apps.pilotage.services import statistiques as service
 from apps.reservations.models import StatutReservation
 from apps.reservations.services.exceptions import ErreurMetier
@@ -24,8 +25,16 @@ URL = reverse('pilotage:statistiques')
 
 def _payer(reservation, montant, mode='wave', il_y_a_jours=0):
     return Paiement.objects.create(
-        reservation=reservation, montant=Decimal(montant), mode_paiement=mode,
+        reservation=reservation, montant=Decimal(montant), mode_paiement_id=mode,
         date_paiement=timezone.now() - datetime.timedelta(days=il_y_a_jours),
+    )
+
+
+def _rembourser(paiement, montant, il_y_a_jours=0):
+    return Remboursement.objects.create(
+        paiement=paiement, montant=Decimal(montant), mode_id='wave', motif='Annulation',
+        date_remboursement=timezone.now() - datetime.timedelta(days=il_y_a_jours),
+        enregistre_par=creer_superuser(),
     )
 
 
@@ -78,6 +87,19 @@ class CalculsTests(APITestCase):
         self.assertEqual(paiements['montant_total'], '5500.50')
         self.assertEqual(paiements['par_mode']['wave'], {'nombre': 1, 'montant': '2000.00'})
         self.assertEqual(paiements['par_mode']['mtn_money'], {'nombre': 0, 'montant': '0.00'})
+        self.assertEqual(paiements['montant_rembourse'], '0.00')
+        self.assertEqual(paiements['montant_net'], '5500.50')
+
+    def test_remboursements_comptes_selon_leur_date_et_deduits_du_net(self):
+        reservation = creer_reservation(self.client_hygie, statut=StatutReservation.CONFIRMEE)
+        paiement = _payer(reservation, '5000')
+        ancien = _payer(reservation, '4000', il_y_a_jours=40)
+        _rembourser(paiement, '1500.25')
+        _rembourser(ancien, '700', il_y_a_jours=40)
+        paiements = self._statistiques()['paiements']
+        self.assertEqual(paiements['montant_total'], '5000.00')
+        self.assertEqual(paiements['montant_rembourse'], '1500.25')
+        self.assertEqual(paiements['montant_net'], '3499.75')
 
     def test_missions_avis_et_signalements(self):
         terminee = creer_mission(self.client_hygie, etat='terminee')
@@ -90,13 +112,24 @@ class CalculsTests(APITestCase):
         creer_signalement(terminee, 'client')
         resultat = self._statistiques()
         self.assertEqual(resultat['missions'], {'terminees': 2})
-        self.assertEqual(resultat['avis'], {'nombre': 2, 'note_moyenne': 3.5})
+        self.assertEqual(resultat['avis'], {'nombre': 2, 'masques': 0, 'note_moyenne': 3.5})
         self.assertEqual(resultat['signalements'], {'total': 2, 'par_type': {'client': 1, 'agent': 1}})
+
+    def test_les_avis_masques_sont_exclus_de_la_moyenne_et_comptes_a_part(self):
+        for note, masque in ((5, False), (1, True), (3, False)):
+            avis = creer_avis(creer_mission(self.client_hygie, etat='terminee'), note=note)
+            if masque:
+                service_avis.masquer_avis(avis, 'Propos injurieux')
+        self.assertEqual(
+            self._statistiques()['avis'], {'nombre': 2, 'masques': 1, 'note_moyenne': 4.0},
+        )
 
     def test_sans_donnees_la_note_moyenne_est_nulle(self):
         resultat = service.statistiques(dans(-10), dans(-5))
         self.assertIsNone(resultat['avis']['note_moyenne'])
         self.assertEqual(resultat['paiements']['montant_total'], '0.00')
+        self.assertEqual(resultat['paiements']['montant_rembourse'], '0.00')
+        self.assertEqual(resultat['paiements']['montant_net'], '0.00')
 
     def test_nouveaux_clients_de_la_periode(self):
         creer_client()

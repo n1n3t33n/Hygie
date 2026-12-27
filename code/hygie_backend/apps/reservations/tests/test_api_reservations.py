@@ -7,7 +7,7 @@ from apps.reservations.models import StatutReservation
 
 from .fabriques import (
     aujourd_hui, creer_administrateur, creer_agent, creer_client, creer_reservation,
-    creer_superuser, creer_vehicule, dans, GROUPE_RESERVATIONS,
+    creer_superuser, creer_type_vehicule, creer_vehicule, dans, GROUPE_RESERVATIONS,
 )
 
 URL_LISTE = reverse('reservations:reservation-list-create')
@@ -22,7 +22,10 @@ class CreationReservationApiTests(APITestCase):
     def setUp(self):
         self.client_hygie = creer_client()
         self.client.force_authenticate(user=self.client_hygie.utilisateur)
-        self.donnees = {'date_reservation': dans(2).isoformat(), 'creneau': 'matin'}
+        self.donnees = {
+            'date_reservation': dans(2).isoformat(), 'creneau': 'matin',
+            'type_vehicule': creer_type_vehicule().pk,
+        }
 
     def test_reservation_en_attente_au_nom_du_client_connecte(self):
         reponse = self.client.post(URL_LISTE, {

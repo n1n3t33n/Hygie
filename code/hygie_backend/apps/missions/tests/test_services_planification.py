@@ -31,12 +31,12 @@ class ReservationsAPlanifierTests(TestCase):
             list(service.reservations_a_planifier(dans(2))), [a_matin, a_soir, b_matin],
         )
 
-    def test_aucun_n_plus_un_sur_client_zone_et_vehicule(self):
+    def test_aucun_n_plus_un_sur_client_lieu_et_vehicule(self):
         for _ in range(4):
             client = creer_client()
             reservation_confirmee(dans(2), client=client, vehicule=creer_vehicule(client))
         with self.assertNumQueries(1):
             for reservation in service.reservations_a_planifier(dans(2)):
                 str(reservation.client)
-                reservation.client.zone.nom
+                reservation.zone.nom  # lieu figé sur la réservation
                 reservation.vehicule.immatriculation

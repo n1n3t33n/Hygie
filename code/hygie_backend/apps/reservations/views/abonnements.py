@@ -1,4 +1,7 @@
+from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import generics, permissions
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from apps.reservations.api_erreurs import ConfirmationRequise
@@ -7,8 +10,12 @@ from apps.reservations.permissions import PeutGererAbonnements
 from apps.reservations.serializers.abonnements import (
     AbonnementFinSerializer,
     AbonnementSerializer,
+    DateDuMoisSerializer,
+    EtatMoisSerializer,
 )
 from apps.reservations.services import abonnements as service_abonnements
+from apps.reservations.services import forfaits
+from apps.reservations.services.exceptions import ErreurMetier
 
 
 class _AbonnementBaseView:
@@ -18,9 +25,9 @@ class _AbonnementBaseView:
         # drf-spectacular génère le schéma Swagger sans utilisateur réel.
         if getattr(self, 'swagger_fake_view', False):
             return Abonnement.objects.none()
-        return service_abonnements.abonnements_accessibles(self.request.user).order_by(
-            '-date_debut', 'id_abonnement'
-        )
+        return service_abonnements.abonnements_accessibles(self.request.user).select_related(
+            'formule', 'type_vehicule',
+        ).order_by('-date_debut', 'id_abonnement')
 
 
 class AbonnementListCreateView(_AbonnementBaseView, generics.ListCreateAPIView):
@@ -51,3 +58,24 @@ class AbonnementDetailView(_AbonnementBaseView, generics.RetrieveUpdateAPIView):
         except ConfirmationRequise as question:
             # 409 : des réservations seraient annulées, on attend la réponse du demandeur.
             return Response(question.payload, status=question.status_code)
+
+class AbonnementMoisView(_AbonnementBaseView, generics.GenericAPIView):
+    """
+    GET /api/reservations/abonnements/<pk>/mois/?date=AAAA-MM-JJ — situation du mois
+        d'abonnement qui contient la date (par défaut aujourd'hui) : lavages compris, utilisés
+        et restants, prix mensuel, montant payé et reste à payer. Date hors de la période de
+        l'abonnement : 400. Un abonnement d'un autre client répond 404.
+    """
+    serializer_class = EtatMoisSerializer
+
+    @extend_schema(parameters=[DateDuMoisSerializer])
+    def get(self, request, *args, **kwargs):
+        abonnement = self.get_object()
+        parametres = DateDuMoisSerializer(data=request.query_params)
+        parametres.is_valid(raise_exception=True)
+        jour = parametres.validated_data.get('date') or timezone.localdate()
+        try:
+            etat = forfaits.etat_du_mois(abonnement, jour)
+        except ErreurMetier as erreur:
+            raise ValidationError({erreur.champ or 'date': [erreur.message]})
+        return Response(EtatMoisSerializer(etat).data)

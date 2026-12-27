@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
 
@@ -29,5 +31,7 @@ def filtre_mission(queryset, parametres):
     if not valeur:
         return queryset
     if not valeur.isdecimal():
-        raise ValidationError({'mission': ["Valeur invalide : un identifiant numérique est attendu."]})
+        raise ValidationError({'mission': [gettext(
+            "Valeur invalide : un identifiant numérique est attendu."
+        )]})
     return queryset.filter(mission_id=int(valeur))

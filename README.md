@@ -4,7 +4,7 @@ Plateforme numérique de gestion d'un service de lavage automobile mobile destin
 
 **Statut : développement actif du backend.** L'analyse et la modélisation (MERISE + UML) sont terminées. Le backend Django est actuellementc onstruit application par application.
 
-Dernière mise à jour du README : dimanche 18 octobre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
+Dernière mise à jour du README : samedi 26 décembre 2026 (voir le [journal des étapes](#14-journal-des-étapes)).
 
 ---
 
@@ -49,8 +49,8 @@ Les comptes Administrateur peuvent recevoir des droits restreints. Cette concept
 | Surface | Technologie | Utilisateurs | État |
 |---|---|---|---|
 | Application mobile (iOS et Android) | Flutter | Clients et Agents | Non commencée |
-| Back-office web | Next.js | Chefs d'équipe et Administrateurs | Non commencé |
-| Site vitrine public | Next.js (projet partagé avec le back-office) | Public | Non commencé |
+| Back-office web | Admin Django, thème Unfold (`/admin/`) | Chefs d'équipe et Administrateurs | Disponible (charte provisoire) |
+| Site vitrine public | Next.js | Public | Non commencé |
 
 Les trois surfaces s'appuient sur la même API, fournie par le backend Django.
 
@@ -71,17 +71,21 @@ Reporté à une phase ultérieure :
 | Django | 5.2 LTS (5.2.17 dans `requirements.txt`) |
 | Django REST Framework | 3.18.0 |
 | Authentification | djangorestframework-simplejwt 5.5.1 (contrainte `>=5.5.1` volontaire : elle corrige la faille PYSEC-2026-1305, liée à la désactivation des comptes agents) |
-| Documentation d'API | drf-spectacular 0.30.0 |
+| Documentation d'API | drf-spectacular 0.30.0 ; Swagger UI et Redoc servis par le backend (drf-spectacular-sidecar 2026.10.1, version figée, sans CDN) |
 | Configuration | django-environ 0.14.0 |
 | Base de données | PostgreSQL 16, pilote psycopg 3.3.5 (`psycopg[binary]`) |
 | CORS | django-cors-headers 4.9.0 |
 | Images | Pillow 12.3.0 |
+| Notifications push | firebase-admin 7.7.0 (Firebase Cloud Messaging, Android et iPhone) |
+| Back-office | django-unfold 0.113.0 (thème de l'admin Django) |
 
 Réglages Django : langue `fr`, fuseau horaire `Africa/Abidjan`, clés primaires `BigAutoField`.
 
 ### Web (back-office et site vitrine)
 
-Next.js 16, Tailwind CSS v4, shadcn/ui, Motion, TanStack Query, Recharts. Les jetons JWT seront stockés dans des cookies `httpOnly`.
+Back-office (décision du 25/12/2026) : l'admin Django avec le thème Unfold, servi par le backend sur `/admin/` (app `apps/back_office`). Thème clair ou sombre selon l'appareil ; couleurs et logo réglés dans `hygie_backend/settings/back_office.py`. La couleur principale y est provisoire, en attendant la charte du mobile.
+
+Site vitrine : Next.js 16, Tailwind CSS v4, shadcn/ui, Motion.
 
 ### Mobile
 
@@ -105,17 +109,20 @@ Hygie/
 │       ├── requirements.txt
 │       ├── .env.example
 │       ├── apps/
+│       │   ├── back_office/            # Accès, connexion, langue et habillage du back-office
 │       │   ├── comptes/
 │       │   ├── reservations/
 │       │   ├── paiements/
 │       │   ├── missions/
 │       │   ├── evaluations/
-│       │   └── pilotage/
+│       │   ├── pilotage/
+│       │   └── notifications/
+│       ├── locale/                 # Traduction anglaise des messages de l'API
 │       └── hygie_backend/          # Paquet de configuration
 │           ├── urls.py
 │           ├── asgi.py
 │           ├── wsgi.py
-│           └── settings/           # base.py, development.py, production.py
+│           └── settings/           # base.py, development.py, production.py, back_office.py, stockage.py
 └── diagrammes/                     # Sources draw.io (.drawio) et exports (.svg, .png)
 ```
 
@@ -123,16 +130,17 @@ Hygie/
 
 ## 5. Architecture du backend
 
-Le backend est organisé en six applications Django, une par domaine métier, regroupées dans `apps/` :
+Le backend est organisé en sept applications Django, une par domaine métier, regroupées dans `apps/` :
 
 | App | Rôle | Dépend de |
 |---|---|---|
 | `comptes` | Utilisateurs, profils (Client, Agent, Administrateur), zones, profil courant, mot de passe, sessions, permissions | aucune |
 | `reservations` | Véhicules, abonnements, réservations, expiration automatique | `comptes` |
-| `paiements` | Tarifs, enregistrement des paiements (qui confirment la réservation) | `reservations` |
+| `paiements` | Tarifs, enregistrement des paiements (qui confirment la réservation) et des remboursements faits hors application | `reservations` |
 | `missions` | Tournées, missions, affectation des agents, exécution avec photos | `comptes`, `reservations` |
 | `evaluations` | Avis et signalements sur les missions | `missions` |
 | `pilotage` | Statistiques de l'Administrateur (lecture seule, aucun modèle) | toutes, sans réciproque |
+| `notifications` | Notifications dans l'application (lu / non lu) et push Firebase Cloud Messaging ; appelée par les services de `reservations`, `missions` et `evaluations` | `comptes` |
 
 Ces dépendances proviennent du diagramme de packages UML. Elles déterminent l'ordre de développement : on commence par l'app dont les dépendances sont déjà terminées.
 
@@ -154,7 +162,7 @@ Les apps sont migrées. Les groupes de capacités de l'Administrateur sont cré�
 
 Quatre rôles fonctionnels : `client`, `agent`, `chef_equipe`, `administrateur`.
 
-- `Utilisateur` étend `AbstractUser` sans champ supplémentaire (`AUTH_USER_MODEL = comptes.Utilisateur`).
+- `Utilisateur` étend `AbstractUser` (`AUTH_USER_MODEL = comptes.Utilisateur`) et porte le téléphone (décision du 26/12/2026) : un numéro n'appartient qu'à un compte, tous rôles confondus (contrainte en base), au format `+225` suivi des 10 chiffres ; numéros étrangers prévus en v2.
 - `Client`, `Agent` et `Administrateur` sont des profils reliés à `Utilisateur` par une relation un-à-un.
 - Le chef d'équipe n'est pas un profil séparé : c'est une variante de `Agent` (choix `agent_laveur` / `chef_equipe`).
 - `get_role()` applique la priorité `administrateur > agent > client` et renvoie `None` pour un utilisateur sans profil.
@@ -164,13 +172,15 @@ Quatre rôles fonctionnels : `client`, `agent`, `chef_equipe`, `administrateur`.
 
 | Profil | Création |
 |---|---|
-| Client | Inscription publique (nom, prénom, téléphone, zone, point d'eau disponible) |
-| Agent | Par un administrateur habilité |
+| Client | Inscription publique (nom, prénom, téléphone obligatoire, zone, point d'eau disponible) |
+| Agent | Par un administrateur habilité (téléphone obligatoire) |
 | Administrateur | Par un administrateur disposant de la permission dédiée |
 
 L'ajout d'un véhicule est une étape distincte, après l'inscription.
 
 ### Authentification JWT
+
+Connexion avec un seul champ `identifiant` : téléphone (saisi sous n'importe quelle forme : `07 07 12 34 56`, `+225…`), e-mail (sans tenir compte des majuscules) ou nom d'utilisateur, pour l'API comme pour le back-office (`apps/comptes/backends.py`). Un nouveau nom d'utilisateur ne peut être ni un numéro ni une adresse e-mail (API et back-office). Après 5 mots de passe faux pour un même identifiant (quelle que soit l'écriture du numéro), la connexion est refusée 15 minutes, même avec le bon mot de passe (`CONNEXION_ECHECS_MAX`, `CONNEXION_BLOCAGE_MINUTES`) ; l'API répond alors 429.
 
 | Paramètre | Développement | Production |
 |---|---|---|
@@ -181,7 +191,7 @@ L'ajout d'un véhicule est une étape distincte, après l'inscription.
 | Mise à jour de `last_login` | Oui | Oui |
 | Limitation des requêtes | Non | 30/min anonyme, 600/h connecté |
 
-Claims personnalisées : `username`, `email`, `is_staff`, `is_superuser` et `role` (`client`, `agent`, `chef_equipe`, `administrateur`), calculée par `get_role()` à la génération du jeton (`apps/comptes/serializers/auth.py`). Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
+Claims personnalisées : `username`, `email`, `telephone`, `is_staff`, `is_superuser` et `role` (`client`, `agent`, `chef_equipe`, `administrateur`), calculée par `get_role()` à la génération du jeton (`apps/comptes/serializers/auth.py`). Les claims `id_zone`, `id_agent` et `id_client` ont été abandonnées (redondantes avec `user_id`).
 
 Changer de mot de passe ou désactiver un compte ferme toutes ses sessions : les jetons de rafraîchissement déjà émis sont mis en liste noire.
 
@@ -208,8 +218,21 @@ Groupes d'administrateur, créés par migration :
 | « Administrateur - Gérer les paiements » | `paiements` |
 | « Administrateur - Consulter les missions » | `missions` |
 | « Administrateur - Consulter les évaluations » | `evaluations` |
+| « Administrateur - Modérer les avis » | `evaluations` (masquer / réafficher un avis) |
 
-L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients.
+L'Administrateur reste en lecture seule sur les missions et les évaluations : elles émanent des agents et des clients (seule exception : la modération des avis, qui permet de les masquer sans les modifier).
+
+### Back-office
+
+Règles B1 à B3 (`apps/back_office/services/acces.py`) :
+
+| Règle | Contenu |
+|---|---|
+| B1 | Entrent : les comptes actifs du personnel (`is_staff`, Administrateurs) et les Chefs d'équipe (le rôle suffit). Un Client ou un agent laveur reçoit le même refus qu'un mot de passe faux. Connexion par téléphone, e-mail ou nom d'utilisateur, avec le blocage après 5 essais |
+| B2 | L'Administrateur voit ce que ses groupes lui ouvrent. Le Chef d'équipe ne voit que le module Missions : il y crée ses tournées, planifie les réservations confirmées sans mission et choisit les agents, avec les règles M1 à M4 (les mêmes que l'API) ; il ne voit pas les tournées des autres Chefs |
+| B3 | Le back-office reste en français, quelle que soit la langue du navigateur (l'API, elle, suit `Accept-Language`) |
+
+Les formulaires du back-office ne contiennent aucune règle : ils appellent les services, qui vérifient sans rien écrire, puis enregistrent (sous verrou) et préviennent le Client et les agents.
 
 ---
 
@@ -221,11 +244,16 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 |---|---|---|
 | `Zone` | comptes | Zone de service. Types : `compound_ferme`, `quartier_ouvert` |
 | `Client`, `Agent`, `Administrateur` | comptes | Profils liés à `Utilisateur` |
-| `Vehicule` | reservations | Immatriculation, type (`citadine`, `berline`, `suv_4x4`, `utilitaire`), lié à un Client |
-| `Abonnement` | reservations | Fréquence (`hebdomadaire`, `bimensuelle`, `mensuelle`), date de début et de fin, lié à un Client |
-| `Reservation` | reservations | Date, créneau (matin / soir), statut, lié à un Véhicule (0..1) et à un Abonnement (0..1) |
-| `Tarif` | paiements | Tarification indicative |
-| `Paiement` | paiements | Montant, mode mobile money (Wave, Orange Money, MTN Money), date ; lié à une Réservation |
+| `TypeVehicule` | reservations | Type de véhicule et prix d'un lavage, gérés dans le back-office (ajout, renommage, désactivation, prix) |
+| `FormuleAbonnement` | reservations | Formule de forfait mensuel gérée dans le back-office : lavages par mois, remise en % |
+| `Vehicule` | reservations | Immatriculation, type (`TypeVehicule`), lié à un Client |
+| `Abonnement` | reservations | Formule et type de véhicule choisis à la souscription ; lavages par mois, remise et prix mensuel figés ; date de début et de fin, lié à un Client |
+| `Reservation` | reservations | Date, créneau (matin / soir), statut, type de véhicule, montant figé, lieu figé (zone, repère, GPS facultatif), lié à un Véhicule (0..1) et à un Abonnement (0..1) |
+| `Tarif` | paiements | Catalogue libre (options, suppléments), sans effet sur les montants |
+| `MoyenPaiement` | paiements | Moyen de paiement accepté (code stable, nom, instructions affichées au client, ordre, actif), géré dans le back-office ; au départ Wave, Orange Money et MTN Money, l'Administrateur peut en ajouter (espèces…) ou en désactiver |
+| `Paiement` | paiements | Montant, moyen de paiement (`MoyenPaiement`), date ; lié à une Réservation |
+| `PaiementAbonnement` | paiements | Paiement d'un mois d'abonnement (forfait), saisi par l'Administrateur ; plafonné au prix mensuel |
+| `Remboursement` | paiements | Remboursement d'un Paiement fait à la main hors application, enregistré par l'Administrateur : montant, mode, date, motif ; jamais modifiable ni supprimable |
 | `Tournee` | missions | Journée de travail créée par un Chef d'équipe |
 | `Mission` | missions | Exécution d'une réservation : agents (table `Realise`), démarrage, fin, photos avant et après |
 | `Avis` | evaluations | Note de 1 à 5 et commentaire, un par mission terminée |
@@ -235,21 +263,28 @@ L'Administrateur reste en lecture seule sur les missions et les évaluations : e
 
 | Règle | Contenu |
 |---|---|
+| RG1 | Un point d'eau est requis au lieu du lavage |
+| E-mail | Facultatif ; une adresse renseignée n'appartient qu'à un compte, sans tenir compte des majuscules (contrôle à l'inscription, à la création par l'Administrateur et dans le profil ; contrainte en base) |
+| Lieu | Chaque réservation fige son lieu (zone, repère obligatoire, GPS facultatif) ; le profil Client garde le dernier lieu utilisé pour le pré-remplir |
 | RG2 | Photo avant obligatoire pour démarrer une mission, photo après pour la terminer |
 | RG3 | Deux créneaux : matin (4h–6h30) et soir (20h–00h) |
 | RG4 | Le Client annule jusqu'à la veille ; l'Administrateur à tout moment avant la fin |
+| Langue | Messages de l'API dans la langue de la requête (`Accept-Language`, français par défaut, anglais proposé) ; notifications et push dans la langue du compte (`langue`), choisie à l'inscription et modifiable dans le profil |
+| Rappel | La veille du lavage, le Client d'une réservation confirmée reçoit un rappel (liste et push) ; un seul rappel par réservation, même si la commande repasse |
 | RG5 | Le véhicule est optionnel sur une réservation |
 | RG6 | Un client n'a qu'une réservation par date et créneau |
 | RG7 | Une mission ne se termine qu'après avoir été démarrée |
 | RG8 | Un Chef d'équipe n'encadre que sa propre tournée |
 | RG9 | Un avis n'est possible qu'après la fin de la mission |
-| RG10 | Paiement par mobile money uniquement |
+| RG10 | Paiement hors application, par un moyen de paiement actif de la liste gérée dans le back-office (rien en dur) ; un moyen se désactive, il ne se supprime pas, et l'historique le garde |
+| Prix | Le prix d'un lavage dépend du type de véhicule (table administrable, rien en dur) ; le type est obligatoire sur une réservation et son montant est figé à la création. Acompte libre ; le total payé ne dépasse jamais le montant |
+| Forfait | Abonnement = forfait mensuel (lavages par mois × prix du type × (1 − remise)) ; les lavages compris (montant 0) sont confirmés dès que leur mois a reçu un paiement ; au-delà du quota, prix normal |
 
 Les décisions provisoires du 22/12/2026 (paiement, missions, évaluations, statistiques) sont écrites dans la docstring de chaque service et dans les notes du backlog Notion.
 
 ### Cycle de vie d'une réservation
 
-`en_attente` puis `confirmee` (par un paiement ou par l'Administrateur) puis `terminee` (à la fin de la mission), ou `annulee` (client jusqu'à la veille, administrateur, ou expiration automatique d'une réservation restée en attente).
+`en_attente` puis `confirmee` (par un paiement, par le paiement du mois d'abonnement pour un lavage compris, ou par l'Administrateur) puis `terminee` (à la fin de la mission), ou `annulee` (client jusqu'à la veille, administrateur, ou expiration automatique d'une réservation restée en attente).
 
 Les états d'une mission (`planifiee`, `en_cours`, `terminee`) sont dérivés des horodatages (pas de champ de statut littéral).
 
@@ -272,6 +307,8 @@ diagrammes/
 ```
 
 Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P7).
+
+Les sources `.drawio` sont la référence. Elles ont été remises en conformité avec le code le 25/12/2026 (version 4 : 18 entités, paiement enregistré par l'administrateur, remboursements, notifications, services externes), puis le 26/12/2026 pour la tarification (version 5 du MCD, du MLD, des classes et des séquences P1 à P4 : types de véhicule, formules et paiements d'abonnement, montant figé, 21 entités). Les images PNG et SVG ci-dessous sont exportées depuis ces sources avec draw.io ; les SVG contiennent aussi le diagramme, ils s'ouvrent donc directement dans draw.io. Le modèle physique est donné en SQL PostgreSQL dans [`diagrammes/merise/sql/Hygie_MPD.sql`](diagrammes/merise/sql/Hygie_MPD.sql) ; il est produit à partir des migrations, qui restent la référence.
 
 ### 8.1 Diagramme de cas d'utilisation
 
@@ -338,6 +375,8 @@ Les diagrammes de séquence sont numérotés comme les processus du MCT (P1 à P
 | Clé étrangère `Client` directe sur `Reservation` | Écart assumé par rapport au MCD v3, où le lien passait indirectement par Véhicule ou Abonnement, tous deux optionnels |
 | Exclusivité des profils par validation dans les serializers | Choisie plutôt qu'une contrainte multi-tables complexe en base |
 | Logique métier dans `services/` | Voir [architecture du backend](#5-architecture-du-backend) |
+| Back-office = admin Django + Unfold, pas Next.js (25/12/2026) | Le back-office réutilise les fiches, permissions et règles déjà écrites, et il est prêt pour la sortie des applications ; Next.js reste pour le site vitrine |
+| Notifications : liste dans l'application + push FCM (24/12/2026) | Un WebSocket seul n'atteint pas un téléphone dont l'application est fermée ; le push part après la validation de la transaction et son échec ne bloque jamais l'action. WebSocket (Django Channels) prévu plus tard seulement |
 
 ---
 
@@ -378,6 +417,11 @@ cp .env.example .env
 # 6. Appliquer les migrations
 python manage.py migrate
 
+# 6 bis. (Après avoir modifié un message) régénérer et compiler la traduction anglaise :
+#    GNU gettext requis (Windows : winget install mlocati.GetText ; Linux : apt install gettext)
+python manage.py makemessages -l en --ignore=venv --ignore="*/tests/*" --ignore="*/migrations/*" --no-location
+python manage.py compilemessages --ignore=venv
+
 # 7. Lancer le serveur de développement
 python manage.py runserver
 
@@ -387,7 +431,12 @@ python manage.py test apps
 
 Les mêmes vérifications (`check`, `makemigrations --check`, `test apps`) tournent automatiquement sur GitHub Actions, avec PostgreSQL 16, à chaque push sur `main` ou `develop` et sur chaque Pull Request.
 
-Tâche quotidienne à planifier une fois l'hébergeur choisi : `python manage.py expirer_reservations` (`--dry-run` pour simuler).
+Au déploiement, `python manage.py collectstatic` rassemble les fichiers du back-office (thème Unfold) dans `staticfiles/`, que l'hébergeur doit servir sous `/static/`.
+
+Tâches quotidiennes à planifier une fois l'hébergeur choisi (`--dry-run` pour simuler) :
+
+- `python manage.py expirer_reservations`, après minuit (heure d'Abidjan) ;
+- `python manage.py envoyer_rappels_veille`, en fin d'après-midi (par exemple 18h), éventuellement plusieurs fois : un rappel ne part jamais deux fois.
 
 Le fichier `manage.py` utilise par défaut les réglages `hygie_backend.settings.development` (PostgreSQL local via `DATABASE_URL`, `DEBUG=True`).
 
@@ -409,9 +458,9 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 | `DEBUG` | Mode debug (`True` en local) |
 | `DATABASE_URL` | Connexion à PostgreSQL (utilisateur, mot de passe, hôte, port, base) |
 | `ALLOWED_HOSTS` | Hôtes autorisés, séparés par des virgules |
-| `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur back-office Next.js en local) |
+| `CORS_ALLOWED_ORIGINS` | Origines autorisées pour les appels cross-origin (ici le futur site vitrine Next.js en local) |
 
-Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS) sont documentées dans `.env.example`.
+Les variables facultatives de production (durées des jetons, limites de requêtes, HSTS, proxy HTTPS), l'envoi d'e-mails (Brevo), le stockage des photos (disque ou Supabase Storage) et `FCM_FICHIER_IDENTIFIANTS` (chemin du fichier JSON du compte de service Firebase ; vide = push désactivé, les notifications restent dans l'application) sont documentées dans `.env.example`. Ce fichier JSON est un secret : il reste hors du dépôt (motifs `*firebase-adminsdk*.json` et `*compte-service*.json` dans `.gitignore`).
 
 Le fichier `.env` contient des secrets : il ne doit jamais être envoyé sur GitHub.
 
@@ -423,7 +472,7 @@ Routes déclarées dans `hygie_backend/urls.py`.
 
 | Route | Rôle |
 |---|---|
-| `/admin/` | Interface d'administration Django |
+| `/admin/` | Back-office (admin Django, thème Unfold) : Administrateurs et Chefs d'équipe |
 | `/api/auth/login/` | Obtention d'une paire de jetons (accès + rafraîchissement) |
 | `/api/auth/refresh/` | Rafraîchissement du jeton d'accès (avec rotation) |
 | `/api/auth/verify/` | Vérification d'un jeton |
@@ -436,16 +485,18 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | `/api/missions/` | Routes de l'app `missions` |
 | `/api/evaluations/` | Routes de l'app `evaluations` |
 | `/api/pilotage/statistiques/` | Statistiques de l'Administrateur (`?du=&au=`) |
+| `/api/notifications/` | Routes de l'app `notifications` (tous les rôles, ses propres notifications) |
 
 | App | Routes principales |
 |---|---|
-| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`) |
-| `reservations` | `vehicules/`, `abonnements/`, `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
-| `paiements` | `tarifs/`, `paiements/` |
-| `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
+| `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `mot-de-passe-oublie/` (+ `confirmer/`), `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`, `reinitialiser-mot-de-passe/`) |
+| `reservations` | racine : les réservations (`{id}/` + `annuler/`, `confirmer/`, `terminer/`) ; `types-vehicule/`, `formules-abonnement/`, `vehicules/`, `abonnements/` (+ `mois/`) |
+| `paiements` | racine : les paiements des réservations (`{id}/`) ; `tarifs/`, `moyens-paiement/`, `paiements-abonnement/`, `remboursements/` |
+| `missions` | racine : les missions (`{id}/` + `demarrer/`, `terminer/`) ; `tournees/`, `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
+| `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
-Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
+Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular --validate` ne signale aucune erreur. Le détail par écran des applications mobiles, avec les manques connus, est dans [docs/contrat-api-mobile.md](docs/contrat-api-mobile.md).
 
 ---
 
@@ -456,7 +507,7 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 - [x] Modélisation MERISE (MCD v3)
 - [x] Modélisation UML (cas d'utilisation, classes, activité, séquences, états, déploiement, composants, packages)
 
-### Phase 2. Backend Django (fonctionnellement terminée)
+### Phase 2. Backend Django (terminée, version `v1.1.0-backend`)
 
 - [x] Structure du projet et réglages séparés (base / développement / production durcie)
 - [x] Authentification JWT (connexion, rafraîchissement avec rotation, vérification, claim `role`)
@@ -468,20 +519,32 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 - [x] App `pilotage` : statistiques de l'Administrateur
 - [x] Tests automatiques sur PostgreSQL 16 et intégration continue GitHub Actions
 - [x] Recette de bout en bout par l'API (34 étapes, du compte client à l'avis)
-- [ ] Contrôle visuel de `/api/docs/` dans un navigateur
+- [x] Swagger UI et Redoc servis par le backend, version figée (`/api/docs/`, `/api/redoc/`)
 - [x] Compléments pour le mobile : détail de la réservation dans une mission, liste des agents pour le Chef d'équipe, modification du profil (`PATCH /api/comptes/me/`)
-- [ ] Mot de passe oublié, paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
+- [ ] Paiement dans l'application (voir [contrat d'API](docs/contrat-api-mobile.md))
+- [x] App `notifications` : liste dans l'application et push Firebase Cloud Messaging (réservation confirmée, annulée ou expirée, rappel la veille du lavage, mission planifiée, agents modifiés, mission démarrée ou terminée, signalement)
+- [ ] Projet Firebase et fichier du compte de service à créer au déploiement (`FCM_FICHIER_IDENTIFIANTS`)
+- [x] Prix selon le type de véhicule et abonnement en forfait mensuel
+- [x] Connexion par téléphone, e-mail ou nom d'utilisateur (un numéro = un compte)
+- [x] Rappel la veille du lavage
+- [x] Moyens de paiement configurables dans le back-office
+- [x] Messages de l'API, notifications et push en français et en anglais (`Accept-Language`, langue du compte)
+- [x] Back-office : admin Django avec le thème Unfold, planification par le Chef d'équipe
+- [x] Version `v1.1.0-backend` (27/12/2026 : 725 tests, 67 routes)
 
-### Phase 3. Interfaces (non commencée)
+### Phase 3. Interfaces (modélisation mobile en cours)
 
-- [ ] Back-office web (Next.js)
-- [ ] Application mobile (Flutter)
-- [ ] Site vitrine public
+- [ ] Modélisation mobile : parcours, charte graphique, maquettes
+- [ ] Application Hygie Client (Flutter, Android d'abord)
+- [ ] Application Hygie Agent (Flutter : Agent laveur et Chef d'équipe)
+- [ ] Site vitrine public (Next.js)
 
 ### Phase 4. Évolutions ultérieures
 
 - [ ] Paiement par mobile money (Wave, Orange Money, MTN Money)
 - [ ] Intégration Odoo
+- [ ] Notifications en direct dans l'application ouverte (WebSocket, Django Channels)
+- [ ] Envoi des push en tâche de fond (file d'attente) si le volume l'exige
 
 ---
 
@@ -489,11 +552,14 @@ Au 22 décembre 2026, le schéma OpenAPI 3.0.3 compte 43 routes ; `spectacular -
 
 | Point | Détail |
 |---|---|
-| Décisions provisoires | Paiement non exigé avant une mission, remboursements différés, règles des missions, des évaluations et liste des statistiques : à valider (notes du backlog Notion) |
-| Swagger `/api/docs/` | Pages et schéma vérifiés (200, schéma valide) ; contrôle visuel dans un navigateur à faire. Swagger UI et ReDoc sont chargés en `@latest` depuis un CDN : à épingler avant la production |
-| Manques pour le mobile | Mot de passe oublié (canal à choisir) et paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
-| Notifications | Canal et budget à décider (Réf. 66) |
-| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes et tâche quotidienne d'expiration à configurer |
+| Décisions du 22/12/2026 | Validées : paiement non exigé avant le lavage, remboursements faits hors application et enregistrés par l'Administrateur, lieu figé sur la réservation, règles des missions et des évaluations. Reste à valider : la liste des statistiques |
+| Swagger `/api/docs/` | Swagger UI et Redoc sont servis par le backend dans une version figée (plus de CDN en `@latest`) ; les pages, le schéma et chaque fichier chargé répondent (200), schéma valide. Reste à regarder les pages dans un navigateur : sur le poste de développement, le navigateur automatisé n'a pas pu démarrer (mémoire insuffisante) |
+| Manques pour le mobile | Paiement dans l'application ([contrat d'API](docs/contrat-api-mobile.md)) |
+| Envoi d'e-mails | Mot de passe oublié par e-mail (code à 6 chiffres) : fournisseur retenu le 24/12/2026 : Brevo (300 e-mails par jour gratuits, SMTP) ; au déploiement, créer le compte, valider l'adresse d'expédition et renseigner `EMAIL_URL` et `DEFAULT_FROM_EMAIL` (exemple dans `.env.example`) ; ajout du SMS quand les clients seront nombreux. L'administrateur peut aussi réinitialiser un mot de passe (mot de passe temporaire, affiché une seule fois) |
+| Notifications | Décidé le 24/12/2026 : liste dans l'application + push FCM. Reste à créer le projet Firebase et à remettre au serveur le fichier du compte de service ; le WebSocket viendra plus tard |
+| Photos des missions | Réduites à l'envoi (JPEG, 1600 px de côté au plus). Disque en développement ; Supabase Storage (compatible S3, bucket privé, liens signés valables 1 h) retenu le 24/12/2026 pour les tests en ligne puis la production : créer le bucket et renseigner `STOCKAGE_FICHIERS=s3` et les variables `S3_*` |
+| Hébergement | Non choisi : HSTS, cache partagé pour la limitation des requêtes, tâches quotidiennes (expiration, rappel la veille) et taille maximale des envois (10 Mo pour les photos) à configurer |
+| Numéro de téléphone non vérifié | En v1 le numéro n'est pas confirmé par SMS : quelqu'un peut s'inscrire avec le numéro d'un autre, qui devra passer par l'Administrateur. Avant toute réinitialisation par SMS (v2), ajouter la vérification du numéro et ne l'utiliser qu'une fois vérifié |
 | Licence | À définir |
 
 ---
@@ -504,6 +570,20 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-27 | Version `v1.1.0-backend` | Clôture du backend (jalon J1) : 725 tests dans la CI, 67 routes, schéma valide ; passage à la modélisation mobile (J2) |
+| 2026-12-27 | Documentation de l'API hors CDN | Swagger UI et Redoc servis comme fichiers statiques du backend (drf-spectacular-sidecar, version figée) ; version du schéma 1.1.0 |
+| 2026-12-27 | Routes sans répétition | La ressource principale d'une app est servie à sa racine : `/api/reservations/`, `/api/paiements/`, `/api/missions/` (au lieu de `/api/reservations/reservations/`…), comme `/api/notifications/` ; noms de routes inchangés |
+| 2026-12-27 | Back-office Unfold | Thème Unfold sur toutes les fiches (charte provisoire, réglée dans `settings/back_office.py`) ; entrée des Administrateurs et des Chefs d'équipe (B1) ; le Chef d'équipe crée ses tournées et planifie ses missions avec les règles de l'API (B2) ; back-office toujours en français (B3) |
+| 2026-12-26 | Messages en français et en anglais | Réponses de l'API selon `Accept-Language` (français par défaut) ; langue préférée du compte (`langue`, inscription et profil) pour les notifications et les push ; 175 messages traduits (`locale/en`) ; le back-office reste en français |
+| 2026-12-26 | Moyens de paiement configurables | Table `MoyenPaiement` gérée dans le back-office (nom, instructions, ordre, activation ; code stable) ; liste publique `GET /api/paiements/moyens-paiement/` pour le mobile ; un nouveau paiement ou remboursement n'accepte qu'un moyen actif ; reprise de Wave, Orange Money et MTN Money par migration |
+| 2026-12-26 | Rappel la veille du lavage | Notification `rappel_veille` (liste et push) pour chaque réservation confirmée du lendemain ; commande `envoyer_rappels_veille` sans doublon (date d'envoi gardée sur la réservation) ; diagrammes MCD, MLD, classes et MPD |
+| 2026-12-26 | Connexion par téléphone ou e-mail | Téléphone porté par le compte (un numéro = un compte, format +225 normalisé, contrainte en base) ; un seul champ `identifiant` (téléphone, e-mail ou nom d'utilisateur) pour l'API et le back-office ; migration qui s'arrête sur un numéro illisible ou partagé |
+| 2026-12-26 | Diagrammes de la tarification | MCD, MLD, classes, séquences P1 à P4 et MPD mis à jour (types de véhicule, formules et paiements d'abonnement, montant figé) ; PNG et SVG réexportés |
+| 2026-12-26 | Prix selon le type de véhicule | Types de véhicule et formules d'abonnement gérés dans le back-office (rien en dur) ; montant figé sur la réservation, paiements plafonnés avec reste à payer ; abonnement en forfait mensuel (quota de lavages compris, paiement du mois qui les confirme) |
+| 2026-12-25 | Diagrammes conformes au code | MCD, MLD, MCT, classes, états, séquences P1 à P7, cas d'utilisation, activité, communication, composants, paquets et déploiement mis à jour ; MPD en SQL généré depuis les migrations |
+| 2026-12-24 | Notifications | App `notifications` : liste lu / non lu, compteur, enregistrement des appareils, push Firebase Cloud Messaging après validation de la transaction (jetons invalides supprimés, échec sans effet sur l'action) ; branchée sur les réservations, les missions et les signalements |
+| 2026-12-24 | Photos et e-mails | Photos réduites à l'envoi ; stockage au choix : disque ou compatible S3 (Supabase Storage) ; configuration Brevo documentée |
+| 2026-12-22 | Mot de passe oublié | Par e-mail (code à 6 chiffres, 15 minutes, 5 essais, limitation des appels) et par l'administrateur (mot de passe temporaire) ; réglages d'e-mail |
 | 2026-12-22 | Fin fonctionnelle du backend | Missions, évaluations, statistiques, CI GitHub Actions, réglages de production, fermeture des sessions, recette de bout en bout, contrat d'API mobile |
 | 2026-12-22 | Paiements | Tarifs et enregistrement des paiements qui confirment la réservation |
 | 2026-12-21 | Comptes finalisés, tests des réservations | Zones, profil courant, mot de passe ; 105 tests des règles de réservation |

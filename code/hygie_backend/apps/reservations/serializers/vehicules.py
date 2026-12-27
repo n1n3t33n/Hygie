@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from apps.reservations.models import Vehicule
+from apps.reservations.models import TypeVehicule, Vehicule
 from apps.reservations.services import vehicules as service_vehicules
 from apps.reservations.services.exceptions import ErreurMetier
 
@@ -23,10 +23,14 @@ class VehiculeSerializer(serializers.ModelSerializer):
     # Limite large côté API : l'immatriculation est normalisée (espaces supprimés) puis
     # contrôlée contre la limite réelle de 20 caractères par le service.
     immatriculation = serializers.CharField(max_length=50)
+    # Type choisi parmi les types proposés (TV4, vérifié par le service) ; son nom est renvoyé
+    # pour l'affichage, même si le type a été désactivé depuis.
+    type_vehicule = serializers.PrimaryKeyRelatedField(queryset=TypeVehicule.objects.all())
+    type_vehicule_nom = serializers.CharField(source='type_vehicule.nom', read_only=True)
 
     class Meta:
         model = Vehicule
-        fields = ['id_vehicule', 'immatriculation', 'type_vehicule', 'client']
+        fields = ['id_vehicule', 'immatriculation', 'type_vehicule', 'type_vehicule_nom', 'client']
         read_only_fields = ['id_vehicule', 'client']
         # L'unicité (client, immatriculation) est portée par le service et la contrainte en base.
         validators = []

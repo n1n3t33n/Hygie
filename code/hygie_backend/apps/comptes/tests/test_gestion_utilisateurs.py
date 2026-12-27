@@ -73,8 +73,8 @@ class GestionAgentTests(APITestCase):
 
         reponse = self.client.patch(url_detail, {'telephone': '+2250700000099'})
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)
-        agent.refresh_from_db()
-        self.assertEqual(agent.telephone, '+2250700000099')
+        agent.utilisateur.refresh_from_db()
+        self.assertEqual(agent.utilisateur.telephone, '+2250700000099')
 
     def test_desactivation_et_reactivation_par_superuser(self):
         self.client.force_authenticate(user=self.superuser)
@@ -136,7 +136,7 @@ class GestionClientTests(APITestCase):
             first_name='Awa', last_name='Kouassi',
         )
         self.client_obj = Client.objects.create(
-            utilisateur=utilisateur_client, telephone='+2250700000002',
+            utilisateur=utilisateur_client,
             zone=self.zone, point_eau_disponible=True,
         )
         self.url_liste = reverse('comptes:client-list')

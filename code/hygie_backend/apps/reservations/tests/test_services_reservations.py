@@ -10,7 +10,7 @@ from apps.reservations.services.exceptions import ErreurMetier
 
 from .fabriques import (
     aujourd_hui, creer_abonnement, creer_administrateur, creer_agent, creer_client,
-    creer_reservation, creer_vehicule, dans, GROUPE_RESERVATIONS,
+    creer_reservation, creer_type_vehicule, creer_vehicule, dans, GROUPE_RESERVATIONS,
 )
 
 
@@ -18,9 +18,13 @@ class CreationReservationTests(TestCase):
 
     def setUp(self):
         self.client_hygie = creer_client()
+        self.type_vehicule = creer_type_vehicule()
 
     def _reserver(self, **valeurs):
-        donnees = {'client': self.client_hygie, 'date_reservation': dans(1), 'creneau': Creneau.MATIN}
+        donnees = {
+            'client': self.client_hygie, 'date_reservation': dans(1), 'creneau': Creneau.MATIN,
+            'type_vehicule': self.type_vehicule,
+        }
         donnees.update(valeurs)
         return service.creer_reservation(**donnees)
 
@@ -58,26 +62,31 @@ class UniciteCreneauParClientTests(TestCase):
 
     def setUp(self):
         self.client_hygie = creer_client()
+        self.type_vehicule = creer_type_vehicule()
         self.reservation = service.creer_reservation(
             client=self.client_hygie, date_reservation=dans(3), creneau=Creneau.SOIR,
+            type_vehicule=self.type_vehicule,
         )
 
     def test_meme_client_meme_date_meme_creneau_refuse(self):
         with self.assertRaises(ErreurMetier) as contexte:
             service.creer_reservation(
                 client=self.client_hygie, date_reservation=dans(3), creneau=Creneau.SOIR,
+                type_vehicule=self.type_vehicule,
             )
         self.assertEqual(contexte.exception.champ, 'creneau')
 
     def test_meme_client_autre_creneau_accepte(self):
         autre = service.creer_reservation(
             client=self.client_hygie, date_reservation=dans(3), creneau=Creneau.MATIN,
+            type_vehicule=self.type_vehicule,
         )
         self.assertIsNotNone(autre.pk)
 
     def test_deux_clients_differents_peuvent_reserver_le_meme_creneau(self):
         autre = service.creer_reservation(
             client=creer_client(), date_reservation=dans(3), creneau=Creneau.SOIR,
+            type_vehicule=self.type_vehicule,
         )
         self.assertIsNotNone(autre.pk)
 
@@ -85,6 +94,7 @@ class UniciteCreneauParClientTests(TestCase):
         service.annuler_reservation(self.reservation)
         nouvelle = service.creer_reservation(
             client=self.client_hygie, date_reservation=dans(3), creneau=Creneau.SOIR,
+            type_vehicule=self.type_vehicule,
         )
         self.assertEqual(nouvelle.statut, StatutReservation.EN_ATTENTE)
 
@@ -100,6 +110,7 @@ class ReservationSurAbonnementTests(TestCase):
         return service.creer_reservation(
             client=self.client_hygie, date_reservation=date, creneau=Creneau.MATIN,
             abonnement=abonnement or self.abonnement,
+            type_vehicule=(abonnement or self.abonnement).type_vehicule,
         )
 
     def test_date_egale_a_la_fin_acceptee(self):

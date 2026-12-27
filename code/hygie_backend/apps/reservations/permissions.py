@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
@@ -12,8 +14,10 @@ class PeutGererVehicules(BasePermission):
       - Agent / Chef d'équipe / compte sans profil : aucun accès.
     """
     message = (
-        "Seuls les Clients gèrent leurs véhicules ; les Administrateurs habilités "
-        "y ont un accès en lecture seule."
+        gettext_lazy(
+            "Seuls les Clients gèrent leurs véhicules ; les Administrateurs habilités y ont un "
+            "accès en lecture seule."
+        )
     )
 
     def has_permission(self, request, view):
@@ -43,7 +47,9 @@ class PeutGererAbonnements(BasePermission):
     La suppression n'existe pour personne.
     """
     message = (
-        "Seuls les Clients et les Administrateurs habilités peuvent accéder aux abonnements."
+        gettext_lazy(
+            "Seuls les Clients et les Administrateurs habilités peuvent accéder aux abonnements."
+        )
     )
 
     PERMISSION_PAR_METHODE = {
@@ -86,7 +92,9 @@ class PeutGererReservations(BasePermission):
     superuser les a d'office. Agent / Chef d'équipe / compte sans profil : aucun accès
     (l'accès du Chef d'équipe sera traité à l'étape missions).
     """
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les réservations."
+    message = gettext_lazy(
+        "Vous n'avez pas le droit d'effectuer cette action sur les réservations."
+    )
 
     def has_permission(self, request, view):
         utilisateur = request.user

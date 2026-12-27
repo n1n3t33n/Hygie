@@ -30,7 +30,7 @@ GROUPE_RESERVATIONS = 'Administrateur - Gérer les réservations'
 def creer_chef():
     """Agent au rôle « chef d'équipe » (get_role() renvoie alors 'chef_equipe')."""
     return Agent.objects.create(
-        utilisateur=_creer_utilisateur('chef'), telephone='0500000001', role=Role.CHEF_EQUIPE,
+        utilisateur=_creer_utilisateur('chef'), role=Role.CHEF_EQUIPE,
     )
 
 

@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import BasePermission
 
 
@@ -19,7 +21,7 @@ class PeutGererMissions(BasePermission):
     missions » ; le superuser les a d'office. L'Administrateur reste en lecture seule.
     Client / compte sans profil : aucun accès hors consultation de ses missions (Client).
     """
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les missions."
+    message = gettext_lazy("Vous n'avez pas le droit d'effectuer cette action sur les missions.")
 
     PERMISSION_ADMIN = {
         'consulter_tournees': 'missions.view_tournee',

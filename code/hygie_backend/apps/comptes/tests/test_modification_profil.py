@@ -28,15 +28,19 @@ class ModificationProfilTests(APITestCase):
 
     def _client(self):
         utilisateur = self._utilisateur('cl')
+        utilisateur.telephone = '+2250700000001'
+        utilisateur.save(update_fields=['telephone'])
         Client.objects.create(
-            utilisateur=utilisateur, telephone='+2250700000001', zone=self.zone,
+            utilisateur=utilisateur, zone=self.zone,
             point_eau_disponible=False,
         )
         return utilisateur
 
     def _agent(self, role='agent_laveur'):
         utilisateur = self._utilisateur(f'ag_{role}')
-        Agent.objects.create(utilisateur=utilisateur, telephone='+2250700000002', role=role)
+        utilisateur.telephone = '+2250700000002'
+        utilisateur.save(update_fields=['telephone'])
+        Agent.objects.create(utilisateur=utilisateur, role=role)
         return utilisateur
 
     def _administrateur(self):
@@ -102,7 +106,7 @@ class ModificationProfilTests(APITestCase):
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)
         self.assertEqual(reponse.data['telephone'], '+2250100000000')
         self.assertEqual(reponse.data['role_agent'], 'agent_laveur')
-        self.assertEqual(Agent.objects.get(pk=utilisateur.pk).telephone, '+2250100000000')
+        self.assertEqual(Utilisateur.objects.get(pk=utilisateur.pk).telephone, '+2250100000000')
 
     def test_chef_equipe_modifie_son_nom(self):
         self.client.force_authenticate(user=self._agent('chef_equipe'))
@@ -175,7 +179,7 @@ class ModificationProfilTests(APITestCase):
             reponse = self.client.patch(self.url, {'telephone': valeur}, format='json')
             self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
             self.assertIn('telephone', reponse.data)
-        self.assertEqual(Client.objects.get().telephone, '+2250700000001')
+        self.assertEqual(Client.objects.get().utilisateur.telephone, '+2250700000001')
 
     def test_zone_inexistante_refusee(self):
         self.client.force_authenticate(user=self._client())
@@ -187,3 +191,61 @@ class ModificationProfilTests(APITestCase):
         self.client.force_authenticate(user=self._client())
         reponse = self.client.patch(self.url, {'nom': ''}, format='json')
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
+
+
+class LieuMemoriseProfilTests(APITestCase):
+    """Dernier lieu mémorisé du Client : lu et corrigé par /api/comptes/me/ (22/12/2026)."""
+
+    def setUp(self):
+        self.url = reverse('comptes:profil-courant')
+        zone = Zone.objects.create(nom='Cocody', type_zone='quartier_ouvert')
+        utilisateur = Utilisateur.objects.create_user(
+            username='cl_lieu', password=MOT_DE_PASSE, email='cl_lieu@test.ci',
+        )
+        self.profil = Client.objects.create(
+            utilisateur=utilisateur, zone=zone,
+            point_eau_disponible=True, repere='Villa 3',
+        )
+        self.client.force_authenticate(user=utilisateur)
+
+    def test_get_expose_le_lieu_memorise(self):
+        reponse = self.client.get(self.url)
+        self.assertEqual(reponse.data['repere'], 'Villa 3')
+        self.assertIsNone(reponse.data['latitude'])
+
+    def test_patch_du_lieu(self):
+        reponse = self.client.patch(self.url, {
+            'repere': '  Résidence Ivoire ', 'latitude': '5.359951', 'longitude': '-3.996641',
+        })
+        self.assertEqual(reponse.status_code, status.HTTP_200_OK)
+        self.assertEqual(reponse.data['repere'], 'Résidence Ivoire')
+        self.assertEqual(reponse.data['latitude'], '5.359951')
+        self.profil.refresh_from_db()
+        self.assertEqual(str(self.profil.longitude), '-3.996641')
+
+    def test_coordonnees_incompletes_ou_hors_bornes_refusees(self):
+        for donnees, champ in [
+            ({'latitude': '5.3'}, 'longitude'),
+            ({'latitude': '95', 'longitude': '0'}, 'latitude'),
+        ]:
+            with self.subTest(donnees=donnees):
+                reponse = self.client.patch(self.url, donnees)
+                self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn(champ, reponse.data)
+
+    def test_effacer_la_position(self):
+        self.profil.latitude, self.profil.longitude = 5, -4
+        self.profil.save()
+        reponse = self.client.patch(
+            self.url, {'latitude': None, 'longitude': None}, format='json',
+        )
+        self.assertEqual(reponse.status_code, status.HTTP_200_OK)
+        self.assertIsNone(reponse.data['latitude'])
+
+    def test_agent_ne_peut_pas_envoyer_de_lieu(self):
+        utilisateur = Utilisateur.objects.create_user(username='ag_lieu', password=MOT_DE_PASSE)
+        Agent.objects.create(utilisateur=utilisateur)
+        self.client.force_authenticate(user=utilisateur)
+        reponse = self.client.patch(self.url, {'repere': 'Ici'})
+        self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('repere', reponse.data)

@@ -6,8 +6,8 @@ from rest_framework.test import APITestCase
 from apps.reservations.models import Vehicule
 
 from .fabriques import (
-    creer_administrateur, creer_agent, creer_client, creer_reservation, creer_vehicule,
-    GROUPE_VEHICULES,
+    creer_administrateur, creer_agent, creer_client, creer_reservation, creer_type_vehicule,
+    creer_vehicule, GROUPE_VEHICULES,
 )
 
 URL_LISTE = reverse('reservations:vehicule-list-create')
@@ -30,7 +30,8 @@ class VehiculeClientApiTests(APITestCase):
     def test_ajout_normalise_et_rattache_au_client_connecte(self):
         autre = creer_client()
         reponse = self.client.post(URL_LISTE, {
-            'immatriculation': 'ab 1234 ci', 'type_vehicule': 'berline', 'client': autre.pk,
+            'immatriculation': 'ab 1234 ci', 'type_vehicule': creer_type_vehicule().pk,
+            'client': autre.pk,
         })
         self.assertEqual(reponse.status_code, status.HTTP_201_CREATED)
         self.assertEqual(reponse.data['immatriculation'], 'AB1234CI')
@@ -38,7 +39,9 @@ class VehiculeClientApiTests(APITestCase):
 
     def test_doublon_refuse_en_400_sur_l_immatriculation(self):
         creer_vehicule(self.client_hygie, immatriculation='AB1234CI')
-        reponse = self.client.post(URL_LISTE, {'immatriculation': 'AB 1234 CI', 'type_vehicule': 'berline'})
+        reponse = self.client.post(URL_LISTE, {
+            'immatriculation': 'AB 1234 CI', 'type_vehicule': creer_type_vehicule().pk,
+        })
         self.assertEqual(reponse.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn('immatriculation', reponse.data)
 
@@ -55,9 +58,11 @@ class VehiculeClientApiTests(APITestCase):
 
     def test_modification_partielle(self):
         vehicule = creer_vehicule(self.client_hygie)
-        reponse = self.client.patch(url_detail(vehicule), {'type_vehicule': 'utilitaire'})
+        utilitaire = creer_type_vehicule('Utilitaire')
+        reponse = self.client.patch(url_detail(vehicule), {'type_vehicule': utilitaire.pk})
         self.assertEqual(reponse.status_code, status.HTTP_200_OK)
-        self.assertEqual(reponse.data['type_vehicule'], 'utilitaire')
+        self.assertEqual(reponse.data['type_vehicule'], utilitaire.pk)
+        self.assertEqual(reponse.data['type_vehicule_nom'], 'Utilitaire')
 
     def test_suppression_sans_reservation(self):
         vehicule = creer_vehicule(self.client_hygie)
@@ -87,7 +92,9 @@ class VehiculeAutresRolesApiTests(APITestCase):
     def test_administrateur_habilite_ne_peut_rien_modifier(self):
         admin = creer_administrateur(GROUPE_VEHICULES)
         self.client.force_authenticate(user=admin.utilisateur)
-        reponse = self.client.patch(url_detail(self.vehicule), {'type_vehicule': 'citadine'})
+        reponse = self.client.patch(
+            url_detail(self.vehicule), {'type_vehicule': creer_type_vehicule().pk},
+        )
         self.assertEqual(reponse.status_code, status.HTTP_403_FORBIDDEN)
 
     def test_administrateur_sans_capacite_refuse(self):

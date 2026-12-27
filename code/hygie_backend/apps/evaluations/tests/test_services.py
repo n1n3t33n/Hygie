@@ -71,8 +71,8 @@ class DepotAvisTests(TestCase):
                 service_avis.deposer_avis(self.client_hygie, self.mission, 4)
         self.assertEqual(contexte.exception.message, service_avis.MESSAGE_DOUBLON)
 
-    def test_e2_aucune_fonction_de_modification_ou_suppression(self):
-        noms = [nom for nom in dir(service_avis) if nom.startswith(('modifier', 'supprimer'))]
+    def test_e2_aucune_fonction_de_suppression(self):
+        noms = [nom for nom in dir(service_avis) if nom.startswith('supprimer')]
         self.assertEqual(noms, [])
 
 

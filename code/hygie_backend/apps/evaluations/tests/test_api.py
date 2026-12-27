@@ -117,12 +117,12 @@ class AvisApiTests(_BaseApi):
         self.assertEqual(reponse.status_code, status.HTTP_409_CONFLICT)
         self.assertEqual(Avis.objects.count(), 1)
 
-    def test_avis_non_modifiable_ni_supprimable(self):
+    def test_avis_non_supprimable_et_put_non_expose(self):
         avis = creer_avis(self.mission)
         for profil in (self.proprietaire, self.autre_client, self.agent, self.admin_habilite,
                        creer_superuser()):
             self.se_connecter(profil)
-            for methode in ('put', 'patch', 'delete'):
+            for methode in ('put', 'delete'):
                 with self.subTest(methode=methode, profil=str(profil)):
                     reponse = getattr(self.client, methode)(_detail_avis(avis), {'note': 1}, format='json')
                     self.assertEqual(reponse.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
@@ -326,6 +326,11 @@ class GroupeEtAdminTests(APITestCase):
         codes = set(groupe.permissions.values_list('codename', flat=True))
         self.assertEqual(codes, {'view_avis', 'view_signalement'})
 
+    def test_le_groupe_moderer_les_avis_donne_lecture_et_modification_des_avis(self):
+        groupe = Group.objects.get(name='Administrateur - Modérer les avis')
+        codes = set(groupe.permissions.values_list('codename', flat=True))
+        self.assertEqual(codes, {'view_avis', 'change_avis'})
+
     def test_back_office_en_lecture_seule(self):
         requete = RequestFactory().get('/')
         requete.user = creer_superuser()
@@ -333,6 +338,8 @@ class GroupeEtAdminTests(APITestCase):
             site = admin.site._registry[modele]
             with self.subTest(modele=modele.__name__):
                 self.assertFalse(site.has_add_permission(requete))
-                self.assertFalse(site.has_change_permission(requete))
+                # Seul le masquage d'un avis est modifiable (décision du 22/12/2026, voir
+                # test_api_moderation) ; les champs d'un avis restent en lecture seule.
+                self.assertEqual(site.has_change_permission(requete), modele is Avis)
                 self.assertFalse(site.has_delete_permission(requete))
                 self.assertTrue(site.has_view_permission(requete))

@@ -18,6 +18,7 @@ from apps.reservations.tests.fabriques import (
 )
 
 GROUPE_EVALUATIONS = 'Administrateur - Consulter les évaluations'
+GROUPE_MODERATION = 'Administrateur - Modérer les avis'
 PHOTO = 'missions/photos/test.png'
 
 _compteur = itertools.count(1)
@@ -25,7 +26,7 @@ _compteur = itertools.count(1)
 
 def creer_chef_equipe():
     return Agent.objects.create(
-        utilisateur=_creer_utilisateur('chef'), telephone='0500000001', role=Role.CHEF_EQUIPE,
+        utilisateur=_creer_utilisateur('chef'), role=Role.CHEF_EQUIPE,
     )
 
 

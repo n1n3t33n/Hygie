@@ -1,9 +1,12 @@
-from .vehicule import Vehicule, TypeVehicule
-from .abonnement import Abonnement, Frequence
+from .type_vehicule import TypeVehicule
+from .formule_abonnement import FormuleAbonnement
+from .vehicule import Vehicule
+from .abonnement import Abonnement
 from .reservation import Reservation, Creneau, StatutReservation, MotifAnnulation
 
 __all__ = [
-    'Vehicule', 'TypeVehicule',
-    'Abonnement', 'Frequence',
+    'TypeVehicule', 'FormuleAbonnement',
+    'Vehicule',
+    'Abonnement',
     'Reservation', 'Creneau', 'StatutReservation', 'MotifAnnulation',
 ]

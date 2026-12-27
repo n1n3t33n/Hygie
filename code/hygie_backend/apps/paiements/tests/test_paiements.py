@@ -7,7 +7,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.paiements.models import ModePaiement, Paiement
+from apps.paiements.models import MoyenPaiement, Paiement
 from apps.paiements.services import paiements as service
 from apps.reservations.models import StatutReservation
 from apps.reservations.services.exceptions import ErreurMetier
@@ -23,7 +23,7 @@ URL_LISTE = reverse('paiements:paiement-list-create')
 def _payer(reservation, montant='2000', **autres):
     return service.enregistrer_paiement(
         reservation=reservation, montant=Decimal(montant),
-        mode_paiement=ModePaiement.WAVE, **autres,
+        mode_paiement=MoyenPaiement.objects.get(code='wave'), **autres,
     )
 
 

@@ -6,6 +6,9 @@ sont dans development.py / production.py, jamais ici.
 from pathlib import Path
 import environ
 
+from .back_office import UNFOLD  # noqa: F401 (réglages du thème Unfold)
+from .stockage import configurer_stockages
+
 # __file__ = .../hygie_backend/hygie_backend/settings/base.py
 # .parent      -> settings/
 # .parent.parent -> hygie_backend/ (paquet de config)
@@ -20,7 +23,10 @@ SECRET_KEY = env('DJANGO_SECRET_KEY')
 
 # --- Apps Django natives ---
 DJANGO_APPS = [
-    'django.contrib.admin',
+    # Thème Unfold du back-office : avant l'admin ; BasicAppConfig laisse le site à
+    # back_office (BackOfficeAdminConfig remplace django.contrib.admin, même admin).
+    'unfold.apps.BasicAppConfig',
+    'apps.back_office.configuration_admin.BackOfficeAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -32,18 +38,21 @@ DJANGO_APPS = [
 THIRD_PARTY_APPS = [
     'rest_framework',          # Django REST Framework
     'drf_spectacular',         # Génération Swagger/Redoc
-    'corsheaders',             # Autorise les appels cross-origin (Flutter, futur back-office Next.js)
+    'drf_spectacular_sidecar', # Fichiers de Swagger UI et Redoc servis par le backend (sans CDN)
+    'corsheaders',             # Autorise les appels cross-origin (Flutter, futur site vitrine)
     'rest_framework_simplejwt.token_blacklist',
 ]
 
-# --- Nos 5 apps métier, regroupées dans le dossier apps/ ---
+# --- Nos apps, regroupées dans le dossier apps/ ---
 LOCAL_APPS = [
+    'apps.back_office',
     'apps.comptes',
     'apps.reservations',
     'apps.paiements',
     'apps.missions',
     'apps.evaluations',
     'apps.pilotage',
+    'apps.notifications',
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -52,6 +61,10 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'corsheaders.middleware.CorsMiddleware',   # doit être avant CommonMiddleware
     'django.contrib.sessions.middleware.SessionMiddleware',
+    # Langue de chaque réponse selon Accept-Language (fr par défaut) : après les sessions,
+    # avant CommonMiddleware (documentation Django).
+    'django.middleware.locale.LocaleMiddleware',
+    'apps.back_office.middleware.BackOfficeEnFrancais',  # back-office toujours en français (B3)
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -92,6 +105,10 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # --- Internationalisation ---
 LANGUAGE_CODE = 'fr'
+# Langues proposées (Réf. 77) : messages de l'API, notifications et push. Les textes sources
+# sont en français ; la traduction anglaise est dans locale/en/LC_MESSAGES/django.po.
+LANGUAGES = [('fr', 'Français'), ('en', 'English')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'Africa/Abidjan'   # fuseau horaire d'Abidjan, cohérent avec RG3 (créneaux 4h-6h30 / 20h-00h)
 USE_I18N = True
 USE_TZ = True
@@ -110,7 +127,33 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ),
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    # Taux par portée nommée (ScopedRateThrottle), actifs dans tous les environnements.
+    # production.py fusionne ses propres taux avec celui-ci au lieu de le remplacer.
+    'DEFAULT_THROTTLE_RATES': {
+        # Mot de passe oublié (décision du 22/12/2026) : freine les essais de codes en masse.
+        'mot_de_passe_oublie': env('LIMITE_MOT_DE_PASSE_OUBLIE', default='5/minute'),
+    },
 }
+
+# --- E-mail (mot de passe oublié, décision du 22/12/2026) ---
+# EMAIL_URL en développement : « consolemail:// » affiche les e-mails dans la console.
+# En production : une URL SMTP, ex. smtp+tls://utilisateur:motdepasse@smtp.exemple.com:587
+EMAIL_CONFIG = env.email_url('EMAIL_URL', default='consolemail://')
+vars().update(EMAIL_CONFIG)
+DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='Hygie Sanitaire <no-reply@hygie.ci>')
+
+# --- Notifications push (Firebase Cloud Messaging, décision du 24/12/2026) ---
+# Chemin du fichier JSON du compte de service Firebase (secret : jamais dans le dépôt).
+# Vide (défaut) : push désactivé, les notifications restent visibles dans l'application.
+FCM_FICHIER_IDENTIFIANTS = env('FCM_FICHIER_IDENTIFIANTS', default='')
+
+# Décision du 26/12/2026 : connexion par téléphone, e-mail ou nom d'utilisateur (API et
+# back-office). Les permissions restent celles de ModelBackend, dont il hérite.
+AUTHENTICATION_BACKENDS = ['apps.comptes.backends.IdentifiantBackend']
+# Règle C4 (apps/comptes/services/connexion.py) : mots de passe faux tolérés par identifiant,
+# puis durée du blocage.
+CONNEXION_ECHECS_MAX = env.int('CONNEXION_ECHECS_MAX', default=5)
+CONNEXION_BLOCAGE_MINUTES = env.int('CONNEXION_BLOCAGE_MINUTES', default=15)
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
@@ -125,12 +168,21 @@ SIMPLE_JWT = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Hygie Sanitaire API',
     'DESCRIPTION': "API du service de lavage automobile à domicile Hygie Sanitaire",
-    'VERSION': '1.0.0',
+    'VERSION': '1.1.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    # Swagger UI et Redoc dans une version figée, servis comme fichiers statiques du backend
+    # (drf-spectacular-sidecar) au lieu du CDN jsdelivr en @latest : la documentation ne change
+    # pas toute seule et reste lisible sans accès au CDN.
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
 }
 
-# --- CORS (Flutter mobile + futur back-office Next.js) ---
+# --- CORS (Flutter mobile + futur site vitrine Next.js) ---
 CORS_ALLOWED_ORIGINS = env.list('CORS_ALLOWED_ORIGINS', default=[])
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+# Photos des missions : disque (défaut) ou stockage compatible S3 comme Supabase Storage
+# (STOCKAGE_FICHIERS=s3, décision du 24/12/2026) ; détails dans settings/stockage.py.
+STORAGES = configurer_stockages(env)

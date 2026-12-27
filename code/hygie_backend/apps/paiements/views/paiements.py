@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -25,10 +27,10 @@ class _PaiementBaseView:
 
 class PaiementListCreateView(_PaiementBaseView, generics.ListCreateAPIView):
     """
-    GET  /api/paiements/paiements/ — paiements de mes réservations (Client) ou tous
+    GET  /api/paiements/ — paiements de mes réservations (Client) ou tous
                                      (Administrateur habilité), 20 par page,
                                      filtre facultatif ?reservation=<id>
-    POST /api/paiements/paiements/ — enregistrer un paiement reçu (Administrateur habilité) ;
+    POST /api/paiements/ — enregistrer un paiement reçu (Administrateur habilité) ;
                                      confirme la réservation si elle était en attente
     """
     pagination_class = PaginationPaiements
@@ -38,10 +40,12 @@ class PaiementListCreateView(_PaiementBaseView, generics.ListCreateAPIView):
         reservation = self.request.query_params.get('reservation')
         if reservation is not None:
             if not reservation.isdigit():
-                raise ValidationError({'reservation': ["Identifiant de réservation invalide."]})
+                raise ValidationError({'reservation': [gettext(
+                    "Identifiant de réservation invalide."
+                )]})
             queryset = queryset.filter(reservation_id=int(reservation))
         return queryset.order_by('-date_paiement', '-id_paiement')
 
 
 class PaiementDetailView(_PaiementBaseView, generics.RetrieveAPIView):
-    """GET /api/paiements/paiements/<pk>/ — un paiement d'un autre client répond 404."""
+    """GET /api/paiements/<pk>/ — un paiement d'un autre client répond 404."""

@@ -1,3 +1,5 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
@@ -9,7 +11,8 @@ class _PeutUtiliserEvaluations(BasePermission):
       - écriture : rôles listés dans `roles_ecriture` ; jamais l'Administrateur, même
                    superuser, car une évaluation émane d'un client ou d'un agent ;
       - compte sans profil : aucun accès.
-    Ni modification ni suppression : ces méthodes ne sont pas exposées (405).
+    Les méthodes qu'une vue n'expose pas (PUT, DELETE) répondent 405. Les avis sont
+    modifiables par PATCH (Client auteur, décision du 22/12/2026) ; le signalement ne l'est pas.
     """
     permission_lecture = ''
     roles_ecriture = ()
@@ -31,14 +34,32 @@ class _PeutUtiliserEvaluations(BasePermission):
 
 
 class PeutGererAvis(_PeutUtiliserEvaluations):
-    """Avis : déposé par le Client uniquement ; lecture avec evaluations.view_avis pour l'Administrateur."""
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les avis."
+    """Avis : déposé et modifié par le Client uniquement ; lecture avec evaluations.view_avis pour l'Administrateur."""
+    message = gettext_lazy("Vous n'avez pas le droit d'effectuer cette action sur les avis.")
     permission_lecture = 'evaluations.view_avis'
     roles_ecriture = ('client',)
 
 
 class PeutGererSignalements(_PeutUtiliserEvaluations):
     """Signalement : fait par un Client, un Agent ou un Chef d'équipe ; lecture admin avec evaluations.view_signalement."""
-    message = "Vous n'avez pas le droit d'effectuer cette action sur les signalements."
+    message = gettext_lazy(
+        "Vous n'avez pas le droit d'effectuer cette action sur les signalements."
+    )
     permission_lecture = 'evaluations.view_signalement'
     roles_ecriture = ('client', 'agent', 'chef_equipe')
+
+
+class PeutModererAvis(BasePermission):
+    """
+    Masquer ou réafficher un avis : Administrateur ayant `evaluations.change_avis` (groupe
+    « Administrateur - Modérer les avis », décision du 22/12/2026). Le superuser l'a d'office.
+    """
+    message = gettext_lazy("Vous n'avez pas le droit de modérer les avis.")
+
+    def has_permission(self, request, view):
+        utilisateur = request.user
+        return bool(
+            utilisateur and utilisateur.is_authenticated
+            and utilisateur.get_role() == 'administrateur'
+            and utilisateur.has_perm('evaluations.change_avis')
+        )

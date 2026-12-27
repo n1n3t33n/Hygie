@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics, permissions
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -24,14 +26,16 @@ class _ReservationBaseView:
         # drf-spectacular génère le schéma Swagger sans utilisateur réel.
         if getattr(self, 'swagger_fake_view', False):
             return Reservation.objects.none()
-        return service_reservations.reservations_accessibles(self.request.user)
+        return service_reservations.avec_soldes(
+            service_reservations.reservations_accessibles(self.request.user),
+        ).select_related('type_vehicule')
 
 
 class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView):
     """
-    GET  /api/reservations/reservations/ — mes réservations (Client) ou toutes (Administrateur
+    GET  /api/reservations/ — mes réservations (Client) ou toutes (Administrateur
                                            habilité), 20 par page, filtre facultatif ?statut=
-    POST /api/reservations/reservations/ — réserver (Client uniquement), toujours « en attente »
+    POST /api/reservations/ — réserver (Client uniquement), toujours « en attente »
     """
     pagination_class = PaginationReservations
 
@@ -47,7 +51,9 @@ class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView
         if statut:
             if statut not in StatutReservation.values:
                 raise ValidationError({
-                    'statut': [f"Valeur invalide. Valeurs possibles : {', '.join(StatutReservation.values)}."]
+                    'statut': [gettext(
+                        "Valeur invalide. Valeurs possibles : {valeurs}."
+                    ).format(valeurs=', '.join(StatutReservation.values))]
                 })
             queryset = queryset.filter(statut=statut)
         return queryset.order_by('-date_reservation', 'creneau', 'id_reservation')
@@ -59,7 +65,7 @@ class ReservationListCreateView(_ReservationBaseView, generics.ListCreateAPIView
 
 class ReservationDetailView(_ReservationBaseView, generics.RetrieveAPIView):
     """
-    GET /api/reservations/reservations/<pk>/
+    GET /api/reservations/<pk>/
     Une réservation d'un autre client répond 404 (son existence n'est pas révélée).
     """
     action_reservation = 'consulter'
@@ -82,7 +88,7 @@ class _ReservationActionView(_ReservationBaseView, generics.GenericAPIView):
 
 
 class ReservationAnnulerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/annuler/ — Client (jusqu'à la veille) ou Administrateur."""
+    """POST /api/reservations/<pk>/annuler/ — Client (jusqu'à la veille) ou Administrateur."""
     action_reservation = 'annuler'
 
     def executer(self, reservation):
@@ -92,7 +98,7 @@ class ReservationAnnulerView(_ReservationActionView):
 
 
 class ReservationConfirmerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/confirmer/ — Administrateur habilité."""
+    """POST /api/reservations/<pk>/confirmer/ — Administrateur habilité."""
     action_reservation = 'administrer'
 
     def executer(self, reservation):
@@ -100,7 +106,7 @@ class ReservationConfirmerView(_ReservationActionView):
 
 
 class ReservationTerminerView(_ReservationActionView):
-    """POST /api/reservations/reservations/<pk>/terminer/ — Administrateur habilité, dès le jour prévu."""
+    """POST /api/reservations/<pk>/terminer/ — Administrateur habilité, dès le jour prévu."""
     action_reservation = 'administrer'
 
     def executer(self, reservation):

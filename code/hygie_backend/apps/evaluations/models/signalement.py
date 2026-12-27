@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.translation import gettext_lazy
 
 from apps.missions.models import Mission
 
@@ -7,8 +8,8 @@ class TypeSignalement(models.TextChoices):
     """
     Origine du signalement (unification client/agent — 07 UML, diagramme de classes v2).
     """
-    CLIENT = 'client', 'Client'
-    AGENT = 'agent', 'Agent'
+    CLIENT = 'client', gettext_lazy('Client')
+    AGENT = 'agent', gettext_lazy('Agent')
 
 
 class Signalement(models.Model):

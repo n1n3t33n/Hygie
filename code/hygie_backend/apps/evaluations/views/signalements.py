@@ -1,3 +1,5 @@
+from django.utils.translation import gettext
+
 from rest_framework import generics, permissions
 from rest_framework.exceptions import ValidationError
 
@@ -37,7 +39,9 @@ class SignalementListCreateView(_SignalementBaseView, generics.ListCreateAPIView
         if type_signalement:
             if type_signalement not in TypeSignalement.values:
                 raise ValidationError({
-                    'type': [f"Valeur invalide. Valeurs possibles : {', '.join(TypeSignalement.values)}."]
+                    'type': [gettext(
+                        "Valeur invalide. Valeurs possibles : {valeurs}."
+                    ).format(valeurs=', '.join(TypeSignalement.values))]
                 })
             queryset = queryset.filter(type_signalement=type_signalement)
         return queryset.order_by('-id_signalement')

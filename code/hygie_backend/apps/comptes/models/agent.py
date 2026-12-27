@@ -18,6 +18,7 @@ class Agent(models.Model):
     Même écart volontaire que Client : la PK est la FK vers Utilisateur.
 
     nom : porté par Utilisateur.last_name / Utilisateur.first_name (hérités d'AbstractUser).
+    Téléphone : porté par l'Utilisateur depuis le 26/12/2026 (un numéro = un compte).
     """
     utilisateur = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -25,7 +26,6 @@ class Agent(models.Model):
         primary_key=True,
         related_name='agent',
     )
-    telephone = models.CharField(max_length=20)
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.AGENT_LAVEUR)
 
     class Meta:

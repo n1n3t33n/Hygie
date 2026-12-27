@@ -30,8 +30,10 @@ class ProfilCourantTests(APITestCase):
     def test_profil_client(self):
         zone = Zone.objects.create(nom='Cocody', type_zone='quartier_ouvert')
         utilisateur = self._utilisateur('cl')
+        utilisateur.telephone = '+2250700000001'
+        utilisateur.save(update_fields=['telephone'])
         Client.objects.create(
-            utilisateur=utilisateur, telephone='+2250700000001', zone=zone,
+            utilisateur=utilisateur, zone=zone,
             point_eau_disponible=True,
         )
         self.client.force_authenticate(user=utilisateur)
@@ -48,7 +50,9 @@ class ProfilCourantTests(APITestCase):
 
     def test_profil_agent(self):
         utilisateur = self._utilisateur('ag')
-        Agent.objects.create(utilisateur=utilisateur, telephone='+2250700000002', role='agent_laveur')
+        utilisateur.telephone = '+2250700000002'
+        utilisateur.save(update_fields=['telephone'])
+        Agent.objects.create(utilisateur=utilisateur, role='agent_laveur')
         self.client.force_authenticate(user=utilisateur)
         reponse = self.client.get(self.url)
         self.assertEqual(reponse.data['role'], 'agent')
@@ -58,7 +62,7 @@ class ProfilCourantTests(APITestCase):
 
     def test_profil_chef_equipe(self):
         utilisateur = self._utilisateur('chef')
-        Agent.objects.create(utilisateur=utilisateur, telephone='+2250700000003', role='chef_equipe')
+        Agent.objects.create(utilisateur=utilisateur, role='chef_equipe')
         self.client.force_authenticate(user=utilisateur)
         reponse = self.client.get(self.url)
         self.assertEqual(reponse.data['role'], 'chef_equipe')

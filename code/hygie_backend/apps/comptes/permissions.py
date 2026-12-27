@@ -1,8 +1,10 @@
+from django.utils.translation import gettext_lazy
+
 from rest_framework.permissions import SAFE_METHODS, BasePermission, DjangoModelPermissions
 
 
 class IsClient(BasePermission):
-    message = "Réservé aux comptes Client."
+    message = gettext_lazy("Réservé aux comptes Client.")
 
     def has_permission(self, request, view):
         return bool(
@@ -13,7 +15,7 @@ class IsClient(BasePermission):
 
 class IsAgent(BasePermission):
     """Tout profil Agent, agent_laveur comme chef_equipe (généralisation 07 UML)."""
-    message = "Réservé aux comptes Agent."
+    message = gettext_lazy("Réservé aux comptes Agent.")
 
     def has_permission(self, request, view):
         return bool(
@@ -23,7 +25,7 @@ class IsAgent(BasePermission):
 
 
 class IsChefEquipe(BasePermission):
-    message = "Réservé aux Chefs d'équipe."
+    message = gettext_lazy("Réservé aux Chefs d'équipe.")
 
     def has_permission(self, request, view):
         return bool(
@@ -34,7 +36,7 @@ class IsChefEquipe(BasePermission):
 
 class IsAdministrateur(BasePermission):
     """Tout Administrateur, quelles que soient ses capacités précises."""
-    message = "Réservé aux comptes Administrateur."
+    message = gettext_lazy("Réservé aux comptes Administrateur.")
 
     def has_permission(self, request, view):
         return bool(
@@ -69,7 +71,7 @@ class PeutModifierModele(BasePermission):
     utilisé — pour des actions comme "désactiver" : sémantiquement une
     modification, même si elle passe par POST plutôt que PATCH.
     """
-    message = "Vous n'avez pas la capacité de modifier ce compte."
+    message = gettext_lazy("Vous n'avez pas la capacité de modifier ce compte.")
 
     def has_permission(self, request, view):
         if not (request.user and request.user.is_authenticated):
@@ -89,7 +91,7 @@ class PeutCreerAdministrateur(BasePermission):
     l'a pas par défaut. Choix délibéré de ne pas fragmenter cette capacité
     pour l'instant.
     """
-    message = "Vous n'avez pas la capacité de gérer des comptes Administrateur."
+    message = gettext_lazy("Vous n'avez pas la capacité de gérer des comptes Administrateur.")
 
     def has_permission(self, request, view):
         return bool(

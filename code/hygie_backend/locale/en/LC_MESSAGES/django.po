@@ -1,0 +1,690 @@
+# Hygie Sanitaire : traduction anglaise des messages de l'API (Réf. 77).
+# Textes sources en français (le code) ; régénérer avec « makemessages -l en » puis compiler
+# avec « compilemessages » (voir README, section Installation).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Hygie Sanitaire API\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 16:50+0000\n"
+"PO-Revision-Date: 2026-12-26 17:00+0000\n"
+"Last-Translator: Hygie Sanitaire\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Opération impossible dans l'état actuel des données."
+msgstr "Operation not possible in the current state of the data."
+
+msgid "Réservé aux comptes Client."
+msgstr "Restricted to Client accounts."
+
+msgid "Réservé aux comptes Agent."
+msgstr "Restricted to Agent accounts."
+
+msgid "Réservé aux Chefs d'équipe."
+msgstr "Restricted to Team leaders."
+
+msgid "Réservé aux comptes Administrateur."
+msgstr "Restricted to Administrator accounts."
+
+msgid "Vous n'avez pas la capacité de modifier ce compte."
+msgstr "You are not allowed to modify this account."
+
+msgid "Vous n'avez pas la capacité de gérer des comptes Administrateur."
+msgstr "You are not allowed to manage Administrator accounts."
+
+msgid "Ce nom d'utilisateur est déjà pris."
+msgstr "This username is already taken."
+
+msgid ""
+"Trop de tentatives de connexion avec un mot de passe incorrect. Réessayez "
+"plus tard."
+msgstr "Too many login attempts with an incorrect password. Please try again later."
+
+msgid ""
+"Le nom d'utilisateur ne peut être ni un numéro de téléphone ni une adresse e-"
+"mail."
+msgstr "The username cannot be a phone number or an e-mail address."
+
+msgid "Cette adresse e-mail est déjà utilisée par un autre compte."
+msgstr "This e-mail address is already used by another account."
+
+#, python-brace-format
+msgid ""
+"Bonjour {nom},\n"
+"\n"
+"Votre code de réinitialisation du mot de passe Hygie Sanitaire est : {code}\n"
+"\n"
+"Il est valable {minutes} minutes.\n"
+"\n"
+"Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre "
+"mot de passe actuel reste inchangé.\n"
+msgstr "Hello {nom},\n\nYour Hygie Sanitaire password reset code is: {code}\n\nIt is valid for {minutes} minutes.\n\nIf you did not make this request, ignore this message: your current password remains unchanged.\n"
+
+msgid "Votre code de réinitialisation Hygie Sanitaire"
+msgstr "Your Hygie Sanitaire reset code"
+
+msgid ""
+"La latitude et la longitude vont ensemble : indiquez les deux ou aucune."
+msgstr "Latitude and longitude go together: provide both or neither."
+
+msgid "La latitude doit être comprise entre -90 et 90."
+msgstr "Latitude must be between -90 and 90."
+
+msgid "La longitude doit être comprise entre -180 et 180."
+msgstr "Longitude must be between -180 and 180."
+
+msgid "Ancien mot de passe incorrect."
+msgstr "Incorrect current password."
+
+msgid "Le nouveau mot de passe doit être différent de l'ancien."
+msgstr "The new password must be different from the current one."
+
+msgid "Impossible de générer un mot de passe temporaire valide."
+msgstr "Unable to generate a valid temporary password."
+
+msgid ""
+"Vous ne pouvez pas réinitialiser votre propre mot de passe ici : utilisez le "
+"changement de mot de passe."
+msgstr "You cannot reset your own password here: use the password change instead."
+
+#, python-brace-format
+msgid ""
+"Le champ « {champ} » n'est pas modifiable. Champs modifiables : {champs}."
+msgstr "The field “{champ}” cannot be modified. Editable fields: {champs}."
+
+msgid ""
+"Si un compte actif correspond à cette adresse, un code de réinitialisation "
+"vient de lui être envoyé."
+msgstr "If an active account matches this address, a reset code has just been sent to it."
+
+msgid "Code invalide ou expiré."
+msgstr "Invalid or expired code."
+
+msgid "Numéro ivoirien attendu : 10 chiffres, par exemple 07 07 12 34 56."
+msgstr "Ivorian number expected: 10 digits, for example 07 07 12 34 56."
+
+msgid "Seuls les numéros ivoiriens (+225) sont acceptés pour le moment."
+msgstr "Only Ivorian numbers (+225) are accepted for now."
+
+msgid "Le téléphone est obligatoire."
+msgstr "The phone number is required."
+
+msgid "Ce numéro de téléphone est déjà utilisé par un autre compte."
+msgstr "This phone number is already used by another account."
+
+msgid ""
+"Cette zone ne peut pas être supprimée : des clients y sont encore rattachés."
+msgstr "This zone cannot be deleted: clients are still attached to it."
+
+msgid "Mot de passe modifié avec succès."
+msgstr "Password changed successfully."
+
+msgid "Mot de passe réinitialisé avec succès."
+msgstr "Password reset successfully."
+
+msgid "Client"
+msgstr "Client"
+
+msgid "Agent"
+msgstr "Agent"
+
+msgid "Vous n'avez pas le droit d'effectuer cette action sur les avis."
+msgstr "You are not allowed to perform this action on reviews."
+
+msgid "Vous n'avez pas le droit d'effectuer cette action sur les signalements."
+msgstr "You are not allowed to perform this action on reports."
+
+msgid "Vous n'avez pas le droit de modérer les avis."
+msgstr "You are not allowed to moderate reviews."
+
+msgid "Mission introuvable."
+msgstr "Mission not found."
+
+msgid "Identifiant de mission invalide."
+msgstr "Invalid mission identifier."
+
+msgid "Ce champ n'est pas modifiable."
+msgstr "This field cannot be modified."
+
+#, python-brace-format
+msgid "La note doit être un entier compris entre {minimum} et {maximum}."
+msgstr "The rating must be a whole number between {minimum} and {maximum}."
+
+msgid "Vous ne pouvez donner votre avis qu'une fois la mission terminée."
+msgstr "You can only leave a review once the mission is finished."
+
+msgid "Un avis a déjà été déposé pour cette mission."
+msgstr "A review has already been posted for this mission."
+
+msgid "Avis introuvable."
+msgstr "Review not found."
+
+msgid "Indiquez la note ou le commentaire à modifier."
+msgstr "Provide the rating or the comment to modify."
+
+msgid "Cet avis ne peut plus être modifié : le délai de 48 heures est écoulé."
+msgstr "This review can no longer be modified: the 48-hour period has passed."
+
+msgid "Cet avis a été masqué : il ne peut plus être modifié."
+msgstr "This review has been hidden: it can no longer be modified."
+
+#, python-brace-format
+msgid "Le motif ne doit pas dépasser {maximum} caractères."
+msgstr "The reason must not exceed {maximum} characters."
+
+msgid "Nouveau signalement"
+msgstr "New report"
+
+#, python-brace-format
+msgid ""
+"Nouveau signalement ({origine}) sur la mission n° {mission_id}. Consultez-le "
+"pour y donner suite."
+msgstr "New report ({origine}) on mission no. {mission_id}. Open it to follow up."
+
+msgid "Un signalement n'est possible qu'à partir du démarrage de la mission."
+msgstr "A report is only possible once the mission has started."
+
+msgid "La description est obligatoire."
+msgstr "The description is required."
+
+#, python-brace-format
+msgid "La description ne doit pas dépasser {maximum} caractères."
+msgstr "The description must not exceed {maximum} characters."
+
+msgid "Seuls les Clients et les Agents peuvent faire un signalement."
+msgstr "Only Clients and Agents can submit a report."
+
+msgid "Valeur invalide : un identifiant numérique est attendu."
+msgstr "Invalid value: a numeric identifier is expected."
+
+#, python-brace-format
+msgid "Valeur invalide. Valeurs possibles : {valeurs}."
+msgstr "Invalid value. Possible values: {valeurs}."
+
+msgid "Planifiée"
+msgstr "Scheduled"
+
+msgid "En cours"
+msgstr "In progress"
+
+msgid "Terminée"
+msgstr "Finished"
+
+msgid "Vous n'avez pas le droit d'effectuer cette action sur les missions."
+msgstr "You are not allowed to perform this action on missions."
+
+msgid "Les paramètres « date » et « creneau » doivent être fournis ensemble."
+msgstr "The “date” and “creneau” parameters must be provided together."
+
+#, python-brace-format
+msgid "Créneau inconnu : valeurs possibles {valeurs}."
+msgstr "Unknown time slot: possible values {valeurs}."
+
+msgid "Une photo est obligatoire."
+msgstr "A photo is required."
+
+#, python-brace-format
+msgid "La photo dépasse la taille maximale de {taille} Mo."
+msgstr "The photo exceeds the maximum size of {taille} MB."
+
+msgid ""
+"Seuls les agents de la mission et le Chef de sa tournée peuvent l'exécuter."
+msgstr "Only the agents of the mission and the Team leader of its round can carry it out."
+
+#, python-brace-format
+msgid "Seule une mission planifiée peut être démarrée (état actuel : {etat})."
+msgstr "Only a scheduled mission can be started (current state: {etat})."
+
+#, python-brace-format
+msgid ""
+"La mission ne peut pas démarrer : sa réservation n'est plus confirmée "
+"(statut actuel : {statut})."
+msgstr "The mission cannot start: its booking is no longer confirmed (current status: {statut})."
+
+#, python-brace-format
+msgid ""
+"La mission ne peut pas démarrer avant le jour de la réservation "
+"({date_reservation})."
+msgstr "The mission cannot start before the day of the booking ({date_reservation})."
+
+#, python-brace-format
+msgid "Seule une mission en cours peut être terminée (état actuel : {etat})."
+msgstr "Only a mission in progress can be finished (current state: {etat})."
+
+msgid ""
+"Seul le Chef d'équipe créateur de la tournée peut organiser ses missions."
+msgstr "Only the Team leader who created the round can organise its missions."
+
+#, python-brace-format
+msgid ""
+"{agent} est déjà affecté à une autre mission le même jour sur le créneau "
+"« {creneau} »."
+msgstr "{agent} is already assigned to another mission on the same day in the “{creneau}” time slot."
+
+msgid "Une mission doit avoir au moins un agent."
+msgstr "A mission must have at least one agent."
+
+#, python-brace-format
+msgid ""
+"Seule une réservation confirmée peut être planifiée (statut actuel : "
+"{statut})."
+msgstr "Only a confirmed booking can be scheduled (current status: {statut})."
+
+msgid "Cette réservation a déjà une mission."
+msgstr "This booking already has a mission."
+
+msgid "La date de la réservation doit être celle de la tournée."
+msgstr "The booking date must be the date of the round."
+
+msgid ""
+"Les agents ne peuvent plus être modifiés : la mission est déjà démarrée."
+msgstr "The agents can no longer be changed: the mission has already started."
+
+#, python-brace-format
+msgid "{nombre} agent affecté"
+msgid_plural "{nombre} agents affectés"
+msgstr[0] "{nombre} agent assigned"
+msgstr[1] "{nombre} agents assigned"
+
+msgid "Nouvelle mission"
+msgstr "New mission"
+
+#, python-brace-format
+msgid ""
+"Nouvelle mission pour le lavage {quand}. Consultez-la pour le lieu et le "
+"véhicule."
+msgstr "New mission for the wash {quand}. Open it to see the location and the vehicle."
+
+msgid "Lavage planifié"
+msgstr "Wash scheduled"
+
+#, python-brace-format
+msgid "Votre lavage {quand} est planifié : {agents}."
+msgstr "Your wash {quand} is scheduled: {agents}."
+
+msgid "Équipe de lavage modifiée"
+msgstr "Wash team changed"
+
+#, python-brace-format
+msgid "L'équipe de votre lavage {quand} a changé : {agents}."
+msgstr "The team for your wash {quand} has changed: {agents}."
+
+msgid "Lavage démarré"
+msgstr "Wash started"
+
+#, python-brace-format
+msgid "Nos agents ont commencé votre lavage {quand}."
+msgstr "Our agents have started your wash {quand}."
+
+msgid "Lavage terminé"
+msgstr "Wash finished"
+
+#, python-brace-format
+msgid ""
+"Votre lavage {quand} est terminé. Donnez-nous votre avis en quelques "
+"secondes : il nous aide à progresser."
+msgstr "Your wash {quand} is finished. Give us your feedback in a few seconds: it helps us improve."
+
+msgid "Le fichier envoyé n'est pas une image valide."
+msgstr "The file sent is not a valid image."
+
+msgid "Seul un Chef d'équipe peut créer une tournée."
+msgstr "Only a Team leader can create a round."
+
+msgid "La date de la tournée ne peut pas être dans le passé."
+msgstr "The date of the round cannot be in the past."
+
+msgid "Vous n'avez pas accès aux notifications."
+msgstr "You do not have access to notifications."
+
+msgid "Le jeton de l'appareil est obligatoire."
+msgstr "The device token is required."
+
+#, python-brace-format
+msgid "Le jeton ne doit pas dépasser {maximum} caractères."
+msgstr "The token must not exceed {maximum} characters."
+
+#, python-brace-format
+msgid "Plateforme invalide. Valeurs possibles : {valeurs}."
+msgstr "Invalid platform. Possible values: {valeurs}."
+
+msgid "Valeur invalide : true ou false est attendu."
+msgstr "Invalid value: true or false is expected."
+
+msgid "Vous n'avez pas le droit d'effectuer cette action sur les paiements."
+msgstr "You are not allowed to perform this action on payments."
+
+msgid ""
+"Vous n'avez pas le droit d'effectuer cette action sur les remboursements."
+msgstr "You are not allowed to perform this action on refunds."
+
+msgid ""
+"Vous n'avez pas le droit d'effectuer cette action sur les paiements "
+"d'abonnement."
+msgstr "You are not allowed to perform this action on subscription payments."
+
+msgid ""
+"Code d'un moyen de paiement actif (liste : /api/paiements/moyens-paiement/)."
+msgstr "Code of an active payment method (list: /api/paiements/moyens-paiement/)."
+
+msgid "Ce moyen de paiement n'est plus accepté."
+msgstr "This payment method is no longer accepted."
+
+msgid "Le code d'un moyen de paiement ne change pas après sa création."
+msgstr "The code of a payment method does not change after it is created."
+
+msgid ""
+"Ce lavage est compris dans l'abonnement : il n'y a rien à payer sur la "
+"réservation."
+msgstr "This wash is included in the subscription: there is nothing to pay on the booking."
+
+msgid "Cette réservation est déjà entièrement payée."
+msgstr "This booking is already fully paid."
+
+#, python-brace-format
+msgid "Le montant dépasse le reste à payer ({reste})."
+msgstr "The amount exceeds the balance due ({reste})."
+
+msgid "Le montant doit être strictement positif."
+msgstr "The amount must be strictly positive."
+
+msgid "La date de paiement ne peut pas être dans le futur."
+msgstr "The payment date cannot be in the future."
+
+msgid "Cette réservation est annulée : elle ne peut plus recevoir de paiement."
+msgstr "This booking is cancelled: it can no longer receive a payment."
+
+#, python-brace-format
+msgid "Paiement refusé : {message}"
+msgstr "Payment refused: {message}"
+
+msgid "Ce mois d'abonnement est déjà entièrement payé."
+msgstr "This subscription month is already fully paid."
+
+#, python-brace-format
+msgid "Le montant dépasse le reste à payer pour ce mois ({reste})."
+msgstr "The amount exceeds the balance due for this month ({reste})."
+
+msgid "Le motif du remboursement est obligatoire."
+msgstr "The reason for the refund is required."
+
+msgid "La date de remboursement ne peut pas être dans le futur."
+msgstr "The refund date cannot be in the future."
+
+#, python-brace-format
+msgid ""
+"Le remboursement dépasse le montant remboursable de ce paiement ({reste:.2f} "
+"FCFA restants)."
+msgstr "The refund exceeds the refundable amount of this payment ({reste:.2f} FCFA remaining)."
+
+msgid "Le prix doit être strictement positif."
+msgstr "The price must be strictly positive."
+
+msgid "Identifiant de réservation invalide."
+msgstr "Invalid booking identifier."
+
+msgid "Identifiant d'abonnement invalide."
+msgstr "Invalid subscription identifier."
+
+msgid "Identifiant invalide."
+msgstr "Invalid identifier."
+
+msgid "Vous n'avez pas le droit de consulter les statistiques."
+msgstr "You are not allowed to view the statistics."
+
+msgid "La date de fin doit être postérieure ou égale à la date de début."
+msgstr "The end date must be on or after the start date."
+
+#, python-brace-format
+msgid "La période ne peut pas dépasser {maximum} jours."
+msgstr "The period cannot exceed {maximum} days."
+
+msgid "Matin (4h–6h30)"
+msgstr "Morning (4am–6:30am)"
+
+msgid "Soir (20h–00h)"
+msgstr "Evening (8pm–midnight)"
+
+msgid "En attente"
+msgstr "Pending"
+
+msgid "Confirmée"
+msgstr "Confirmed"
+
+msgid "Annulée"
+msgstr "Cancelled"
+
+msgid ""
+"Seuls les Clients gèrent leurs véhicules ; les Administrateurs habilités y "
+"ont un accès en lecture seule."
+msgstr "Only Clients manage their vehicles; authorised Administrators have read-only access."
+
+msgid ""
+"Seuls les Clients et les Administrateurs habilités peuvent accéder aux "
+"abonnements."
+msgstr "Only Clients and authorised Administrators can access subscriptions."
+
+msgid "Vous n'avez pas le droit d'effectuer cette action sur les réservations."
+msgstr "You are not allowed to perform this action on bookings."
+
+msgid "Ce champ est obligatoire pour un administrateur."
+msgstr "This field is required for an administrator."
+
+msgid "Ce champ n'est pas modifiable : seule la date de fin peut l'être."
+msgstr "This field cannot be modified: only the end date can be."
+
+#, python-brace-format
+msgid ""
+"Cette période chevauche un autre abonnement de ce client (du {debut} au "
+"{fin})."
+msgstr "This period overlaps another subscription of this client (from {debut} to {fin})."
+
+msgid "La date de début ne peut pas être antérieure à aujourd'hui."
+msgstr "The start date cannot be earlier than today."
+
+msgid "La date de fin ne peut pas être antérieure à la date de début."
+msgstr "The end date cannot be earlier than the start date."
+
+#, python-brace-format
+msgid ""
+"{nombre} réservation de cet abonnement est prévue après le {date}. Voulez-"
+"vous aussi l’annuler ?"
+msgid_plural ""
+"{nombre} réservations de cet abonnement sont prévues après le {date}. Voulez-"
+"vous aussi les annuler ?"
+msgstr[0] "{nombre} booking of this subscription is planned after {date}. Do you also want to cancel it?"
+msgstr[1] "{nombre} bookings of this subscription are planned after {date}. Do you also want to cancel them?"
+
+#, python-brace-format
+msgid ""
+"La date de fin n'a pas été modifiée : {nombre} réservation reste prévue "
+"après le {date} et vous avez choisi de ne pas l’annuler."
+msgid_plural ""
+"La date de fin n'a pas été modifiée : {nombre} réservations restent prévues "
+"après le {date} et vous avez choisi de ne pas les annuler."
+msgstr[0] "The end date has not been changed: {nombre} booking is still planned after {date} and you chose not to cancel it."
+msgstr[1] "The end date has not been changed: {nombre} bookings are still planned after {date} and you chose not to cancel them."
+
+#, python-brace-format
+msgid ""
+"La date de fin n'a pas été modifiée : la réservation du {date} ({creneau}) "
+"ne peut pas être annulée. {message}"
+msgstr "The end date has not been changed: the booking of {date} ({creneau}) cannot be cancelled. {message}"
+
+#, python-brace-format
+msgid ""
+"{nombre} réservation(s) de cet abonnement sont prévues après le {date} : "
+"annulez-les d'abord, ou mettez fin à l'abonnement depuis l'application, qui "
+"propose de les annuler."
+msgstr "{nombre} booking(s) of this subscription are planned after {date}: cancel them first, or end the subscription from the app, which offers to cancel them."
+
+#, python-brace-format
+msgid "à partir du {debut}"
+msgstr "from {debut}"
+
+#, python-brace-format
+msgid "du {debut} au {fin}"
+msgstr "from {debut} to {fin}"
+
+#, python-brace-format
+msgid "La date du {jour} est hors de la période de cet abonnement ({periode})."
+msgstr "The date {jour} is outside the period of this subscription ({periode})."
+
+msgid "Le nom ne peut pas être vide."
+msgstr "The name cannot be empty."
+
+#, python-brace-format
+msgid "Une formule s'appelle déjà « {nom} »."
+msgstr "A plan is already called “{nom}”."
+
+#, python-brace-format
+msgid "Une formule compte au moins {minimum} lavage par mois."
+msgstr "A plan includes at least {minimum} wash per month."
+
+msgid "La remise doit être comprise entre 0 et 100 % (100 exclu)."
+msgstr "The discount must be between 0 and 100% (100 excluded)."
+
+#, python-brace-format
+msgid "La formule « {nom} » n'est plus proposée."
+msgstr "The plan “{nom}” is no longer offered."
+
+#, python-brace-format
+msgid "du {date} – {creneau}"
+msgstr "on {date} – {creneau}"
+
+msgid "Réservation confirmée"
+msgstr "Booking confirmed"
+
+#, python-brace-format
+msgid "Votre lavage {quand} est confirmé. Merci de votre confiance !"
+msgstr "Your wash {quand} is confirmed. Thank you for your trust!"
+
+msgid "Réservation annulée"
+msgstr "Booking cancelled"
+
+#, python-brace-format
+msgid ""
+"Votre réservation {quand} a été annulée par notre équipe. Contactez-nous "
+"pour toute question."
+msgstr "Your booking {quand} has been cancelled by our team. Contact us if you have any questions."
+
+msgid "Rappel : lavage demain"
+msgstr "Reminder: wash tomorrow"
+
+#, python-brace-format
+msgid ""
+"Votre lavage est prévu demain, {creneau}. Pensez à rendre le véhicule "
+"accessible et le point d'eau disponible."
+msgstr "Your wash is planned for tomorrow, {creneau}. Please make the vehicle accessible and the water point available."
+
+msgid "Réservation expirée"
+msgstr "Booking expired"
+
+#, python-brace-format
+msgid ""
+"Votre réservation {quand} n'a pas été confirmée à temps : elle a été "
+"annulée. Vous pouvez réserver un nouveau créneau."
+msgstr "Your booking {quand} was not confirmed in time: it has been cancelled. You can book a new time slot."
+
+msgid ""
+"Vous avez déjà une réservation à cette date sur ce créneau. Annulez-la "
+"d'abord ou choisissez un autre créneau."
+msgstr "You already have a booking on this date in this time slot. Cancel it first or choose another time slot."
+
+msgid "Cet abonnement ne vous appartient pas."
+msgstr "This subscription does not belong to you."
+
+#, python-brace-format
+msgid "La date choisie est hors de la période de cet abonnement ({periode})."
+msgstr "The chosen date is outside the period of this subscription ({periode})."
+
+msgid ""
+"Indiquez le lieu du lavage : un repère (rue, portail, bâtiment, point connu)."
+msgstr "Indicate the wash location: a landmark (street, gate, building, well-known place)."
+
+msgid ""
+"Réservation impossible : aucun point d'eau n'est disponible à votre adresse."
+msgstr "Booking not possible: no water point is available at your address."
+
+#, python-brace-format
+msgid "La date de réservation doit être au plus tôt le {premiere_date}."
+msgstr "The booking date must be {premiere_date} at the earliest."
+
+msgid "Ce véhicule ne vous appartient pas."
+msgstr "This vehicle does not belong to you."
+
+#, python-brace-format
+msgid ""
+"Le type choisi ne correspond pas au véhicule {immatriculation} "
+"({type_vehicule})."
+msgstr "The chosen type does not match the vehicle {immatriculation} ({type_vehicule})."
+
+msgid "Choisissez le type de véhicule à laver."
+msgstr "Choose the type of vehicle to wash."
+
+#, python-brace-format
+msgid ""
+"Cet abonnement couvre les véhicules de type « {type_vehicule} » : choisissez "
+"un véhicule de ce type ou réservez sans l'abonnement."
+msgstr "This subscription covers vehicles of type “{type_vehicule}”: choose a vehicle of this type or book without the subscription."
+
+msgid "Cette réservation est déjà annulée."
+msgstr "This booking is already cancelled."
+
+msgid "Une réservation terminée ne peut plus être annulée."
+msgstr "A finished booking can no longer be cancelled."
+
+#, python-brace-format
+msgid ""
+"L'annulation n'est possible que jusqu'à la veille de la réservation (au plus "
+"tard le {derniere_date})."
+msgstr "Cancellation is only possible until the day before the booking (on {derniere_date} at the latest)."
+
+#, python-brace-format
+msgid ""
+"Seule une réservation en attente peut être confirmée (statut actuel : "
+"{statut})."
+msgstr "Only a pending booking can be confirmed (current status: {statut})."
+
+#, python-brace-format
+msgid ""
+"Cette réservation ne peut plus être confirmée : sa date ({date}) est "
+"dépassée."
+msgstr "This booking can no longer be confirmed: its date ({date}) has passed."
+
+#, python-brace-format
+msgid ""
+"Seule une réservation confirmée peut être terminée (statut actuel : "
+"{statut})."
+msgstr "Only a confirmed booking can be finished (current status: {statut})."
+
+#, python-brace-format
+msgid ""
+"Cette réservation ne peut pas être terminée avant le jour prévu ({date})."
+msgstr "This booking cannot be finished before the planned day ({date})."
+
+#, python-brace-format
+msgid "Un type de véhicule s'appelle déjà « {nom} »."
+msgstr "A vehicle type is already called “{nom}”."
+
+#, python-brace-format
+msgid "Le type de véhicule « {nom} » n'est pas proposé pour le moment."
+msgstr "The vehicle type “{nom}” is not offered at the moment."
+
+msgid "Vous avez déjà enregistré un véhicule avec cette immatriculation."
+msgstr "You have already registered a vehicle with this registration number."
+
+msgid "Ce véhicule est lié à des réservations : il ne peut pas être supprimé."
+msgstr "This vehicle is linked to bookings: it cannot be deleted."
+
+msgid "L'immatriculation ne peut pas être vide."
+msgstr "The registration number cannot be empty."
+
+#, python-brace-format
+msgid "L'immatriculation ne peut pas dépasser {maximum} caractères."
+msgstr "The registration number cannot exceed {maximum} characters."

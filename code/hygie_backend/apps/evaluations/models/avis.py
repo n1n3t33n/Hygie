@@ -1,5 +1,6 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 from apps.missions.models import Mission
 
@@ -25,6 +26,15 @@ class Avis(models.Model):
     )
     # Non marqué optionnel en UML, mais assomption : un client peut noter sans commenter.
     commentaire = models.TextField(blank=True)
+    # Décision du 22/12/2026 : l'avis est modifiable 48 h par son auteur. Pour les avis
+    # antérieurs à cette décision, la date de création est la fin de leur mission (migration
+    # 0004), pour ne pas leur rouvrir 48 h de modification.
+    cree_le = models.DateTimeField(default=timezone.now, editable=False)
+    modifie_le = models.DateTimeField(null=True, blank=True, editable=False)
+    # Modération (décision du 22/12/2026) : un avis masqué n'est plus visible des agents.
+    masque = models.BooleanField(default=False)
+    masque_le = models.DateTimeField(null=True, blank=True, editable=False)
+    motif_masquage = models.CharField(max_length=255, blank=True)
 
     class Meta:
         db_table = 'avis'
