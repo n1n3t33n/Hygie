@@ -507,7 +507,7 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 - [x] Modélisation MERISE (MCD v3)
 - [x] Modélisation UML (cas d'utilisation, classes, activité, séquences, états, déploiement, composants, packages)
 
-### Phase 2. Backend Django (fonctionnellement terminée)
+### Phase 2. Backend Django (terminée, version `v1.1.0-backend`)
 
 - [x] Structure du projet et réglages séparés (base / développement / production durcie)
 - [x] Authentification JWT (connexion, rafraîchissement avec rotation, vérification, claim `role`)
@@ -530,9 +530,9 @@ Au 26 décembre 2026, le schéma OpenAPI 3.0.3 compte 67 routes ; `spectacular -
 - [x] Moyens de paiement configurables dans le back-office
 - [x] Messages de l'API, notifications et push en français et en anglais (`Accept-Language`, langue du compte)
 - [x] Back-office : admin Django avec le thème Unfold, planification par le Chef d'équipe
-- [ ] Version `v1.1.0-backend`
+- [x] Version `v1.1.0-backend` (27/12/2026 : 725 tests, 67 routes)
 
-### Phase 3. Interfaces (non commencée)
+### Phase 3. Interfaces (modélisation mobile en cours)
 
 - [ ] Modélisation mobile : parcours, charte graphique, maquettes
 - [ ] Application Hygie Client (Flutter, Android d'abord)
@@ -570,6 +570,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-27 | Version `v1.1.0-backend` | Clôture du backend (jalon J1) : 725 tests dans la CI, 67 routes, schéma valide ; passage à la modélisation mobile (J2) |
 | 2026-12-27 | Documentation de l'API hors CDN | Swagger UI et Redoc servis comme fichiers statiques du backend (drf-spectacular-sidecar, version figée) ; version du schéma 1.1.0 |
 | 2026-12-27 | Routes sans répétition | La ressource principale d'une app est servie à sa racine : `/api/reservations/`, `/api/paiements/`, `/api/missions/` (au lieu de `/api/reservations/reservations/`…), comme `/api/notifications/` ; noms de routes inchangés |
 | 2026-12-27 | Back-office Unfold | Thème Unfold sur toutes les fiches (charte provisoire, réglée dans `settings/back_office.py`) ; entrée des Administrateurs et des Chefs d'équipe (B1) ; le Chef d'équipe crée ses tournées et planifie ses missions avec les règles de l'API (B2) ; back-office toujours en français (B3) |
