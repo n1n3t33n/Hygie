@@ -490,9 +490,9 @@ Routes déclarées dans `hygie_backend/urls.py`.
 | App | Routes principales |
 |---|---|
 | `comptes` | `inscription/`, `me/` (GET, PATCH), `mot-de-passe/`, `mot-de-passe-oublie/` (+ `confirmer/`), `zones/`, `gestion-utilisateurs/{agents,clients,administrateurs}/` (+ `desactiver/`, `reinitialiser-mot-de-passe/`) |
-| `reservations` | `types-vehicule/`, `formules-abonnement/`, `vehicules/`, `abonnements/` (+ `mois/`), `reservations/` (+ `annuler/`, `confirmer/`, `terminer/`) |
-| `paiements` | `tarifs/`, `moyens-paiement/`, `paiements/`, `paiements-abonnement/`, `remboursements/` |
-| `missions` | `tournees/`, `missions/` (+ `demarrer/`, `terminer/`), `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
+| `reservations` | racine : les réservations (`{id}/` + `annuler/`, `confirmer/`, `terminer/`) ; `types-vehicule/`, `formules-abonnement/`, `vehicules/`, `abonnements/` (+ `mois/`) |
+| `paiements` | racine : les paiements des réservations (`{id}/`) ; `tarifs/`, `moyens-paiement/`, `paiements-abonnement/`, `remboursements/` |
+| `missions` | racine : les missions (`{id}/` + `demarrer/`, `terminer/`) ; `tournees/`, `reservations-a-planifier/?date=`, `agents/?date=&creneau=` |
 | `evaluations` | `avis/`, `signalements/` |
 | `notifications` | racine (liste, `?non_lues=true`), `<id>/lire/`, `tout-lire/`, `non-lues/`, `appareils/` (POST), `appareils/<jeton>/` (DELETE) |
 
@@ -570,6 +570,7 @@ La plus récente en premier.
 
 | Date | Étape | Résumé |
 |---|---|---|
+| 2026-12-27 | Routes sans répétition | La ressource principale d'une app est servie à sa racine : `/api/reservations/`, `/api/paiements/`, `/api/missions/` (au lieu de `/api/reservations/reservations/`…), comme `/api/notifications/` ; noms de routes inchangés |
 | 2026-12-27 | Back-office Unfold | Thème Unfold sur toutes les fiches (charte provisoire, réglée dans `settings/back_office.py`) ; entrée des Administrateurs et des Chefs d'équipe (B1) ; le Chef d'équipe crée ses tournées et planifie ses missions avec les règles de l'API (B2) ; back-office toujours en français (B3) |
 | 2026-12-26 | Messages en français et en anglais | Réponses de l'API selon `Accept-Language` (français par défaut) ; langue préférée du compte (`langue`, inscription et profil) pour les notifications et les push ; 175 messages traduits (`locale/en`) ; le back-office reste en français |
 | 2026-12-26 | Moyens de paiement configurables | Table `MoyenPaiement` gérée dans le back-office (nom, instructions, ordre, activation ; code stable) ; liste publique `GET /api/paiements/moyens-paiement/` pour le mobile ; un nouveau paiement ou remboursement n'accepte qu'un moyen actif ; reprise de Wave, Orange Money et MTN Money par migration |

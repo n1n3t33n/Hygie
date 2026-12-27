@@ -27,10 +27,10 @@ class _PaiementBaseView:
 
 class PaiementListCreateView(_PaiementBaseView, generics.ListCreateAPIView):
     """
-    GET  /api/paiements/paiements/ — paiements de mes réservations (Client) ou tous
+    GET  /api/paiements/ — paiements de mes réservations (Client) ou tous
                                      (Administrateur habilité), 20 par page,
                                      filtre facultatif ?reservation=<id>
-    POST /api/paiements/paiements/ — enregistrer un paiement reçu (Administrateur habilité) ;
+    POST /api/paiements/ — enregistrer un paiement reçu (Administrateur habilité) ;
                                      confirme la réservation si elle était en attente
     """
     pagination_class = PaginationPaiements
@@ -48,4 +48,4 @@ class PaiementListCreateView(_PaiementBaseView, generics.ListCreateAPIView):
 
 
 class PaiementDetailView(_PaiementBaseView, generics.RetrieveAPIView):
-    """GET /api/paiements/paiements/<pk>/ — un paiement d'un autre client répond 404."""
+    """GET /api/paiements/<pk>/ — un paiement d'un autre client répond 404."""
