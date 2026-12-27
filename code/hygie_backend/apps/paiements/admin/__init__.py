@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
+from unfold.admin import ModelAdmin
 
 from apps.paiements.models import MoyenPaiement, Paiement, PaiementAbonnement, Remboursement, Tarif
 from apps.paiements.services import paiements as service_paiements
@@ -9,7 +10,7 @@ from apps.reservations.services.exceptions import ErreurMetier
 
 
 @admin.register(Tarif)
-class TarifAdmin(admin.ModelAdmin):
+class TarifAdmin(ModelAdmin):
     """Catalogue libre (options, suppléments), sans effet sur les montants (26/12/2026)."""
     list_display = ('nom', 'prix', 'actif')
     list_filter = ('actif',)
@@ -21,7 +22,7 @@ class TarifAdmin(admin.ModelAdmin):
 
 
 @admin.register(MoyenPaiement)
-class MoyenPaiementAdmin(admin.ModelAdmin):
+class MoyenPaiementAdmin(ModelAdmin):
     """Moyens de paiement affichés au client (MP1 à MP4, services/moyens_paiement.py)."""
     list_display = ('nom', 'code', 'ordre', 'actif')
     list_editable = ('ordre', 'actif')
@@ -71,7 +72,7 @@ class PaiementAdminForm(forms.ModelForm):
 
 
 @admin.register(Paiement)
-class PaiementAdmin(admin.ModelAdmin):
+class PaiementAdmin(ModelAdmin):
     """
     Saisie manuelle d'un paiement reçu (Réf. 32). L'enregistrement passe par le service, qui
     confirme la réservation si elle était en attente (P4). Un paiement enregistré n'est ni
@@ -101,7 +102,7 @@ class PaiementAdmin(admin.ModelAdmin):
 
 
 @admin.register(Remboursement)
-class RemboursementAdmin(admin.ModelAdmin):
+class RemboursementAdmin(ModelAdmin):
     """
     Consultation seule (décision du 22/12/2026) : un remboursement s'enregistre par l'API, qui
     applique les règles de services/remboursements.py, et ne se modifie ni ne se supprime.
@@ -154,7 +155,7 @@ class PaiementAbonnementAdminForm(forms.ModelForm):
 
 
 @admin.register(PaiementAbonnement)
-class PaiementAbonnementAdmin(admin.ModelAdmin):
+class PaiementAbonnementAdmin(ModelAdmin):
     """
     Saisie du paiement d'un mois d'abonnement (forfait mensuel, décision du 26/12/2026).
     L'enregistrement passe par le service, qui confirme les lavages compris de ce mois (PA4).

@@ -1,7 +1,8 @@
 from django import forms
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
-from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
+from unfold.admin import ModelAdmin
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from apps.comptes.models import Agent, Client, Utilisateur, Zone
 from apps.comptes.services import connexion as service_connexion
@@ -18,10 +19,10 @@ def _nom_utilisateur_non_ambigu(username):
     return username
 
 
-class UtilisateurCreationForm(AdminUserCreationForm):
+class UtilisateurCreationForm(UserCreationForm):
     """Création d'un compte dans le back-office : le nom ne doit imiter ni numéro ni e-mail."""
 
-    class Meta(AdminUserCreationForm.Meta):
+    class Meta(UserCreationForm.Meta):
         model = Utilisateur
 
     def clean_username(self):
@@ -51,10 +52,11 @@ class UtilisateurChangeForm(UserChangeForm):
 
 
 @admin.register(Utilisateur)
-class UtilisateurAdmin(UserAdmin):
+class UtilisateurAdmin(UserAdmin, ModelAdmin):
     """Comptes : le téléphone (identifiant de connexion) s'ajoute aux informations du compte."""
     form = UtilisateurChangeForm
     add_form = UtilisateurCreationForm
+    change_password_form = AdminPasswordChangeForm
     fieldsets = (
         (None, {'fields': ('username', 'password')}),
         ('Informations personnelles', {
@@ -70,13 +72,13 @@ class UtilisateurAdmin(UserAdmin):
 
 
 @admin.register(Zone)
-class ZoneAdmin(admin.ModelAdmin):
+class ZoneAdmin(ModelAdmin):
     list_display = ('nom', 'type_zone')
     list_filter = ('type_zone',)
 
 
 @admin.register(Client)
-class ClientAdmin(admin.ModelAdmin):
+class ClientAdmin(ModelAdmin):
     list_display = ('utilisateur', 'utilisateur__telephone', 'zone', 'point_eau_disponible')
     list_filter = ('zone', 'point_eau_disponible')
     list_select_related = ('utilisateur', 'zone')
@@ -84,7 +86,7 @@ class ClientAdmin(admin.ModelAdmin):
 
 
 @admin.register(Agent)
-class AgentAdmin(admin.ModelAdmin):
+class AgentAdmin(ModelAdmin):
     list_display = ('utilisateur', 'utilisateur__telephone', 'role')
     list_filter = ('role',)
     list_select_related = ('utilisateur',)

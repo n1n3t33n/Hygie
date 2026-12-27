@@ -35,7 +35,7 @@
     <mxCell id="app_notifications" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;font-style:italic;font-size:9px;&quot;&gt;«component» app Django&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;notifications (Notification, AppareilNotification)&lt;/div&gt;" vertex="1">
       <mxGeometry height="80" width="300" x="780" y="330" as="geometry" />
     </mxCell>
-    <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;font-style:italic;font-size:9px;&quot;&gt;«component» admin Django&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Back-office (thème Unfold prévu)&lt;/div&gt;" vertex="1">
+    <mxCell id="admin" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;div style=&quot;font-style:italic;font-size:9px;&quot;&gt;«component» admin Django&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;Back-office (thème Unfold)&lt;/div&gt;" vertex="1">
       <mxGeometry height="80" width="300" x="1110" y="330" as="geometry" />
     </mxCell>
     <mxCell id="jwt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=11;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;div style=&quot;font-style:italic;font-size:9px;&quot;&gt;«sécurité»&lt;/div&gt;&lt;div style=&quot;font-weight:bold;&quot;&gt;JWT (simplejwt, rotation et liste noire)&lt;/div&gt;" vertex="1">

@@ -36,6 +36,9 @@ from .exceptions import ActionNonAutorisee
 MESSAGE_CHEF_SEUL = gettext_lazy(
     "Seul le Chef d'équipe créateur de la tournée peut organiser ses missions."
 )
+MESSAGE_MISSION_DEMARREE = gettext_lazy(
+    "Les agents ne peuvent plus être modifiés : la mission est déjà démarrée."
+)
 
 
 def _avec_relations(queryset):
@@ -96,11 +99,17 @@ def _verifier_conflits_agents(agents, reservation, *, hors_mission=None):
         )
 
 
-def _verrouiller_et_verifier_agents(agents, reservation, *, hors_mission=None):
-    """M3 : au moins un agent, puis verrou et contrôle de disponibilité."""
+def _au_moins_un_agent(agents):
+    """M3 : liste sans doublon, jamais vide."""
     agents = _dedoublonner(agents)
     if not agents:
         raise ErreurMetier(gettext("Une mission doit avoir au moins un agent."), champ='agents')
+    return agents
+
+
+def _verrouiller_et_verifier_agents(agents, reservation, *, hors_mission=None):
+    """M3 : au moins un agent, puis verrou et contrôle de disponibilité."""
+    agents = _au_moins_un_agent(agents)
     list(Agent.objects.select_for_update().filter(pk__in=[a.pk for a in agents]).order_by('pk'))
     _verifier_conflits_agents(agents, reservation, hors_mission=hors_mission)
     return agents
@@ -119,9 +128,8 @@ def _verifier_reservation(reservation, tournee):
         raise ErreurMetier(gettext("Cette réservation a déjà une mission."), champ='reservation')
     if reservation.date_reservation != tournee.date_tournee:
         raise ErreurMetier(
-            gettext(
-                "La date de la réservation doit être celle de la tournée."
-            ), champ='reservation',
+            gettext("La date de la réservation doit être celle de la tournée."),
+            champ='reservation',
         )
 
 
@@ -129,6 +137,26 @@ def _exiger_chef_de_la_tournee(chef, tournee):
     """RG8 : un Chef d'équipe n'encadre que sa propre tournée."""
     if chef.role != Role.CHEF_EQUIPE or tournee.createur_id != chef.pk:
         raise ActionNonAutorisee(MESSAGE_CHEF_SEUL)
+
+
+def verifier_creation(*, chef, tournee, reservation, agents):
+    """
+    M2 et M3 sans rien enregistrer ni verrouiller (formulaire du back-office) : creer_mission
+    refait ces contrôles sous verrou au moment d'enregistrer.
+    """
+    _exiger_chef_de_la_tournee(chef, tournee)
+    _verifier_reservation(reservation, tournee)
+    _verifier_conflits_agents(_au_moins_un_agent(agents), reservation)
+
+
+def verifier_modification_agents(mission, *, chef, agents):
+    """M4 sans rien enregistrer (formulaire du back-office), revérifié par modifier_agents."""
+    _exiger_chef_de_la_tournee(chef, mission.tournee)
+    if mission.demarree_le is not None:
+        raise ErreurMetier(MESSAGE_MISSION_DEMARREE)
+    _verifier_conflits_agents(
+        _au_moins_un_agent(agents), mission.reservation, hors_mission=mission,
+    )
 
 
 def creer_mission(*, chef, tournee, reservation, agents):
@@ -158,9 +186,7 @@ def modifier_agents(mission, *, chef, agents):
             pk=mission.pk,
         )
         if courante.demarree_le is not None:
-            raise ErreurMetier(
-                gettext("Les agents ne peuvent plus être modifiés : la mission est déjà démarrée.")
-            )
+            raise ErreurMetier(MESSAGE_MISSION_DEMARREE)
         agents = _verrouiller_et_verifier_agents(
             agents, courante.reservation, hors_mission=courante,
         )

@@ -1,4 +1,5 @@
 from django.contrib import admin
+from unfold.admin import ModelAdmin
 
 from apps.notifications.models import AppareilNotification, Notification
 
@@ -6,7 +7,7 @@ LONGUEUR_APERCU_JETON = 12
 
 
 @admin.register(Notification)
-class NotificationAdmin(admin.ModelAdmin):
+class NotificationAdmin(ModelAdmin):
     """
     Lecture seule : une notification n'est créée que par les services métier ; la créer ou
     la modifier ici contournerait le push et les règles de lecture.
@@ -25,7 +26,7 @@ class NotificationAdmin(admin.ModelAdmin):
 
 
 @admin.register(AppareilNotification)
-class AppareilNotificationAdmin(admin.ModelAdmin):
+class AppareilNotificationAdmin(ModelAdmin):
     """
     Lecture, et suppression d'un appareil (il ne recevra plus de push). Le jeton n'est
     montré qu'en abrégé dans la liste.

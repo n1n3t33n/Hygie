@@ -28,12 +28,17 @@ def tournees_accessibles(utilisateur):
     return Tournee.objects.none()
 
 
-def creer_tournee(*, createur, date_tournee):
-    """M1 : seul un Chef d'équipe crée une tournée, datée d'aujourd'hui ou plus tard."""
+def verifier_tournee(*, createur, date_tournee):
+    """M1, sans rien enregistrer (utilisé aussi par le formulaire du back-office)."""
     if createur.role != Role.CHEF_EQUIPE:
         raise ActionNonAutorisee(gettext("Seul un Chef d'équipe peut créer une tournée."))
     if date_tournee < timezone.localdate():
         raise ErreurMetier(
             gettext("La date de la tournée ne peut pas être dans le passé."), champ='date_tournee',
         )
+
+
+def creer_tournee(*, createur, date_tournee):
+    """M1 : seul un Chef d'équipe crée une tournée, datée d'aujourd'hui ou plus tard."""
+    verifier_tournee(createur=createur, date_tournee=date_tournee)
     return Tournee.objects.create(createur=createur, date_tournee=date_tournee)

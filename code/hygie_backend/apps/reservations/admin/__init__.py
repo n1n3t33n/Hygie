@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
+from unfold.admin import ModelAdmin
 
 from apps.reservations.models import (
     Abonnement, FormuleAbonnement, Reservation, TypeVehicule, Vehicule,
@@ -31,7 +32,7 @@ class TypeVehiculeAdminForm(forms.ModelForm):
 
 
 @admin.register(TypeVehicule)
-class TypeVehiculeAdmin(admin.ModelAdmin):
+class TypeVehiculeAdmin(ModelAdmin):
     """Types de véhicule et prix d'un lavage (décision du 26/12/2026)."""
     form = TypeVehiculeAdminForm
     list_display = ('nom', 'prix', 'actif', 'propose')
@@ -69,7 +70,7 @@ class FormuleAbonnementAdminForm(forms.ModelForm):
 
 
 @admin.register(FormuleAbonnement)
-class FormuleAbonnementAdmin(admin.ModelAdmin):
+class FormuleAbonnementAdmin(ModelAdmin):
     """Formules d'abonnement (forfait mensuel, décision du 26/12/2026)."""
     form = FormuleAbonnementAdminForm
     list_display = ('nom', 'lavages_par_mois', 'remise', 'actif')
@@ -82,7 +83,7 @@ class FormuleAbonnementAdmin(admin.ModelAdmin):
 
 
 @admin.register(Vehicule)
-class VehiculeAdmin(admin.ModelAdmin):
+class VehiculeAdmin(ModelAdmin):
     list_display = ('immatriculation', 'type_vehicule', 'client')
     list_filter = ('type_vehicule',)
     search_fields = ('immatriculation', 'client__utilisateur__username')
@@ -128,7 +129,7 @@ class AbonnementAdminForm(forms.ModelForm):
 
 
 @admin.register(Abonnement)
-class AbonnementAdmin(admin.ModelAdmin):
+class AbonnementAdmin(ModelAdmin):
     """
     À la création, l'abonnement est souscrit par le service, qui fige le nombre de lavages, la
     remise et le prix mensuel. Ensuite, seule la date de fin reste modifiable ici, par le service
@@ -184,7 +185,7 @@ def _appliquer(modeladmin, request, reservations, transition, libelle):
 
 
 @admin.register(Reservation)
-class ReservationAdmin(admin.ModelAdmin):
+class ReservationAdmin(ModelAdmin):
     """
     Les réservations sont créées par les clients depuis l'application (le montant y est calculé
     puis figé) : pas de création ici, et la fiche est en lecture seule. Les changements d'état
