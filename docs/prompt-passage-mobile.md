@@ -28,7 +28,7 @@ Client type : « sort tôt, rentre tard ». Il part avant 7h, rentre après 20h 
 
 - **Langues** : français et anglais dès la V1. Langue de l'appareil par défaut, modifiable dans le profil ; chaque requête envoie `Accept-Language`, et le profil enregistre `langue` pour les notifications.
 - **Thème** clair ou sombre automatique (suit l'appareil), sur les deux applications.
-- **Charte graphique et logo** à créer de zéro. Ils seront ensuite appliqués au back-office, qui utilise pour l'instant une couleur provisoire (sarcelle).
+- **Charte graphique et logo** à créer de zéro. Ils seront ensuite appliqués au back-office, qui utilise pour l'instant une couleur provisoire (sarcelle). Les choix sont faits : bleu roi, turquoise et or satiné, serif moderne, verre dépoli. Le brief complet est dans [prompt-logo-charte.md](prompt-logo-charte.md).
 - **Style** : fluide, animé avec mesure, identité propre. Pas de gabarit générique : ni dégradés violets, ni illustrations de banque d'images, ni cartes toutes identiques. Une interface qui inspire confiance et ponctualité.
 - **Lieu du lavage** : une carte avec une épingle déplaçable, plus un **repère** écrit obligatoire (« portail bleu, à côté de la pharmacie »). Le dernier lieu est mémorisé et proposé à la réservation suivante.
 - **Connexion** : un seul champ « téléphone, e-mail ou nom d'utilisateur », puis le mot de passe. Les numéros sont ivoiriens (10 chiffres, `+225`) : la saisie est libre et c'est le backend qui normalise.
