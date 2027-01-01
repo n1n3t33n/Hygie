@@ -1,6 +1,6 @@
 # Contrat d'API : applications mobiles Client et Agent
 
-État au 26 décembre 2026 (Réf. 71 du backlog ; prix selon le type de véhicule et forfait mensuel ajoutés le 26/12). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
+État au 27 décembre 2026, version `v1.1.0-backend` (Réf. 71 du backlog ; prix selon le type de véhicule et forfait mensuel ajoutés le 26/12). Ce document dit, écran par écran, ce que le backend sait déjà faire et ce qui manque. La référence exacte des champs reste le schéma OpenAPI : `/api/docs/` (Swagger) ou `/api/redoc/`.
 
 ## Règles communes
 
@@ -101,4 +101,4 @@ Les notifications ne contiennent aucune donnée sensible (ni téléphone, ni des
 | Manque | Conséquence pour le mobile | Piste |
 |---|---|---|
 | Pas de paiement depuis l'app | Le client paie hors application ; l'Administrateur saisit le paiement | Intégration mobile money (phase 4) |
-| Pas de rappel ni de mise à jour en direct | Les notifications (liste + push FCM) couvrent les événements listés plus haut, mais pas de rappel la veille du lavage ni de rafraîchissement en direct de l'écran ouvert | Rappels planifiés ; WebSocket (Django Channels) plus tard |
+| Pas de mise à jour en direct | Les notifications (liste + push FCM, rappel la veille compris) couvrent les événements listés plus haut, mais l'écran ouvert ne se rafraîchit pas tout seul | WebSocket (Django Channels) plus tard |
